@@ -11,7 +11,7 @@ const group = (value: number) => value.toLocaleString("ko-KR");
 type Shown = { today: number | null; total: number | null };
 
 /**
- * `Today 01 · Total 1,284` — 방문자 수 한 줄.
+ * `Today 01 · Total 1,284` 형태의 방문자 수 한 줄.
  * 헤더와 푸터가 같은 컴포넌트를 쓴다. 요청은 lib 쪽에서 한 번만 나간다.
  * 집계 서비스가 응답하지 않으면 마지막으로 확인된 값을, 그것도 없으면 `--` 를 보여 준다.
  */
@@ -45,7 +45,7 @@ export function VisitorStats({ className = "" }: { className?: string }) {
   return (
     <dl
       aria-label="방문자 수"
-      title="오늘 방문자 · 전체 방문자"
+      title="오늘 방문자, 전체 방문자"
       className={`flex items-baseline gap-2 font-mono text-[10.5px] uppercase leading-none tracking-[0.08em] text-ink-mute ${className}`}
     >
       {cells.map((cell, index) => (

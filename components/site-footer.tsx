@@ -144,7 +144,7 @@ export function SiteFooter() {
 
         <p className="border-t border-rule/70 py-5 text-[11px] leading-[1.8] text-ink-mute">
           이 블로그의 글과 표의 저작권은 운영자에게 있습니다. Google AdSense 광고를
-          통해 수익을 얻을 수 있으며, 광고 영역은 본문과 구분해 표시합니다.{" "}
+          통해 수익을 얻을 수 있으며 광고 영역은 본문과 구분해 표시합니다.{" "}
           <Link
             href="/privacy/"
             className="underline decoration-rule underline-offset-2 transition-colors hover:text-ink"

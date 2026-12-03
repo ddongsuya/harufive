@@ -38,7 +38,7 @@ async function writeClipboard(text: string): Promise<boolean> {
   }
 }
 
-/** 값 하나를 클립보드로 복사하고, 눌린 순간을 화면에서 확인시켜 준다. */
+/** 값 하나를 클립보드로 복사하고 눌린 순간을 화면에서 확인시켜 준다. */
 export function CopyButton({
   value,
   label = "복사",

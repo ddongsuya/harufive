@@ -34,9 +34,9 @@ const PREVIEW_WIDTH = 340;
 const PREVIEW_HEIGHT = 252;
 
 /**
- * 글 인덱스 — 검색창 + 카테고리 칩 + metic. 스타일의 행 목록.
+ * 글 인덱스: 검색창과 카테고리 칩, metic. 스타일의 행 목록.
  *
- * 행: 번호 · 날짜/카테고리 · 헤드라인 · 요지 · 원형 화살표.
+ * 행: 번호, 날짜와 카테고리, 헤드라인, 요지, 원형 화살표.
  * 데스크톱에서 행에 마우스를 올리면 커서 옆에 요지와 태그를 담은
  * 미리보기 카드가 따라붙어, 클릭 전에 읽을지 판단할 수 있다.
  */
@@ -65,7 +65,7 @@ export function PostIndex({
 
   const needle = query.trim().toLowerCase();
 
-  /** 번호는 필터·검색과 상관없이 전체 목록에서의 자리를 가리킨다. */
+  /** 번호는 필터나 검색과 상관없이 전체 목록에서의 자리를 가리킨다. */
   const visible = useMemo(() => {
     return numbered.filter((entry) => {
       const { post } = entry;
@@ -132,7 +132,7 @@ export function PostIndex({
           <div className="border-b border-rule bg-sunk/40 p-3 sm:p-4">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <label className="relative block w-full lg:max-w-[19rem]">
-                <span className="sr-only">글 검색 (제목·요지·태그)</span>
+                <span className="sr-only">글 검색 (제목, 요지, 태그)</span>
                 <Search
                   aria-hidden="true"
                   className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-mute"
@@ -142,7 +142,7 @@ export function PostIndex({
                   type="text"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="제목·요지·태그로 검색"
+                  placeholder="제목, 요지, 태그로 검색"
                   className="h-10 w-full rounded-full border border-rule bg-surface pl-10 pr-9 text-[13px] text-ink placeholder:text-ink-mute/80 focus:border-signal/50 focus:outline-none focus:ring-2 focus:ring-signal/15"
                   autoComplete="off"
                   spellCheck={false}
@@ -249,7 +249,7 @@ export function PostIndex({
 
                   <Link
                     href={postPath(post.slug)}
-                    aria-label={`${post.title} — ${categoryName(post.category)}, ${post.readingMinutes}분`}
+                    aria-label={`${post.title}, ${categoryName(post.category)}, ${post.readingMinutes}분`}
                     className={`grid grid-cols-[2rem_minmax(0,1fr)_2.5rem] items-center gap-1 focus-visible:outline-offset-[-2px] sm:grid-cols-[3.25rem_minmax(0,1fr)_4.5rem] ${
                       compact ? "sm:grid-cols-[2.5rem_minmax(0,1fr)_2.75rem]" : ""
                     }`}

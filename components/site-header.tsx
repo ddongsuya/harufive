@@ -20,7 +20,7 @@ const navItems = [
   { href: "/contact/", label: "문의", match: ["/contact"] },
 ];
 
-/** 다섯 칸을 닮은 표식 — 잉크색 사각형 안의 다섯 기둥, 마지막 하나만 블루. */
+/** 다섯 칸을 닮은 표식: 잉크색 사각형 안의 다섯 기둥, 마지막 하나만 블루. */
 function LogoMark() {
   return (
     <span

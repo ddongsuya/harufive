@@ -32,7 +32,7 @@ type Props = {
 
 /**
  * 히어로 오른쪽의 벤토 프리뷰.
- * 최신 글·워크플로우·통계 카드가 살짝 기울어 겹쳐 있고,
+ * 최신 글, 워크플로 카드, 통계 카드가 살짝 기울어 겹쳐 있고,
  * 데스크톱에서는 포인터를 따라 몇 px씩만 어긋나며 깊이를 만든다.
  */
 export function HeroBento({ latest, postCount, categoryCount }: Props) {

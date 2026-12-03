@@ -40,17 +40,17 @@ export default function HomePage() {
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full bg-signal"
               />
-              AI 툴 · 업무 자동화 · 생산성
+              AI 툴, 업무 자동화, 생산성
             </p>
 
             <h1 className="mt-6 font-display text-[clamp(2.3rem,5vw,3.9rem)] font-bold leading-[1.14] tracking-[-0.045em] text-ink">
-              반복은 AI에게,
+              손으로 하던 일을
               <br />
-              판단은 나에게.
+              하나씩 없앱니다.
             </h1>
 
             <p className="mt-6 max-w-[31rem] text-[14.5px] leading-[1.85] text-ink-soft sm:text-[15px]">
-              ChatGPT·Claude부터 노코드 자동화까지, 실무에서 바로 쓰는 순서로
+              ChatGPT와 Claude부터 노코드 자동화까지, 실무에서 바로 쓰는 순서로
               정리한 가이드입니다. 거창한 시스템 대신 오늘 줄일 수 있는 10분부터
               바꿉니다.
             </p>
@@ -134,10 +134,10 @@ export default function HomePage() {
               id="topics-heading"
               className="mt-2 font-display text-[clamp(1.5rem,2.8vw,2.05rem)] font-bold tracking-[-0.03em] text-ink"
             >
-              네 개의 주제, 한 줄기 흐름
+              주제별로 모아 두었습니다
             </h2>
             <p className="mt-2 max-w-[34rem] text-[13px] leading-[1.75] text-ink-soft">
-              기초를 잡고, 지시문을 다듬고, 반복을 자동화하고, 도구를 고릅니다.
+              기초부터 지시문, 자동화, 도구 선택까지 순서대로 이어집니다.
               필요한 칸부터 읽어도 됩니다.
             </p>
           </div>

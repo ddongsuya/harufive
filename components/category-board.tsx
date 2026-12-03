@@ -24,7 +24,7 @@ const pad = (value: number) => String(value).padStart(2, "0");
 /**
  * Tines 스타일 카테고리 보드.
  * 큰 둥근 판 하나를 1px 구분선으로 네 칸으로 나눈다.
- * 칸마다 아이콘 · 이름 · 글 수 · 한 줄 설명 · 최신 글이 같은 자리에 놓인다.
+ * 칸마다 아이콘과 이름, 글 수, 한 줄 설명, 최신 글이 같은 자리에 놓인다.
  */
 export function CategoryBoard({ posts }: { posts: PostSummary[] }) {
   return (

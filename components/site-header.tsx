@@ -11,21 +11,32 @@ import { toneStyles } from "./tone";
 import { VisitorStats } from "./visitor-stats";
 
 const navItems = [
-  { href: "/posts/", label: "가이드", match: ["/posts", "/categories", "/tags"] },
+  {
+    href: "/posts/",
+    label: "가이드",
+    match: ["/posts", "/categories", "/tags"],
+  },
   { href: "/about/", label: "소개", match: ["/about"] },
   { href: "/contact/", label: "문의", match: ["/contact"] },
 ];
 
-/** 다섯 칸을 닮은 눈금 표식 — 높이가 다른 세로선 다섯, 마지막 하나만 신호색. */
+/** 다섯 칸을 닮은 표식 — 잉크색 사각형 안의 다섯 기둥, 마지막 하나만 블루. */
 function LogoMark() {
   return (
-    <span aria-hidden="true" className="flex h-4 items-end gap-[3px]">
-      {["h-1.5", "h-2.5", "h-3", "h-3.5", "h-4"].map((height, index) => (
-        <span
-          key={height}
-          className={`w-px ${height} ${index === 4 ? "bg-signal" : "bg-ink"}`}
-        />
-      ))}
+    <span
+      aria-hidden="true"
+      className="flex h-8 w-8 items-end justify-center gap-[2.5px] rounded-[10px] bg-ink p-[7px] shadow-[0_4px_12px_-4px_rgba(15,23,42,0.5)]"
+    >
+      {["h-[4px]", "h-[6px]", "h-[8px]", "h-[10px]", "h-[12px]"].map(
+        (height, index) => (
+          <span
+            key={height}
+            className={`w-[2px] rounded-full ${height} ${
+              index === 4 ? "bg-[#60a5fa]" : "bg-white/90"
+            }`}
+          />
+        ),
+      )}
     </span>
   );
 }
@@ -53,24 +64,29 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-rule bg-canvas/95 backdrop-blur-md">
+      <header className="sticky top-0 z-50 border-b border-rule/70 bg-white/75 backdrop-blur-xl supports-[backdrop-filter]:bg-white/65">
         <div className="mx-auto flex h-16 w-full max-w-[1180px] items-center justify-between gap-6 px-5 sm:px-8">
           <Link
             href="/"
-            className="group flex items-baseline gap-2.5"
+            className="group flex items-center gap-2.5"
             aria-label={`${site.name} 홈`}
           >
             <LogoMark />
-            <span className="font-editorial text-[18px] font-semibold tracking-[-0.02em] text-ink">
-              {site.name}
-            </span>
-            <span className="hidden font-mono text-[10px] tracking-[0.08em] text-ink-mute sm:inline">
-              harufive.kr
+            <span className="flex flex-col leading-none">
+              <span className="font-display text-[17px] font-bold tracking-[-0.02em] text-ink">
+                {site.name}
+              </span>
+              <span className="mt-1 hidden font-mono text-[9px] uppercase tracking-[0.14em] text-ink-mute sm:block">
+                harufive.kr
+              </span>
             </span>
           </Link>
 
-          <div className="flex items-center gap-5 sm:gap-6">
-            <nav aria-label="주요 메뉴" className="hidden items-center gap-7 sm:flex">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <nav
+              aria-label="주요 메뉴"
+              className="hidden items-center gap-0.5 sm:flex"
+            >
               {navItems.map((item) => {
                 const active = isActive(item.match);
                 return (
@@ -79,49 +95,49 @@ export function SiteHeader() {
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={[
-                      "group/nav relative py-1 text-[12.5px] tracking-[0.01em] transition-colors",
+                      "rounded-full px-3.5 py-2 text-[13px] transition-colors",
                       active
-                        ? "font-semibold text-ink"
-                        : "font-medium text-ink-mute hover:text-ink",
+                        ? "bg-sunk font-semibold text-ink"
+                        : "font-medium text-ink-soft hover:bg-sunk/70 hover:text-ink",
                     ].join(" ")}
                   >
                     {item.label}
-                    <span
-                      aria-hidden="true"
-                      className={[
-                        "absolute inset-x-0 -bottom-px h-px origin-left bg-ink transition-transform duration-300",
-                        active
-                          ? "scale-x-100"
-                          : "scale-x-0 group-hover/nav:scale-x-100",
-                      ].join(" ")}
-                    />
                   </Link>
                 );
               })}
-
-              <a
-                href="/feed.xml"
-                className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-full border border-rule text-ink-soft transition-colors hover:border-ink hover:text-ink"
-                aria-label="RSS 피드"
-              >
-                <Rss className="h-3.5 w-3.5" strokeWidth={1.7} />
-              </a>
             </nav>
 
             <span
               aria-hidden="true"
-              className="hidden h-3.5 w-px bg-rule lg:block"
+              className="hidden h-5 w-px bg-rule lg:block"
             />
+
             <VisitorStats className="hidden lg:flex" />
+
+            <a
+              href="/feed.xml"
+              className="hidden h-9 w-9 items-center justify-center rounded-full border border-rule bg-surface text-ink-soft transition-colors hover:border-ink/30 hover:text-ink sm:inline-flex"
+              aria-label="RSS 피드"
+            >
+              <Rss className="h-3.5 w-3.5" strokeWidth={1.8} />
+            </a>
+
+            <Link
+              href="/posts/"
+              className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-ink/85 md:inline-flex"
+            >
+              가이드 보기
+              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+            </Link>
 
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule text-ink sm:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-surface text-ink transition-colors hover:border-ink/30 sm:hidden"
               aria-label="메뉴 열기"
               aria-expanded={open}
             >
-              <Menu className="h-5 w-5" strokeWidth={1.7} />
+              <Menu className="h-5 w-5" strokeWidth={1.8} />
             </button>
           </div>
         </div>
@@ -132,64 +148,65 @@ export function SiteHeader() {
           <motion.div
             key="drawer"
             className="fixed inset-0 z-[60] flex flex-col bg-canvas sm:hidden"
-            initial={{ opacity: 0, y: reduce ? 0 : -10 }}
+            initial={{ opacity: 0, y: reduce ? 0 : -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduce ? 0 : -10 }}
+            exit={{ opacity: 0, y: reduce ? 0 : -8 }}
             transition={{ duration: reduce ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
-            <div className="flex h-16 items-center justify-between border-b border-rule px-5">
-              <span className="flex items-baseline gap-2.5">
+            <div className="flex h-16 items-center justify-between border-b border-rule bg-white/80 px-5 backdrop-blur-xl">
+              <span className="flex items-center gap-2.5">
                 <LogoMark />
-                <span className="font-editorial text-[18px] font-semibold tracking-[-0.02em]">
+                <span className="font-display text-[17px] font-bold tracking-[-0.02em]">
                   {site.name}
                 </span>
               </span>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-surface"
                 aria-label="메뉴 닫기"
               >
-                <X className="h-5 w-5" strokeWidth={1.7} />
+                <X className="h-5 w-5" strokeWidth={1.8} />
               </button>
             </div>
 
-            <nav aria-label="모바일 메뉴" className="flex-1 overflow-y-auto px-5 py-4">
-              <ul className="border-t border-rule">
-                {navItems.map((item, index) => (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className="flex items-baseline justify-between gap-4 border-b border-rule py-4"
-                    >
-                      <span className="flex items-baseline gap-3">
-                        <span className="font-mono text-[10px] tabular-nums text-ink-mute">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="font-editorial text-[22px] font-semibold tracking-[-0.02em] text-ink">
+            <nav aria-label="모바일 메뉴" className="flex-1 overflow-y-auto px-5 py-5">
+              <ul className="space-y-1">
+                {navItems.map((item) => {
+                  const active = isActive(item.match);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className={[
+                          "flex items-center justify-between gap-4 rounded-2xl px-3 py-3.5",
+                          active ? "bg-sunk" : "hover:bg-sunk/60",
+                        ].join(" ")}
+                      >
+                        <span className="font-display text-[21px] font-bold tracking-[-0.02em] text-ink">
                           {item.label}
                         </span>
-                      </span>
-                      <ArrowUpRight
-                        className="h-4 w-4 self-center text-ink-mute"
-                        strokeWidth={1.6}
-                      />
-                    </Link>
-                  </li>
-                ))}
+                        <ArrowUpRight
+                          className="h-4 w-4 text-ink-mute"
+                          strokeWidth={1.8}
+                        />
+                      </Link>
+                    </li>
+                  );
+                })}
               </ul>
 
               <p className="label-mono mt-8 text-ink-mute">카테고리</p>
-              <ul className="mt-2 border-t border-rule">
+              <ul className="mt-2 grid grid-cols-2 gap-2">
                 {categories.map((category) => (
                   <li key={category.slug}>
                     <Link
                       href={categoryPath(category.slug)}
-                      className="flex items-center gap-2.5 border-b border-rule py-3 text-[14px] text-ink-soft"
+                      className="flex h-full items-center gap-2 rounded-xl border border-rule bg-surface px-3 py-2.5 text-[13px] font-medium text-ink-soft"
                     >
                       <span
                         aria-hidden="true"
-                        className={`h-1 w-1 rounded-full ${toneStyles[categoryTone(category.slug)].solid}`}
+                        className={`h-1.5 w-1.5 rounded-full ${toneStyles[categoryTone(category.slug)].solid}`}
                       />
                       {category.name}
                     </Link>
@@ -197,17 +214,24 @@ export function SiteHeader() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex items-baseline gap-4 border-t border-rule pt-5">
+              <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-rule bg-surface px-4 py-3">
                 <VisitorStats />
+                <a
+                  href="/feed.xml"
+                  className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-soft"
+                >
+                  <Rss className="h-3.5 w-3.5" strokeWidth={1.8} />
+                  RSS
+                </a>
               </div>
 
-              <a
-                href="/feed.xml"
-                className="mt-5 inline-flex items-center gap-2 border-b border-ink pb-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink"
+              <Link
+                href="/posts/"
+                className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-3 text-[13px] font-semibold text-white"
               >
-                <Rss className="h-3.5 w-3.5" strokeWidth={1.7} />
-                RSS
-              </a>
+                가이드 전체 보기
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+              </Link>
             </nav>
           </motion.div>
         ) : null}

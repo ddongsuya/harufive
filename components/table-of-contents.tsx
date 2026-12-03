@@ -76,12 +76,12 @@ export function TableOfContents({
             >
               <span
                 aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-px bg-rule"
+                className="absolute inset-y-0 left-0 w-[2px] bg-rule-soft"
               />
               {isActive ? (
                 <motion.span
                   layoutId={variant === "sidebar" ? "toc-marker" : "toc-marker-inline"}
-                  className="absolute inset-y-0 left-0 w-px bg-signal"
+                  className="absolute inset-y-0 left-0 w-[2px] rounded-full bg-signal"
                   transition={
                     reduce
                       ? { duration: 0 }
@@ -105,7 +105,7 @@ export function TableOfContents({
 
   if (variant === "inline") {
     return (
-      <div className="border border-rule bg-surface">
+      <div className="overflow-hidden rounded-2xl border border-rule bg-surface">
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
@@ -113,7 +113,9 @@ export function TableOfContents({
           className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
         >
           <span className="flex min-w-0 items-baseline gap-2.5">
-            <span className="label-mono shrink-0 text-ink-mute">목차</span>
+            <span className="shrink-0 font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-mute">
+              목차
+            </span>
             <span className="truncate text-[12.5px] font-medium text-ink">
               {items.find((item) => item.id === active)?.text ?? items[0].text}
             </span>
@@ -144,7 +146,9 @@ export function TableOfContents({
 
   return (
     <nav aria-label="목차">
-      <p className="label-mono text-ink-mute">목차</p>
+      <p className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-mute">
+        목차
+      </p>
       {list}
     </nav>
   );

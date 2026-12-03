@@ -25,11 +25,11 @@ export default function PostsPage() {
       <header className="border-b border-rule pt-12 pb-8 sm:pt-16 sm:pb-10">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="label-mono flex items-center gap-2 text-ink-mute">
-              <span aria-hidden="true" className="h-1 w-1 rounded-full bg-signal" />
+            <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft shadow-sm">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
               전체 목록
             </p>
-            <h1 className="mt-4 font-editorial text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.22] tracking-[-0.035em] text-ink">
+            <h1 className="mt-4 font-display text-[clamp(1.9rem,4vw,3rem)] font-semibold leading-[1.22] tracking-[-0.035em] text-ink">
               글 전체
             </h1>
             <p className="mt-4 max-w-[32rem] text-[13.5px] leading-[1.85] text-ink-soft">
@@ -72,7 +72,7 @@ export default function PostsPage() {
               <li key={tag.slug}>
                 <Link
                   href={tagPath(tag.name)}
-                  className="inline-flex items-center gap-1.5 border border-rule px-2 py-1 font-mono text-[10.5px] tracking-[0.02em] text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-surface px-2.5 py-1 font-mono text-[10.5px] tracking-[0.02em] text-ink-soft transition-colors hover:border-ink/25 hover:text-ink"
                 >
                   #{tag.name}
                   <span className="text-ink-mute/60 tabular-nums">{tag.count}</span>
@@ -86,7 +86,7 @@ export default function PostsPage() {
       <p className="mt-14 flex items-center justify-between gap-4 border-t border-rule pt-6">
         <a
           href="/feed.xml"
-          className="group inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ink"
+          className="group inline-flex items-center gap-2 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-soft transition-colors hover:text-ink"
         >
           <Rss className="h-3.5 w-3.5" strokeWidth={1.7} />
           RSS
@@ -95,7 +95,7 @@ export default function PostsPage() {
         </a>
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-mute transition-colors hover:text-ink"
+          className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-surface px-3.5 py-2 font-mono text-[10.5px] uppercase tracking-[0.06em] text-ink-soft transition-colors hover:border-ink/25 hover:text-ink"
         >
           홈
           <ArrowUpRight className="h-3 w-3" strokeWidth={2} />

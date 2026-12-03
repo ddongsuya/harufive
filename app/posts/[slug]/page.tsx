@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  CalendarDays,
+  Clock,
+  PencilLine,
+} from "lucide-react";
 import { AdSlot } from "@/components/ad-slot";
 import { JsonLd } from "@/components/json-ld";
 import { MdxContent } from "@/components/mdx-content";
@@ -108,7 +114,7 @@ export default async function PostPage({
               홈
             </Link>
           </li>
-          <li aria-hidden="true" className="opacity-50">
+          <li aria-hidden="true" className="text-ink-mute/45">
             /
           </li>
           <li>
@@ -119,62 +125,63 @@ export default async function PostPage({
               {categoryName(post.category)}
             </Link>
           </li>
-          <li aria-hidden="true" className="hidden opacity-50 sm:block">
+          <li aria-hidden="true" className="hidden text-ink-mute/45 sm:block">
             /
           </li>
           <li className="hidden max-w-[22rem] truncate text-ink-soft sm:block">
             {post.title}
           </li>
         </ol>
-        <span className="label-mono hidden shrink-0 text-ink-mute tabular-nums sm:block">
-          Article {pad(articleNumber)} / {pad(all.length)}
+        <span className="hidden shrink-0 items-center gap-1.5 font-mono text-[10px] tracking-[0.05em] text-ink-mute sm:flex">
+          <span className="tabular-nums">{pad(articleNumber)}</span>
+          <span aria-hidden="true">/</span>
+          <span className="tabular-nums">{pad(all.length)}</span>
         </span>
       </nav>
 
       <header className="pt-10 sm:pt-14">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-ink-mute">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <CategoryChip category={post.category} asLink />
-          <span aria-hidden="true" className="font-mono text-[10.5px] opacity-50">
-            ·
-          </span>
+          <span
+            aria-hidden="true"
+            className="hidden h-3 w-px bg-rule sm:block"
+          />
           <time
             dateTime={post.date}
-            className="label-mono tabular-nums text-ink-mute"
+            className="inline-flex items-center gap-1.5 font-mono text-[10.5px] tabular-nums tracking-[0.04em] text-ink-mute"
           >
+            <CalendarDays className="h-3 w-3" strokeWidth={1.8} aria-hidden="true" />
             {dotDate(post.date)}
           </time>
-          <span aria-hidden="true" className="font-mono text-[10.5px] opacity-50">
-            ·
-          </span>
-          <span className="label-mono flex items-center gap-1 text-ink-mute">
-            <Clock className="h-3 w-3" strokeWidth={1.7} aria-hidden="true" />
-            <span className="tabular-nums">{post.readingMinutes}분</span>
+          <span
+            aria-hidden="true"
+            className="hidden h-3 w-px bg-rule sm:block"
+          />
+          <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] tracking-[0.04em] text-ink-mute">
+            <Clock className="h-3 w-3" strokeWidth={1.8} aria-hidden="true" />
+            <span className="tabular-nums">{post.readingMinutes}분 읽기</span>
           </span>
           {post.updated && post.updated !== post.date ? (
             <>
-              <span aria-hidden="true" className="font-mono text-[10.5px] opacity-50">
-                ·
-              </span>
-              <span className="label-mono text-ink-mute tabular-nums">
+              <span
+                aria-hidden="true"
+                className="hidden h-3 w-px bg-rule sm:block"
+              />
+              <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] tabular-nums tracking-[0.04em] text-ink-mute">
+                <PencilLine className="h-3 w-3" strokeWidth={1.8} aria-hidden="true" />
                 수정 {dotDate(post.updated)}
               </span>
             </>
           ) : null}
         </div>
 
-        <h1 className="mt-5 max-w-[44rem] font-editorial text-[clamp(1.7rem,3.3vw,2.8rem)] font-semibold leading-[1.32] tracking-[-0.03em] text-ink">
+        <h1 className="mt-5 max-w-[46rem] font-display text-[clamp(1.8rem,3.4vw,2.85rem)] font-bold leading-[1.28] tracking-[-0.038em] text-ink">
           {post.title}
         </h1>
 
-        {post.description ? (
-          <p className="mt-5 max-w-[38rem] text-[14.5px] leading-[1.9] text-ink-soft sm:text-[15px]">
-            {post.description}
-          </p>
-        ) : null}
-
-        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-4">
+        <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-4">
           <p className="flex items-center gap-2.5 text-[12px] text-ink-soft">
-            <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-ink text-[10px] font-semibold text-ink">
+            <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-signal-soft text-[11px] font-bold text-signal">
               {site.author.name.slice(0, 1)}
             </span>
             <span className="font-semibold text-ink">{post.author}</span>
@@ -184,9 +191,37 @@ export default async function PostPage({
 
           <CopyButton value={url} label="이 글 링크 복사" copiedLabel="링크 복사됨" />
         </div>
+
+        {/* GEO: 본문 앞 핵심 요약 — 검색·AI 요약 도구가 먼저 읽는 한 문단. */}
+        <aside
+          aria-label="핵심 요약"
+          className="mt-8 max-w-[43rem] rounded-2xl border border-rule border-l-[3px] border-l-signal bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_44px_-40px_rgba(15,23,42,0.35)] sm:p-6"
+        >
+          <p className="inline-flex items-center gap-2 text-[11px] font-bold tracking-[0.02em] text-signal">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
+            핵심 요약
+          </p>
+          <p className="mt-3 text-[14px] leading-[1.85] text-ink-soft">
+            {post.description}
+          </p>
+          {post.tags.length > 0 ? (
+            <ul className="mt-4 flex flex-wrap gap-1.5 border-t border-rule-soft pt-3">
+              {post.tags.slice(0, 4).map((tag) => (
+                <li key={tag}>
+                  <Link
+                    href={tagPath(tag)}
+                    className="inline-flex rounded-full bg-sunk px-2.5 py-1 font-mono text-[10px] tracking-[0.02em] text-ink-soft transition-colors hover:bg-sunk-2 hover:text-ink"
+                  >
+                    #{tag}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </aside>
       </header>
 
-      <div className="mt-10 grid gap-14 lg:grid-cols-[minmax(0,1fr)_13.5rem] lg:gap-16">
+      <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,43rem)_14.5rem] lg:justify-center lg:gap-14">
         <div className="min-w-0">
           <div className="lg:hidden">
             <TableOfContents items={post.toc} variant="inline" />
@@ -211,7 +246,7 @@ export default async function PostPage({
                 <li key={tag}>
                   <Link
                     href={tagPath(tag)}
-                    className="inline-flex border border-rule px-2 py-1 font-mono text-[10.5px] tracking-[0.02em] text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                    className="inline-flex rounded-full border border-rule bg-surface px-2.5 py-1 font-mono text-[10.5px] tracking-[0.02em] text-ink-soft transition-colors hover:border-ink/25 hover:text-ink"
                   >
                     #{tag}
                   </Link>
@@ -220,24 +255,23 @@ export default async function PostPage({
             </ul>
           ) : null}
 
-          <div className="mt-10 flex gap-4 border-t border-rule pt-6">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-ink text-[11px] font-semibold text-ink">
+          <div className="mt-10 flex gap-4 rounded-2xl border border-rule bg-surface p-5">
+            <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-[12px] font-bold text-white">
               {site.author.name.slice(0, 1)}
             </span>
             <div>
-              <p className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-mute">
-                운영자
-              </p>
-              <p className="mt-1.5 text-[13px] font-semibold text-ink">
+              <p className="text-[13px] font-semibold text-ink">
                 {post.author}
-                <span className="ml-2 font-normal text-ink-mute">{site.author.role}</span>
+                <span className="ml-2 font-normal text-ink-mute">
+                  {site.author.role}
+                </span>
               </p>
               <p className="mt-1.5 max-w-[34rem] text-[12.5px] leading-[1.85] text-ink-soft">
-                {site.author.bio} 이 글에서 다룬 도구는 직접 써 보고 정리했으며, 광고나
-                협찬 없이 작성했습니다.{" "}
+                {site.author.bio} 이 글에서 다룬 도구는 직접 써 보고 정리했으며,
+                광고나 협찬 없이 작성했습니다.{" "}
                 <Link
                   href="/about/"
-                  className="underline decoration-rule underline-offset-2 transition-colors hover:text-ink"
+                  className="font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:decoration-signal"
                 >
                   편집 원칙 보기
                 </Link>
@@ -246,19 +280,19 @@ export default async function PostPage({
           </div>
 
           <nav
-            className="mt-10 grid border-t border-rule sm:grid-cols-2"
+            className="mt-10 grid gap-3 sm:grid-cols-2"
             aria-label="이전/다음 글"
           >
             {newer ? (
               <Link
                 href={postPath(newer.slug)}
-                className="group flex flex-col gap-2 border-b border-rule py-5 transition-colors hover:bg-surface sm:border-b-0 sm:border-r sm:pr-6"
+                className="group flex flex-col gap-2 rounded-2xl border border-rule bg-surface p-4 transition-all duration-300 hover:border-signal/40 hover:shadow-[0_18px_40px_-30px_rgba(37,99,235,0.45)]"
               >
-                <span className="label-mono flex items-center gap-1.5 text-ink-mute">
-                  <ArrowLeft className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-mute">
+                  <ArrowLeft className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
                   다음 글
                 </span>
-                <span className="font-editorial text-[14px] font-semibold leading-[1.5] text-ink transition-colors group-hover:text-signal">
+                <span className="line-clamp-2 font-display text-[13.5px] font-bold leading-[1.5] text-ink transition-colors group-hover:text-signal">
                   {newer.title}
                 </span>
               </Link>
@@ -268,13 +302,13 @@ export default async function PostPage({
             {older ? (
               <Link
                 href={postPath(older.slug)}
-                className="group flex flex-col gap-2 py-5 transition-colors hover:bg-surface sm:items-end sm:pl-6"
+                className="group flex flex-col gap-2 rounded-2xl border border-rule bg-surface p-4 transition-all duration-300 hover:border-signal/40 hover:shadow-[0_18px_40px_-30px_rgba(37,99,235,0.45)] sm:items-end sm:text-right"
               >
-                <span className="label-mono flex items-center gap-1.5 text-ink-mute">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.08em] text-ink-mute">
                   이전 글
-                  <ArrowRight className="h-3 w-3" strokeWidth={2} aria-hidden="true" />
+                  <ArrowRight className="h-3 w-3" strokeWidth={2.2} aria-hidden="true" />
                 </span>
-                <span className="font-editorial text-[14px] font-semibold leading-[1.5] text-ink transition-colors group-hover:text-signal sm:text-right">
+                <span className="line-clamp-2 font-display text-[13.5px] font-bold leading-[1.5] text-ink transition-colors group-hover:text-signal">
                   {older.title}
                 </span>
               </Link>
@@ -290,37 +324,54 @@ export default async function PostPage({
         </div>
 
         <aside className="hidden lg:block">
-          <div className="sticky top-24 space-y-8">
-            <TableOfContents items={post.toc} />
+          <div className="sticky top-24 space-y-6">
+            <div className="rounded-2xl border border-rule bg-surface p-4">
+              <div className="no-scrollbar max-h-[calc(100vh-24rem)] overflow-y-auto">
+                <TableOfContents items={post.toc} />
+              </div>
 
-            <div className="border-t border-rule pt-4">
-              <p className="label-mono text-ink-mute">이 글</p>
-              <dl className="mt-3 space-y-1.5 font-mono text-[10.5px] tracking-[0.03em]">
-                <div className="flex justify-between gap-3">
-                  <dt className="text-ink-mute">발행</dt>
-                  <dd className="text-ink-soft tabular-nums">{dotDate(post.date)}</dd>
-                </div>
-                {post.updated && post.updated !== post.date ? (
+              <div className="mt-5 border-t border-rule-soft pt-4">
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-mute">
+                  이 글
+                </p>
+                <dl className="mt-2.5 space-y-1.5 font-mono text-[10px] tracking-[0.03em]">
                   <div className="flex justify-between gap-3">
-                    <dt className="text-ink-mute">수정</dt>
-                    <dd className="text-ink-soft tabular-nums">
-                      {dotDate(post.updated)}
+                    <dt className="text-ink-mute">발행</dt>
+                    <dd className="tabular-nums text-ink-soft">
+                      {dotDate(post.date)}
                     </dd>
                   </div>
-                ) : null}
-                <div className="flex justify-between gap-3">
-                  <dt className="text-ink-mute">분량</dt>
-                  <dd className="text-ink-soft tabular-nums">
-                    {post.readingMinutes}분
-                  </dd>
+                  {post.updated && post.updated !== post.date ? (
+                    <div className="flex justify-between gap-3">
+                      <dt className="text-ink-mute">수정</dt>
+                      <dd className="tabular-nums text-ink-soft">
+                        {dotDate(post.updated)}
+                      </dd>
+                    </div>
+                  ) : null}
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-ink-mute">분량</dt>
+                    <dd className="tabular-nums text-ink-soft">
+                      {post.readingMinutes}분
+                    </dd>
+                  </div>
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-ink-mute">글자</dt>
+                    <dd className="tabular-nums text-ink-soft">
+                      {post.characterCount.toLocaleString("ko-KR")}
+                    </dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div className="mt-4 border-t border-rule-soft pt-4">
+                <p className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-mute">
+                  주제
+                </p>
+                <div className="mt-2">
+                  <CategoryChip category={post.category} asLink />
                 </div>
-                <div className="flex justify-between gap-3">
-                  <dt className="text-ink-mute">글자</dt>
-                  <dd className="text-ink-soft tabular-nums">
-                    {post.characterCount.toLocaleString("ko-KR")}
-                  </dd>
-                </div>
-              </dl>
+              </div>
             </div>
 
             <AdSlot slot={site.adsense.slotSidebar} format="rectangle" label="광고" />
@@ -330,19 +381,24 @@ export default async function PostPage({
 
       {related.length > 0 ? (
         <section className="mt-20 border-t border-rule pt-8">
-          <div className="flex items-end justify-between gap-4 pb-6">
+          <div className="flex flex-wrap items-end justify-between gap-4 pb-6">
             <div>
-              <p className="label-mono text-ink-mute">Next</p>
-              <h2 className="mt-2 font-editorial text-[1.35rem] font-semibold tracking-[-0.02em] text-ink">
+              <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-signal">
+                다음 읽을거리
+              </p>
+              <h2 className="mt-2 font-display text-[clamp(1.3rem,2.4vw,1.65rem)] font-bold tracking-[-0.025em] text-ink">
                 함께 읽으면 좋은 글
               </h2>
             </div>
             <Link
               href="/posts/"
-              className="inline-flex items-center gap-1.5 pb-1 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ink"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-rule bg-surface px-4 py-2 text-[12px] font-semibold text-ink-soft transition-colors hover:border-ink/25 hover:text-ink"
             >
               전체 목록
-              <ArrowRight className="h-3 w-3" strokeWidth={2} />
+              <ArrowRight
+                className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5"
+                strokeWidth={2}
+              />
             </Link>
           </div>
 
@@ -360,12 +416,15 @@ export default async function PostPage({
             url,
             headline: post.title,
             description: post.description,
+            image: absoluteUrl(site.ogImage),
             datePublished: post.date,
             dateModified: post.updated ?? post.date,
             inLanguage: "ko-KR",
             wordCount: post.characterCount,
             articleSection: categoryName(post.category),
             keywords: post.tags.join(", "),
+            about: post.tags.map((tag) => ({ "@type": "Thing", name: tag })),
+            isAccessibleForFree: true,
             author: {
               "@type": "Person",
               name: post.author,
@@ -375,6 +434,10 @@ export default async function PostPage({
               "@type": "Organization",
               name: site.name,
               url: site.url,
+              logo: {
+                "@type": "ImageObject",
+                url: absoluteUrl(site.ogImage),
+              },
             },
           },
           {

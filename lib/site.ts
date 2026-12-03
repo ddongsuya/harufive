@@ -24,7 +24,9 @@ export const site = {
   language: "ko",
   ogImage: "/og/default.png",
   adsense: {
-    client: process.env.NEXT_PUBLIC_ADSENSE_CLIENT ?? "",
+    client:
+      process.env.NEXT_PUBLIC_ADSENSE_CLIENT?.trim() ||
+      "ca-pub-2981574432581614",
     slotArticle: process.env.NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE ?? "",
     slotSidebar: process.env.NEXT_PUBLIC_ADSENSE_SLOT_SIDEBAR ?? "",
   },

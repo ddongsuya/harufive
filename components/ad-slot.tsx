@@ -21,7 +21,7 @@ declare global {
  * 애드센스 광고 슬롯.
  *
  * `NEXT_PUBLIC_ADSENSE_CLIENT` 또는 슬롯 ID가 설정되지 않은 빌드에서는
- * 아무 마크업도 만들지 않으므로, 승인 전에도 안전하게 배포할 수 있다.
+ * 아무 마크업도 만들지 않으므로 승인 전에도 안전하게 배포할 수 있다.
  */
 export function AdSlot({
   slot,

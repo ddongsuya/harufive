@@ -28,7 +28,7 @@ export default function AboutPage() {
         <h2>무엇을 쓰나</h2>
         <p>
           ChatGPT, Claude, Gemini 같은 대화형 AI를 실무에서 어떻게 쓰는지,
-          프롬프트를 어떻게 문서처럼 관리하는지, Zapier·Make·Apps Script 같은
+          프롬프트를 어떻게 문서처럼 관리하는지, Zapier, Make, Apps Script 같은
           도구로 어떤 반복을 없앨 수 있는지를 다룹니다. 특정 제품의 홍보 글이
           아니라, 직접 써 보고 남은 판단과 절차를 적습니다.
         </p>
@@ -58,7 +58,7 @@ export default function AboutPage() {
         <p>
           <strong>{site.author.name}</strong> ({site.author.role})이 쓰고
           운영합니다. 예비 창업자로서 1인 운영에서 반복 업무를 줄이는 방법을
-          직접 실험하고, 실패한 시도까지 남깁니다. 글에 대한 정정 요청이나
+          직접 실험하고 실패한 시도까지 남깁니다. 글에 대한 정정 요청이나
           다루었으면 하는 주제는{" "}
           <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>로
           보내 주시면 확인 후 반영합니다.
@@ -72,11 +72,11 @@ export default function AboutPage() {
           </li>
           <li>
             <strong>광고와 본문을 구분합니다.</strong> 애드센스 광고는
-            &lsquo;광고&rsquo; 표시가 있는 영역에만 게재하며, 본문 내용에 영향을
+            &lsquo;광고&rsquo; 표시가 있는 영역에만 게재하며 본문 내용에 영향을
             주지 않습니다.
           </li>
           <li>
-            <strong>저작권을 지킵니다.</strong> 남의 글을 복사하지 않고, 인용할
+            <strong>저작권을 지킵니다.</strong> 남의 글을 복사하지 않고 인용할
             때는 출처를 밝힙니다. 이미지는 직접 만들거나 사용 조건이 명확한
             것만 씁니다.
           </li>
@@ -88,7 +88,7 @@ export default function AboutPage() {
 
         <h2>이 블로그의 기술</h2>
         <p>
-          Next.js 정적 내보내기로 만들어 GitHub Pages에서 제공하며, 광고는 Google
+          Next.js 정적 내보내기로 만들어 GitHub Pages에서 제공하며 광고는 Google
           AdSense로 게재합니다. 별도 회원가입이나 로그인은 없습니다. 자세한
           내용은{" "}
           <Link href="/privacy/">개인정보처리방침</Link>과{" "}

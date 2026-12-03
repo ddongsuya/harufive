@@ -12,7 +12,7 @@ type Props = {
 
 /**
  * 카테고리를 옅은 색 알약으로 표시한다.
- * 목록의 필터 칩·카테고리 보드와 같은 기능색을 써서 같은 뜻으로 읽히게 한다.
+ * 목록의 필터 칩과 카테고리 보드와 같은 기능색을 써서 같은 뜻으로 읽히게 한다.
  */
 export function CategoryChip({ category, asLink = false, className = "" }: Props) {
   const meta = categories.find((item) => item.slug === category);

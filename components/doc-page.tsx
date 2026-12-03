@@ -8,7 +8,7 @@ type DocProps = {
   children: ReactNode;
 };
 
-/** 소개·문의·약관처럼 읽는 문서 페이지의 공통 틀. */
+/** 소개나 문의, 약관처럼 읽는 문서 페이지의 공통 틀. */
 export function DocPage({ eyebrow, title, lead, meta, children }: DocProps) {
   return (
     <div className="mx-auto w-full max-w-[1180px] px-5 pb-16 sm:px-8">

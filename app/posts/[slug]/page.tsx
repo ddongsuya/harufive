@@ -192,7 +192,7 @@ export default async function PostPage({
           <CopyButton value={url} label="이 글 링크 복사" copiedLabel="링크 복사됨" />
         </div>
 
-        {/* GEO: 본문 앞 핵심 요약 — 검색·AI 요약 도구가 먼저 읽는 한 문단. */}
+        {/* GEO: 본문 앞 핵심 요약. 검색과 AI 요약 도구가 먼저 읽는 한 문단. */}
         <aside
           aria-label="핵심 요약"
           className="mt-8 max-w-[43rem] rounded-2xl border border-rule border-l-[3px] border-l-signal bg-surface p-5 shadow-[0_1px_2px_rgba(15,23,42,0.04),0_18px_44px_-40px_rgba(15,23,42,0.35)] sm:p-6"

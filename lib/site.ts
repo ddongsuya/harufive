@@ -10,7 +10,7 @@ export const site = {
   name: "하루다섯",
   latinName: "harufive",
   url: rawSiteUrl.replace(/\/+$/, ""),
-  title: "하루다섯 · AI 툴·자동화 & 생산성 가이드",
+  title: "하루다섯: AI 툴과 자동화, 생산성 가이드",
   shortTitle: "하루다섯",
   description:
     "AI 툴과 자동화로 반복 업무를 줄이는 방법을 정리합니다. 프롬프트 설계, 노코드 자동화, 무료 AI 도구 조합까지 실무에서 바로 쓰는 가이드.",
@@ -47,14 +47,14 @@ export const categories: Category[] = [
     slug: "ai-basics",
     name: "AI 기초",
     description:
-      "챗봇과 AI 에이전트가 어떻게 다르고, 무엇을 맡길 수 있는지 정리한 글.",
+      "챗봇과 AI 에이전트가 어떻게 다르고 무엇을 맡길 수 있는지 정리한 글.",
     tone: "indigo",
   },
   {
     slug: "prompting",
     name: "프롬프트",
     description:
-      "ChatGPT·Claude 같은 도구에서 원하는 결과를 안정적으로 얻는 지시문 설계법.",
+      "ChatGPT와 Claude 같은 도구에서 원하는 결과를 안정적으로 얻는 지시문 설계법.",
     tone: "signal",
   },
   {

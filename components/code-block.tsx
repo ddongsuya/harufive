@@ -17,7 +17,7 @@ function detectLanguage(children: ReactNode): string {
 }
 
 /**
- * 본문의 코드·프롬프트 상자. 값은 화면의 글자 그대로 복사된다.
+ * 본문의 코드나 프롬프트 상자. 값은 화면의 글자 그대로 복사된다.
  * (프롬프트를 매번 긁어 옮기지 않아도 되도록 복사 단추를 항상 붙여 둔다.)
  */
 export function CodeBlock({ children }: Props) {

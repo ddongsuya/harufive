@@ -109,7 +109,7 @@ export default function RootLayout({
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
         />
-        {/* AI 검색·요약 도구가 읽는 사이트 안내문. */}
+        {/* AI 검색과 요약 도구가 읽는 사이트 안내문. */}
         <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt" />
       </head>
       <body className="flex min-h-screen flex-col bg-canvas text-ink antialiased">

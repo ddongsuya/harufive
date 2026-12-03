@@ -11,8 +11,8 @@ type Props = {
 };
 
 /**
- * 카테고리를 점 + 이름으로 표시한다.
- * 인덱스 행·상세 머리말·필터 칩이 같은 언어(점 + 작은 이름)를 쓰도록 맞춘다.
+ * 카테고리를 옅은 색 알약으로 표시한다.
+ * 목록의 필터 칩·카테고리 보드와 같은 기능색을 써서 같은 뜻으로 읽히게 한다.
  */
 export function CategoryChip({ category, asLink = false, className = "" }: Props) {
   const meta = categories.find((item) => item.slug === category);
@@ -22,11 +22,14 @@ export function CategoryChip({ category, asLink = false, className = "" }: Props
   const body = (
     <span
       className={[
-        "inline-flex items-center gap-1.5 font-mono text-[10.5px] tracking-[0.06em] text-ink-soft transition-colors",
+        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold tracking-[-0.01em] transition-colors",
+        style.soft,
+        style.text,
+        style.border,
         className,
       ].join(" ")}
     >
-      <span aria-hidden="true" className={`h-1 w-1 rounded-full ${style.solid}`} />
+      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${style.solid}`} />
       {name}
     </span>
   );
@@ -34,7 +37,10 @@ export function CategoryChip({ category, asLink = false, className = "" }: Props
   if (!asLink) return body;
 
   return (
-    <Link href={categoryPath(category)} className="inline-flex hover:text-ink">
+    <Link
+      href={categoryPath(category)}
+      className="inline-flex rounded-full transition-opacity hover:opacity-80"
+    >
       {body}
     </Link>
   );

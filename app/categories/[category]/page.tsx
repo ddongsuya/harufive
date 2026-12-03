@@ -81,19 +81,16 @@ export default async function CategoryPage({
           </li>
           <li className="truncate text-ink-soft">{category.name}</li>
         </ol>
-        <span className="label-mono hidden shrink-0 text-ink-mute tabular-nums sm:block">
-          {pad(posts.length)} Article
-        </span>
       </nav>
 
       <header className="border-b border-rule pt-10 pb-8 sm:pt-14 sm:pb-10">
-        <p className="label-mono flex items-center gap-2 text-ink-mute">
-          <span aria-hidden="true" className={`h-1 w-1 rounded-full ${catTone.solid}`} />
+        <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft shadow-sm">
+          <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${catTone.solid}`} />
           카테고리
         </p>
         <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h1 className="font-editorial text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold leading-[1.26] tracking-[-0.03em] text-ink">
+            <h1 className="font-display text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold leading-[1.26] tracking-[-0.03em] text-ink">
               {category.name}
             </h1>
             <p className="mt-3.5 max-w-xl text-[13.5px] leading-[1.85] text-ink-soft">
@@ -111,7 +108,7 @@ export default async function CategoryPage({
           <PostIndex posts={posts} />
         ) : (
           <div className="border-b border-t border-rule py-16 text-center">
-            <p className="font-editorial text-[1.1rem] font-semibold text-ink">
+            <p className="font-display text-[1.1rem] font-semibold text-ink">
               이 칸에는 아직 글이 없습니다
             </p>
             <p className="mt-2 text-[13px] text-ink-soft">
@@ -142,7 +139,7 @@ export default async function CategoryPage({
               <li key={item.slug}>
                 <Link
                   href={categoryPath(item.slug)}
-                  className="group flex items-center justify-between gap-3 border border-rule px-3 py-2.5 transition-colors hover:border-ink"
+                  className="group flex items-center justify-between gap-3 rounded-xl border border-rule bg-surface px-3.5 py-3 transition-colors hover:border-signal/40"
                 >
                   <span className="flex items-center gap-2 text-[13px] text-ink-soft transition-colors group-hover:text-ink">
                     <span

@@ -31,13 +31,13 @@ export default function ContactPage() {
       title="문의하기"
       lead="블로그에 관한 문의는 아래 메일로 보내 주세요. 영업일 기준 2~3일 안에 답장 드립니다."
     >
-      <div className="border border-rule bg-surface p-6">
-        <p className="label-mono text-ink-mute">이메일</p>
+      <div className="rounded-2xl border border-rule bg-surface p-6 shadow-[0_1px_2px_rgba(15,23,42,0.04)]">
+        <p className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-mute">이메일</p>
         <a
           href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(
             "[하루다섯] 문의",
           )}`}
-          className="mt-2 inline-block font-editorial text-[1.35rem] font-semibold tracking-[-0.02em] text-ink underline decoration-signal/40 underline-offset-4 transition-colors hover:decoration-signal"
+          className="mt-2 inline-block break-all font-display text-[1.3rem] font-bold tracking-[-0.02em] text-ink underline decoration-signal/35 underline-offset-4 transition-colors hover:decoration-signal"
         >
           {site.contactEmail}
         </a>
@@ -51,17 +51,17 @@ export default function ContactPage() {
         </ul>
       </div>
 
-      <div className="mt-10 border-t border-rule">
+      <div className="mt-10 overflow-hidden rounded-2xl border border-rule bg-surface">
         {topics.map((topic, index) => (
           <div
             key={topic.title}
-            className="flex gap-4 border-b border-rule py-5 sm:gap-6"
+            className="flex gap-4 border-b border-rule-soft px-5 py-5 last:border-b-0 sm:gap-6"
           >
             <span className="shrink-0 pt-0.5 font-mono text-[9.5px] tabular-nums tracking-[0.1em] text-signal">
               {String(index + 1).padStart(2, "0")}
             </span>
             <div>
-              <h2 className="font-editorial text-[1.02rem] font-semibold tracking-[-0.01em] text-ink">
+              <h2 className="font-display text-[1.02rem] font-semibold tracking-[-0.01em] text-ink">
                 {topic.title}
               </h2>
               <p className="mt-1.5 text-[13px] leading-[1.85] text-ink-soft">

@@ -99,13 +99,13 @@ export default function AboutPage() {
       <div className="mt-10 flex flex-wrap gap-2">
         <Link
           href="/posts/"
-          className="bg-ink px-5 py-2.5 text-[12.5px] font-semibold text-surface transition-colors hover:bg-ink/90"
+          className="rounded-full bg-signal px-5 py-2.5 text-[12.5px] font-semibold text-white shadow-[0_8px_24px_-12px_rgba(37,99,235,0.6)] transition-colors hover:bg-blue-700"
         >
           글 전체 보기
         </Link>
         <Link
           href="/contact/"
-          className="border border-rule px-5 py-2.5 text-[12.5px] font-semibold text-ink-soft transition-colors hover:border-ink hover:text-ink"
+          className="rounded-full border border-rule bg-surface px-5 py-2.5 text-[12.5px] font-semibold text-ink-soft transition-colors hover:border-ink/25 hover:text-ink"
         >
           문의하기
         </Link>

@@ -77,18 +77,15 @@ export default async function TagPage({
           </li>
           <li className="truncate text-ink-soft">#{name}</li>
         </ol>
-        <span className="label-mono hidden shrink-0 text-ink-mute tabular-nums sm:block">
-          {pad(posts.length)} Article
-        </span>
       </nav>
 
       <header className="border-b border-rule pt-10 pb-8 sm:pt-14 sm:pb-10">
-        <p className="label-mono flex items-center gap-2 text-ink-mute">
-          <span aria-hidden="true" className="h-1 w-1 rounded-full bg-signal" />
+        <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft shadow-sm">
+          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
           태그
         </p>
         <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-          <h1 className="font-editorial text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold leading-[1.26] tracking-[-0.03em] text-ink">
+          <h1 className="font-display text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold leading-[1.26] tracking-[-0.03em] text-ink">
             #{name}
           </h1>
           <p className="label-mono pb-1 text-ink-mute tabular-nums">
@@ -114,7 +111,7 @@ export default async function TagPage({
               <li key={item.slug}>
                 <Link
                   href={tagPath(item.name)}
-                  className="inline-flex items-center gap-1.5 border border-rule px-2 py-1 font-mono text-[10.5px] tracking-[0.02em] text-ink-soft transition-colors hover:border-ink hover:text-ink"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-surface px-2.5 py-1 font-mono text-[10.5px] tracking-[0.02em] text-ink-soft transition-colors hover:border-ink/25 hover:text-ink"
                 >
                   #{item.name}
                   <span className="text-ink-mute/60 tabular-nums">{item.count}</span>

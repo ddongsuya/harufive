@@ -15,7 +15,7 @@ export function ReadingProgress() {
   return (
     <motion.div
       aria-hidden="true"
-      className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-signal"
+      className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-gradient-to-r from-signal to-[#60a5fa]"
       style={{ scaleX: reduce ? scrollYProgress : scaleX }}
     />
   );

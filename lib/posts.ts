@@ -217,9 +217,10 @@ export function getAllTags(): TagInfo[] {
 /** 같은 카테고리 글을 먼저, 그다음 태그가 겹치는 글을 이어 붙인다. */
 export function getRelatedPosts(post: Post, limit = 3): Post[] {
   const others = getAllPosts().filter((item) => item.slug !== post.slug);
+  /** 태그가 겹치는 글을 먼저 보고 같은 카테고리는 그다음에 본다. */
   const score = (item: Post) => {
     const sharedTags = item.tags.filter((tag) => post.tags.includes(tag)).length;
-    return (item.category === post.category ? 10 : 0) + sharedTags;
+    return sharedTags * 4 + (item.category === post.category ? 2 : 0);
   };
 
   return others

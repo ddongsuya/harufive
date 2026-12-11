@@ -69,7 +69,7 @@ export default async function TagPage({
           </li>
           <li>
             <Link href="/posts/" className="transition-colors hover:text-ink">
-              태그
+              가이드
             </Link>
           </li>
           <li aria-hidden="true" className="opacity-50">

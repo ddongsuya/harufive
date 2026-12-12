@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DocPage } from "@/components/doc-page";
 import { categories, site } from "@/lib/site";
+import { formatDate, getAllPosts } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: "블로그 소개",
@@ -11,6 +12,9 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const posts = getAllPosts();
+  const firstPostDate = posts[posts.length - 1]?.date ?? "";
+
   return (
     <DocPage
       eyebrow="소개"
@@ -62,6 +66,14 @@ export default function AboutPage() {
           다루었으면 하는 주제는{" "}
           <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>로
           보내 주시면 확인 후 반영합니다.
+        </p>
+
+        <h2>운영 현황</h2>
+        <p>
+          {`${formatDate(firstPostDate)}에 첫 글을 올렸고, 지금까지 ${posts.length}편을 발행했습니다.`}{" "}
+          새 글은 하루에 한 편씩 올리고, 가격이나 한도처럼 바뀌는
+          값이 담긴 글은 다시 확인해 수정일을 남겨 갱신합니다. 발행한 글 전체는{" "}
+          <Link href="/posts/">글 목록</Link>에서 볼 수 있습니다.
         </p>
 
         <h2>편집 원칙</h2>

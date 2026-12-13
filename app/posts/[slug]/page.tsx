@@ -270,10 +270,10 @@ export default async function PostPage({
                 {site.author.bio} 이 글에서 다룬 도구는 직접 써 보고 정리했으며,
                 광고나 협찬 없이 작성했습니다.{" "}
                 <Link
-                  href="/about/"
+                  href="/editorial/"
                   className="font-medium text-signal underline decoration-signal/30 underline-offset-4 transition-colors hover:decoration-signal"
                 >
-                  편집 원칙 보기
+                  편집·검수 기준 보기
                 </Link>
               </p>
             </div>

@@ -42,6 +42,8 @@ export function GET() {
   lines.push(`- 홈: ${site.url}/`);
   lines.push(`- 전체 가이드: ${absoluteUrl("/posts/")}`);
   lines.push(`- 블로그 소개: ${absoluteUrl("/about/")}`);
+  lines.push(`- 편집·검수 기준: ${absoluteUrl("/editorial/")}`);
+  lines.push(`- 개인정보처리방침: ${absoluteUrl("/privacy/")}`);
   lines.push(`- 문의: ${absoluteUrl("/contact/")}`);
   lines.push(`- RSS: ${absoluteUrl("/feed.xml")}`);
   lines.push(`- 사이트맵: ${absoluteUrl("/sitemap.xml")}`);
@@ -84,6 +86,9 @@ export function GET() {
   );
   lines.push(
     `- 내용 정정이나 주제 제안은 ${site.contactEmail} 로 보내 주시면 확인 후 반영합니다.`,
+  );
+  lines.push(
+    `- 글을 쓰고 확인하는 절차는 ${absoluteUrl("/editorial/")} 에 공개되어 있습니다.`,
   );
   lines.push("");
 

@@ -11,6 +11,7 @@ const groups = [
     links: [
       { href: "/posts/", label: "가이드 전체" },
       { href: "/about/", label: "블로그 소개" },
+      { href: "/editorial/", label: "편집·검수 기준" },
       { href: "/contact/", label: "문의하기" },
     ],
   },

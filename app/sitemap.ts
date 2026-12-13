@@ -3,7 +3,7 @@ import { categories, site } from "@/lib/site";
 import {
   categoryPath,
   getAllPosts,
-  getAllTags,
+  getIndexableTags,
   getPostsByCategory,
   getPostsByTag,
   postPath,
@@ -36,9 +36,10 @@ function latestChange(
 /** 운영 정책 문서는 글 발행과 무관하게 고친 날만 lastmod 로 적는다. */
 const policyUpdated = {
   about: "2026-12-13",
-  contact: "2026-12-04",
-  privacy: "2026-12-04",
-  terms: "2026-12-04",
+  editorial: "2026-12-13",
+  contact: "2026-12-13",
+  privacy: "2026-12-13",
+  terms: "2026-12-13",
 } as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -66,6 +67,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: toDate(policyUpdated.about),
       changeFrequency: "monthly",
       priority: 0.5,
+    },
+    {
+      url: `${site.url}/editorial/`,
+      lastModified: toDate(policyUpdated.editorial),
+      changeFrequency: "monthly",
+      priority: 0.4,
     },
     {
       url: `${site.url}/contact/`,
@@ -103,7 +110,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  const tagPages: MetadataRoute.Sitemap = getAllTags().map((tag) => ({
+  /** 글이 한 편뿐인 태그 페이지는 noindex 로 색인을 막고 sitemap 에서도 뺄다. */
+  const tagPages: MetadataRoute.Sitemap = getIndexableTags().map((tag) => ({
     url: `${site.url}${tagPath(tag.name)}`,
     lastModified: toDate(latestChange(getPostsByTag(tag.name), latestPostChange)),
     changeFrequency: "weekly",

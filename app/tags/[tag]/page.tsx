@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { PostIndex } from "@/components/post-index";
 import { site } from "@/lib/site";
-import { getAllTags, getPostsByTag, tagPath, toSummary } from "@/lib/posts";
+import { getAllTags, getPostsByTag, isThinTag, tagPath, toSummary } from "@/lib/posts";
 
 type Params = { tag: string };
 
@@ -37,6 +37,8 @@ export async function generateMetadata({
     title: `#${name} 글 모음`,
     description: `${name} 태그로 정리한 ${site.name}의 글 목록입니다.`,
     alternates: { canonical: tagPath(name) },
+    // 글이 한 편뿐인 태그는 탐색용으로만 남기고 색인은 막는다. 링크는 따라가게 둔다.
+    robots: isThinTag(name) ? { index: false, follow: true } : undefined,
   };
 }
 

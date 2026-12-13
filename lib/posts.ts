@@ -202,6 +202,24 @@ export function getPostsByTag(tag: string): Post[] {
 
 export type TagInfo = { name: string; slug: string; count: number };
 
+/**
+ * 태그 페이지를 검색 색인에 남기는 최소 글 수.
+ * 글이 한 편뿐인 태그가 대부분이라 그대로 두면 색인 예산이 목록 페이지로
+ * 새어 나가고, 얇은 목록만 색인되는 상태가 된다. 기준에 못 미치는 태그는
+ * 글에서 이어지는 탐색용으로만 남기고 robots noindex 로 색인을 막는다.
+ */
+export const TAG_INDEX_MIN_POSTS = 2;
+
+/** 색인을 막아야 하는 태그인지. 글 수가 기준보다 적으면 true. */
+export function isThinTag(name: string): boolean {
+  return getPostsByTag(name).length < TAG_INDEX_MIN_POSTS;
+}
+
+/** sitemap 에 넣을 태그만 골라 낸다. */
+export function getIndexableTags(): TagInfo[] {
+  return getAllTags().filter((tag) => tag.count >= TAG_INDEX_MIN_POSTS);
+}
+
 export function getAllTags(): TagInfo[] {
   const counts = new Map<string, number>();
   for (const post of getAllPosts()) {

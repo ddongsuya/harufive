@@ -12,10 +12,12 @@ import { AdSlot } from "@/components/ad-slot";
 import { JsonLd } from "@/components/json-ld";
 import { MdxContent } from "@/components/mdx-content";
 import { PostIndex } from "@/components/post-index";
+import { PricingSeries } from "@/components/pricing-series";
 import { TableOfContents } from "@/components/table-of-contents";
 import { ReadingProgress } from "@/components/reading-progress";
 import { CopyButton } from "@/components/copy-button";
 import { CategoryChip } from "@/components/category-chip";
+import { isPricingSeriesPost } from "@/lib/pricing-series";
 import { categoryName, site } from "@/lib/site";
 import {
   absoluteUrl,
@@ -378,6 +380,10 @@ export default async function PostPage({
           </div>
         </aside>
       </div>
+
+      {isPricingSeriesPost(post.slug) ? (
+        <PricingSeries currentSlug={post.slug} />
+      ) : null}
 
       {related.length > 0 ? (
         <section className="mt-20 border-t border-rule pt-8">

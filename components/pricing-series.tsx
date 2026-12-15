@@ -20,7 +20,7 @@ export function PricingSeries({ currentSlug }: { currentSlug: string }) {
         id="pricing-series-title"
         className="mt-2 font-display text-[clamp(1.15rem,2.2vw,1.4rem)] font-bold tracking-[-0.02em] text-ink"
       >
-        AI 도구 {PRICING_SERIES.length}개의 무료 범위와 유료 전환 기준
+        AI 도구 {`${PRICING_SERIES.length}개의 무료 범위와 유료 전환 기준`}
       </h2>
       <p className="mt-2 text-[13px] leading-[1.7] text-ink-soft">
         같은 방식으로 확인한 글을 도구별로 모았습니다. 결제할 도구만 골라

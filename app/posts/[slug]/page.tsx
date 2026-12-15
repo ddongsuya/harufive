@@ -11,12 +11,14 @@ import {
 import { AdSlot } from "@/components/ad-slot";
 import { JsonLd } from "@/components/json-ld";
 import { MdxContent } from "@/components/mdx-content";
+import { DataRecoverySeries } from "@/components/data-recovery-series";
 import { PostIndex } from "@/components/post-index";
 import { PricingSeries } from "@/components/pricing-series";
 import { TableOfContents } from "@/components/table-of-contents";
 import { ReadingProgress } from "@/components/reading-progress";
 import { CopyButton } from "@/components/copy-button";
 import { CategoryChip } from "@/components/category-chip";
+import { isDataRecoveryPost } from "@/lib/data-recovery-series";
 import { isPricingSeriesPost } from "@/lib/pricing-series";
 import { categoryName, site } from "@/lib/site";
 import {
@@ -383,6 +385,10 @@ export default async function PostPage({
 
       {isPricingSeriesPost(post.slug) ? (
         <PricingSeries currentSlug={post.slug} />
+      ) : null}
+
+      {isDataRecoveryPost(post.slug) ? (
+        <DataRecoverySeries currentSlug={post.slug} />
       ) : null}
 
       {related.length > 0 ? (

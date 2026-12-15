@@ -1,0 +1,44 @@
+export type DataRecoveryItem = {
+  slug: string;
+  /** 카드에 쓰는 짧은 이름. 글 제목은 길어서 목록에서 잘린다. */
+  label: string;
+  /** 그 글에서 다루는 증상 한 줄. 새로 지어내지 말고 글 도입부의 표현만 옮긴다. */
+  symptom: string;
+};
+
+/**
+ * 엑셀·CSV·PDF가 깨졌을 때의 데이터 복구 시리즈.
+ * 이 목록에 들어간 글은 본문 아래에 같은 목록을 서로 걸어 둔다.
+ * 글을 발행할 때 여기 한 줄을 더한다.
+ */
+export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
+  {
+    slug: "spreadsheet-formula-errors-ai-fix",
+    label: "수식 오류: #N/A, #VALUE!, #REF!",
+    symptom: "오류 코드를 먼저 읽고 원인을 좁히는 순서",
+  },
+  {
+    slug: "excel-xlookup-vlookup-na-error-fix",
+    label: "VLOOKUP #N/A",
+    symptom: "표에 있는 값인데 #N/A면 키가 어긋난 자리부터",
+  },
+  {
+    slug: "csv-excel-encoding-ai-cleanup",
+    label: "CSV 한글 깨짐·열 밀림",
+    symptom: "인코딩과 구분자, 사라진 앞자리 0 복구",
+  },
+  {
+    slug: "scan-pdf-ocr-ai-cleanup",
+    label: "스캔 PDF 글자 깨짐",
+    symptom: "그림 PDF인지 글꼴이 깨진 건지 먼저 가르기",
+  },
+  {
+    slug: "pdf-table-doc-ai-routine",
+    label: "PDF·표 정리 루틴",
+    symptom: "무엇을 AI에 맡기고 무엇을 남길지부터",
+  },
+];
+
+export function isDataRecoveryPost(slug: string): boolean {
+  return DATA_RECOVERY_SERIES.some((item) => item.slug === slug);
+}

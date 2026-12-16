@@ -23,6 +23,11 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
     symptom: "표에 있는 값인데 #N/A면 키가 어긋난 자리부터",
   },
   {
+    slug: "excel-number-stored-as-text-fix",
+    label: "텍스트로 저장된 숫자",
+    symptom: "초록 삼각형이 붙은 열에서 SUM 합계가 0으로 나올 때",
+  },
+  {
     slug: "csv-excel-encoding-ai-cleanup",
     label: "CSV 한글 깨짐·열 밀림",
     symptom: "인코딩과 구분자, 사라진 앞자리 0 복구",

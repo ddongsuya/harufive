@@ -18,6 +18,11 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
     symptom: "오류 코드를 먼저 읽고 원인을 좁히는 순서",
   },
   {
+    slug: "excel-name-error-fix",
+    label: "#NAME? 이름 오류",
+    symptom: "함수 이름, 이름 정의, 버전을 차례로 확인하는 순서",
+  },
+  {
     slug: "excel-xlookup-vlookup-na-error-fix",
     label: "VLOOKUP #N/A",
     symptom: "표에 있는 값인데 #N/A면 키가 어긋난 자리부터",

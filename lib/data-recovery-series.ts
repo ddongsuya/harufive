@@ -18,6 +18,11 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
     symptom: "오류 코드를 먼저 읽고 원인을 좁히는 순서",
   },
   {
+    slug: "excel-ref-error-fix",
+    label: "#REF! 참조 오류",
+    symptom: "지워진 셀과 시트, 범위를 넘은 인수를 차례로 확인",
+  },
+  {
     slug: "excel-name-error-fix",
     label: "#NAME? 이름 오류",
     symptom: "함수 이름, 이름 정의, 버전을 차례로 확인하는 순서",

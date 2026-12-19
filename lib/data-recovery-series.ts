@@ -18,6 +18,11 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
     symptom: "오류 코드를 먼저 읽고 원인을 좁히는 순서",
   },
   {
+    slug: "excel-value-error-fix",
+    label: "#VALUE! 형식 오류",
+    symptom: "숫자처럼 보이던 값이 글자로 저장돼 있거나 보이지 않는 공백이 붙었을 때",
+  },
+  {
     slug: "excel-ref-error-fix",
     label: "#REF! 참조 오류",
     symptom: "지워진 셀과 시트, 범위를 넘은 인수를 차례로 확인",

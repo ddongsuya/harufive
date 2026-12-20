@@ -57,6 +57,11 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
     label: "PDF·표 정리 루틴",
     symptom: "무엇을 AI에 맡기고 무엇을 남길지부터",
   },
+  {
+    slug: "google-sheets-importrange-error-fix",
+    label: "IMPORTRANGE 연결 오류",
+    symptom: "다른 시트의 값이 #REF!나 로드 중…에 멈춰 있을 때",
+  },
 ];
 
 export function isDataRecoveryPost(slug: string): boolean {

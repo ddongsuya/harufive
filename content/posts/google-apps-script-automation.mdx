@@ -2,7 +2,7 @@
 title: "구글 스프레드시트 자동화: Apps Script 트리거까지 붙이는 순서"
 description: "구글 스프레드시트 자동화는 시트에 붙는 Apps Script로 시작합니다. AI에게 코드를 받는 요청문, 단순 트리거와 설치형 트리거의 차이, 안 될 때의 진단 순서, 6분 실행 제한과 쿼터까지 정리했습니다."
 date: 2026-12-03
-updated: 2026-12-19
+updated: 2026-12-21
 category: "automation"
 tags: ["Google Apps Script", "구글 스프레드시트", "업무 자동화", "Gmail 자동화"]
 ---
@@ -335,4 +335,4 @@ Apps Script의 진입 장벽은 문법이 아니라 실행 조건입니다. 같�
 
 오늘 할 일은 하나면 충분합니다. 시트 하나를 복사하고 폼 응답이 들어오면 확인 메일이 가는 예제를 붙여 보세요. 트리거 화면에서 함수 이름을 정확히 고르고 실행 기록에서 성공 한 줄을 확인하는 것까지가 첫 사이클입니다. 그 사이클을 한 번 돌고 나면 나머지 자동화는 같은 순서의 반복입니다.
 
-자동화를 어디서부터 시작할지 고르는 순서는 [반복 업무 자동화, 어디서부터 시작할까](/posts/automation-first-steps/)에, 시트 수식 자체가 말썽일 때는 [엑셀과 구글 시트 수식 오류 8종](/posts/spreadsheet-formula-errors-ai-fix/)에 정리해 두었습니다. AI가 준 코드를 그대로 믿지 않고 검증하는 절차는 [AI 답변이 틀렸을 때 알아채는 법](/posts/verify-ai-answers/), 메일함 자체를 규칙으로 줄이는 방법은 [메일함 정리 자동화 3단계](/posts/inbox-triage-3-steps/)를 참고하세요. 지시문을 매번 새로 쓰지 않도록 정리하는 방법은 [ChatGPT와 Claude 실무 프롬프트 5가지 구조](/posts/prompt-structure-5/)에서 이어집니다.
+자동화를 어디서부터 시작할지 고르는 순서는 [반복 업무 자동화, 어디서부터 시작할까](/posts/automation-first-steps/)에, 시트 수식 자체가 말썽일 때는 [엑셀과 구글 시트 수식 오류 8종](/posts/spreadsheet-formula-errors-ai-fix/)에 정리해 두었습니다. AI가 준 코드를 그대로 믿지 않고 검증하는 절차는 [AI 답변이 틀렸을 때 알아채는 법](/posts/verify-ai-answers/), 메일함 자체를 규칙으로 줄이는 방법은 [메일함 정리 자동화 3단계](/posts/inbox-triage-3-steps/)를 참고하세요. 지시문을 매번 새로 쓰지 않도록 정리하는 방법은 [ChatGPT와 Claude 실무 프롬프트 5가지 구조](/posts/prompt-structure-5/)에서 이어집니다. 또한 다른 파일의 값을 가져오는 IMPORTRANGE가 로딩에서 멈추거나 요청 한도에 걸릴 때 Apps Script로 옮길지 판단하는 기준은 [구글 시트 IMPORTRANGE 오류: 액세스 허용과 로딩 지연 해결](/posts/google-sheets-importrange-error-fix/)에 정리해 두었습니다.

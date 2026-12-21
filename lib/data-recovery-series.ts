@@ -62,6 +62,11 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
     label: "IMPORTRANGE 연결 오류",
     symptom: "다른 시트의 값이 #REF!나 로드 중…에 멈춰 있을 때",
   },
+  {
+    slug: "excel-circular-reference-fix",
+    label: "순환 참조 경고",
+    symptom: "합계가 자기 셀을 포함하거나 두 셀이 서로를 볼 때",
+  },
 ];
 
 export function isDataRecoveryPost(slug: string): boolean {

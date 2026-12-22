@@ -67,6 +67,11 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
     label: "순환 참조 경고",
     symptom: "합계가 자기 셀을 포함하거나 두 셀이 서로를 볼 때",
   },
+  {
+    slug: "excel-file-cannot-open-corrupted-fix",
+    label: "파일이 손상되어 열 수 없음",
+    symptom: "확장자 불일치와 손상을 가른 뒤 사본으로 복구하는 순서",
+  },
 ];
 
 export function isDataRecoveryPost(slug: string): boolean {

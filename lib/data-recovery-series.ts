@@ -72,6 +72,11 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
     label: "파일이 손상되어 열 수 없음",
     symptom: "확장자 불일치와 손상을 가른 뒤 사본으로 복구하는 순서",
   },
+  {
+    slug: "pdf-cannot-open-fix",
+    label: "PDF가 열리지 않음",
+    symptom: "불러오기 오류와 암호, 파일 손상을 가르는 순서",
+  },
 ];
 
 export function isDataRecoveryPost(slug: string): boolean {

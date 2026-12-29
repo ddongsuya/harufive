@@ -3,11 +3,8 @@ import { categories, site } from "@/lib/site";
 import {
   categoryPath,
   getAllPosts,
-  getIndexableTags,
   getPostsByCategory,
-  getPostsByTag,
   postPath,
-  tagPath,
 } from "@/lib/posts";
 
 export const dynamic = "force-static";
@@ -35,7 +32,7 @@ function latestChange(
 
 /** 운영 정책 문서는 글 발행과 무관하게 고친 날만 lastmod 로 적는다. */
 const policyUpdated = {
-  about: "2026-12-13",
+  about: "2026-12-29",
   editorial: "2026-12-13",
   contact: "2026-12-13",
   privacy: "2026-12-13",
@@ -110,13 +107,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  /** 글이 한 편뿐인 태그 페이지는 noindex 로 색인을 막고 sitemap 에서도 뺄다. */
-  const tagPages: MetadataRoute.Sitemap = getIndexableTags().map((tag) => ({
-    url: `${site.url}${tagPath(tag.name)}`,
-    lastModified: toDate(latestChange(getPostsByTag(tag.name), latestPostChange)),
-    changeFrequency: "weekly",
-    priority: 0.4,
-  }));
-
-  return [...staticPages, ...postPages, ...categoryPages, ...tagPages];
+  // 태그 페이지는 모두 noindex 로 색인을 막고 sitemap 에도 넣지 않는다.
+  return [...staticPages, ...postPages, ...categoryPages];
 }

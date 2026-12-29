@@ -1,0 +1,164 @@
+---
+title: "AI 에이전트 작업별 세팅: Claude Code, Gemini, Grok Build, Codex"
+description: "Claude Code와 Projects, Gemini(Antigravity CLI, Deep Research), Grok Build와 X 검색, ChatGPT와 Codex를 작업별로 고르고 세팅하는 순서입니다. 2026년 12월 공식 문서로 확인하고 정리했습니다."
+date: 2026-12-30
+updated: 2026-12-30
+category: "tools"
+tags: ["AI 툴", "Claude", "ChatGPT", "AI 도구 비교"]
+---
+
+수요일 오후 세 시, 새 기능을 조사했다는 메모 하나를 들고 자리에 앉으면 창이 벌써 여섯 개다. 터미널에서는 Claude Code가 테스트를 돌리고 있고 ChatGPT 창에는 Codex 클라우드 작업이 굴러가는 중이다. 한편 Gemini 앱에는 어제 저녁에 걸어 둔 Deep Research 보고서가 기다리고 Grok에는 X에서 갓 올라온 반응이 쌓여 있다. 도구는 넉넉한데 정작 이 메모를 어느 창에 먼저 넣어야 할지는 매번 그때그때 정한다.
+
+12월 마지막 주는 유독 바뀐 것이 많았다. Claude Code는 12월 21일 2.1.354에서 Opus 5.6과 Sonnet 5.6을 기본 모델로 올렸다. ChatGPT는 12월 11일 GPT-6.3 Astra를 내놓은 뒤 14일에 Chat과 Work 탭을 하나로 합쳤고 Gemini는 같은 날 새 Gemini 에이전트를 한국어로도 열었다. 특히 Grok은 Cursor를 Grok Build로 바꾼 뒤 첫 달을 보내는 중이다. 지난달에 맞춰 둔 설정을 그대로 쓰면 빈 화면이나 오류를 만나기 쉬운 시기다.
+
+<Callout type="note" title="확인한 문서 (2026년 12월 29일~30일)">
+Claude Code 변경 기록과 문서(2.1.358), Claude 고객센터의 Projects와 Claude Duet 문서, Claude 변경 기록, Google Antigravity 문서와 Google Developers Blog의 Gemini CLI 전환 공지, Gemini 앱 고객센터의 Deep Research 문서와 Gemini 출시 노트, Grok 뉴스와 개발자 문서의 X search 페이지, ChatGPT Learn의 What's new와 Codex changelog, OpenAI 고객센터의 Deep research와 Codex Cloud 문서를 확인했다. 다만 모델 이름과 한도, 가격은 몇 주 단위로 바뀌니 결제나 팀 도입 전에 각 문서를 다시 확인하세요.
+</Callout>
+
+## 네 창을 가르는 기준은 작업이 끝나는 곳
+
+도구를 고를 때 모델 성능 순위부터 찾는 습관은 석 달이면 다시 시작해야 한다. 반면 작업이 끝나는 곳과 내가 어디까지 확인해야 하는지는 도구가 바뀌어도 잘 흔들리지 않는다. 그래서 요청을 받으면 먼저 결과물이 어디에 남는지 묻는다. 내 저장소의 커밋인지, 클라우드 가상 머신 안의 브랜치인지, 내 드라이브의 문서인지, 웹 게시물의 인용인지에 따라 필요한 도구와 세팅이 달라진다.
+
+두 번째 질문은 내가 계속 지켜봐야 하는 일인지다. 테스트가 깨진 이유를 좁히는 일은 대화를 붙잡고 오가야 하니 로컬 터미널이 편하다. 반대로 한 시간쯤 걸려도 상관없는 저장소 정리나 조사 보고서는 던져 두고 다른 일을 해야 하므로 클라우드 세션이나 Deep research가 맞는다. 세 번째는 틀렸을 때 확인할 방법이 있는지다. 테스트가 있고 결과가 눈에 보이면 조건만 잘 적어 주면 에이전트에 맡길 수 있지만 인용이 달린 조사 보고서는 원문을 열어 보는 시간이 따로 든다.
+
+아래 표는 12월 말 기준으로 자주 들어오는 일을 여덟 경우로 나눠 첫 번째로 여는 창과 미리 해 둘 세팅을 적은 것이다. 도구가 하나만 정답인 일은 드물고 대부분은 두 후보 사이에서 시작점을 정하는 정도로 봐도 된다.
+
+| 작업 | 먼저 여는 창 | 미리 해 둘 세팅 | 끝에 확인할 것 |
+| --- | --- | --- | --- |
+| 내 저장소 수정과 리팩터링 | Claude Code(로컬 터미널) | CLAUDE.md 정리, `/goal`에 테스트 조건 | 테스트 통과, 바뀐 파일 목록 |
+| 모르는 저장소 훑기, 이슈 하나 처리 | Claude Code 클라우드 세션 | GitHub 연결, `claude --cloud` | diff와 PR, 권한 모드 |
+| Google 계정으로 가볍게 저장소 작업 | Antigravity CLI(`agy`) | Google 로그인, `agy usage` 확인 | Gemini 쿼터 남은 양 |
+| 팀이 함께하는 이관과 기능 작업 | Grok Build Projects | `/import-claude`로 설정 이식, 팀 서비스 계정 | 공유 컨텍스트와 권한 |
+| 회사 메일과 드라이브 자료를 엮는 조사 | Gemini Deep Research | 소스에서 Gmail, Drive 선택 | 인용한 원문과 날짜 |
+| 공개 웹과 첨부 파일 중심의 긴 보고서 | ChatGPT Deep research | Sites 지정, 계획 수정 | 인용 링크와 누락된 조건 |
+| X에서 갓 올라온 반응과 여론 | Grok 앱 | 검색 범위와 날짜 | 원문 게시물과 시각 |
+| 매일 아침 정리와 답장 초안 | Claude Duet, Gemini agent | 연결 앱 승인 목록 | 승인 요청과 초안 |
+
+표에서 눈에 띄는 줄은 마지막이다. 한 달 전만 해도 매일 아침 정리는 자동화 도구나 스크립트로 만들었다. 12월에는 Claude Duet이 정식으로 열리고 Gemini agent가 한국에 풀리면서 개인 에이전트에게 맡기는 쪽이 기본 선택지가 됐다. 다만 이들은 내 메일과 캘린더를 읽고 대신 행동하므로 승인 규칙을 먼저 정해 두어야 한다. 두 도구를 같은 업무로 직접 재 보는 방법은 [ChatGPT vs Claude, 작업별 선택 기준](/posts/chatgpt-vs-claude-task-fit/)에 정리해 두었다.
+
+## Claude Code, 저장소에 지침부터 넣는 순서
+
+Claude Code는 Pro, Max, Ultra, Team, Enterprise 요금제나 Console 계정이 있어야 하고 Free에는 없다. 설치 명령은 아래 코드 블록에 모아 두었다. npm으로 깔 때는 Node 18 이상이 필요하며 `sudo`를 붙이면 나중에 자동 업데이트가 막히니 붙이지 않는다. 다만 설치 뒤에는 새 터미널에서 `claude --version`으로 확인해야 한다.
+
+저장소에 처음 들어갔을 때 제일 먼저 할 일은 `/init`이다. 코드베이스를 훑어 빌드 명령과 테스트 방법, 디렉터리 구조가 담긴 CLAUDE.md 초안을 만들어 준다. 이때 저장소에 Codex의 AGENTS.md나 Gemini CLI 설정이 보이면 `/import`로 가져올지 물어본다. 도구를 갈아탈 때 지침을 다시 쓰지 않아도 되는 부분이다. 또한 `/memory`로 문장을 다듬고 사내 도구가 필요하면 `/mcp`, 승인 규칙은 `/permissions`에서 정한다. CLAUDE.md를 쓰는 법은 [CLAUDE.md와 AGENTS.md 작성법](/posts/claude-md-agents-md-instruction-guide/)에 따로 정리해 두었다.
+
+여기서 CLAUDE.md와 헷갈리는 것이 자동 메모리(auto memory)다. CLAUDE.md는 내가 쓰는 규칙이고 자동 메모리는 Claude가 작업 중에 받은 수정 사항을 스스로 적어 두는 기록이다. 저장소마다 `~/.claude/projects/<프로젝트>/memory/` 아래에 MEMORY.md 색인과 주제 파일로 쌓이고 세션을 열 때 MEMORY.md의 앞 200줄 또는 25KB까지만 읽는다. 종류는 내 역할과 취향(user), 내가 준 수정과 확인한 방식(feedback), 코드로는 알 수 없는 진행 상황(project), 이슈 트래커처럼 바깥 정보의 위치(reference)로 나뉜다. 로컬 세션에서는 기본으로 켜져 있고 `/memory`에서 끌 수 있다. 다만 자동 메모리는 코드에서 읽어 낼 수 있는 구조나 CLAUDE.md에 이미 적힌 내용은 저장하지 않으니, 같은 실수를 두 번 한 뒤의 교정만 남는다고 보면 된다.
+
+12월 21일 2.1.354에서 기본 모델이 Opus 5.6과 Sonnet 5.6으로 바뀌었다. 둘 다 1M 컨텍스트이고 100만 토큰당 입력 4달러와 출력 20달러(Opus), 입력 2달러와 출력 10달러(Sonnet)다. 특히 노력(effort) 수준이 5.6부터 medium에서 시작해 5.5에서 저장해 둔 수준이나 자동 압축 설정이 넘어오지 않는다. `/effort`로 다시 정한다. low부터 xhigh, max, auto까지 고를 수 있고 세션 중에 Shift+Up/Down으로 올리고 내리는 것도 된다. Enterprise 요금제에서는 5.6이 처음에 꺼져 있으니 관리자가 켜야 한다.
+
+에이전트에 오래 일을 맡기는 장치는 `/goal`이다. 예를 들어 `test/auth`의 테스트가 모두 통과하고 린트가 깨끗해지면 끝, 스무 턴을 넘기면 멈춤처럼 끝난 상태를 조건으로 적는다. 조건은 4,000자까지이고 Claude가 한 턴을 마칠 때마다 빠른 모델이 대화 기록을 보고 조건이 찼는지 판정한다. 따라서 조건은 대화 안에 결과가 찍히는 형태여야 한다. 테스트를 다 짜 달라는 식의 문장은 판정할 수 없어 루프가 헛돈다. `/goal`은 세션에만 붙고 승인 모드까지 바꾸지는 않는다. 무인으로 돌리려면 auto 모드와 함께 쓰고 조건에 검증 명령을 반드시 넣는다.
+
+동시에 여러 작업을 나눠 볼 일이 있으면 서브에이전트를 쓴다. 12월 16일 2.1.349부터 한 세션에서 동시에 돌릴 수 있는 서브에이전트 기본 한도가 20에서 64로 올랐고 메모리가 4GB 이하인 기기에서는 32다. `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`로 바꿀 수 있다. 또한 코드 리뷰도 스택 단위로 볼 수 있게 됐다. 12월 17일 2.1.352에 들어온 `/code-review --stack`은 쌓여 있는 브랜치를 한 번에 훑는다. `--comment`를 붙이면 지적 사항을 각 브랜치의 PR에 나눠 단다.
+
+노트북을 덮어도 돌아가야 하는 작업은 클라우드 세션으로 보낸다. claude.ai/code, 모바일 앱의 Code 탭, 데스크톱 앱의 Cloud, 터미널의 `claude --cloud` 중 어디서든 시작할 수 있고 세션은 노트북을 닫은 뒤에도 계속 돈다. GitHub 저장소를 연결하면 클론과 브랜치 푸시까지 하고 실행은 내 구독 사용량에 포함되며 가상 머신 값이 따로 나오지 않는다. 반대로 내 컴퓨터의 MCP 서버와 로컬 설정이 필요하면 터미널 세션에서 `claude remote-control`을 켜고 휴대폰이나 브라우저에서 이어서 조종한다. 이때 코드는 끝까지 내 기기에서 돈다. 다만 API 키 로그인은 Remote Control에서 빠진다.
+
+Projects는 이번 달에 모양이 크게 바뀌었다. 새 버전(베타)은 프로젝트당 대화가 하나이고 그 안에서 Claude가 작업을 여러 스레드로 나눠 클라우드에서 동시에 돌린다. 스레드는 프로젝트 지침으로 시작하고 클라우드 스레드는 파일과 저장소, 메모리까지 물고 시작하므로 노트북을 닫아도 계속된다. 기존 프로젝트는 클래식 프로젝트로 남아 있고 무료 사용자는 클래식 프로젝트를 다섯 개까지 만들 수 있다. 유료 요금제는 프로젝트 지식이 컨텍스트 한도에 가까워지면 RAG로 최대 10배까지 넓힌다. 다만 스레드 여러 개를 한꺼번에 돌리면 사용량이 빨리 줄어드는 점은 감안해야 한다. 이 베타는 Pro, Max, Ultra에서 단계적으로 열리고 있고 Team 요금제는 12월 17일부터 기본으로 켜진다. 12월 22일에는 프로젝트끼리 서로 메시지를 보내는 기능도 Pro, Max, Ultra 베타로 들어왔다.
+
+개인 비서 쪽에서는 Claude Duet이 12월 10일 연구 미리보기를 벗어났다. 연결한 메일과 캘린더를 살펴 아침 브리핑을 보내고 할 일을 먼저 집어 든다. Pro, Max, Ultra, Team에서 열려 있고 153개국이 대상이라 한국도 포함이지만 영국과 스위스, EEA는 아직 빠졌다. 다만 예약해 둔 작업을 실행할 때처럼 때로는 묻지 않고 진행하니, 결제나 발송처럼 되돌리기 어려운 행동의 승인 범위를 먼저 확인해 두는 편이 좋다. 12월 18일부터는 채팅과 Cowork가 하나로 합쳐져 모드를 고르지 않아도 되고 Pro 이상에서는 Auto가 기본이다.
+
+<Callout type="warn" title="자동 승인과 클라우드 세션 권한">
+auto 모드와 `/goal`을 함께 쓰면 사람이 앉아 있지 않아도 툴 호출이 이어진다. 따라서 조건에 테스트 명령처럼 눈에 보이는 검증을 넣고 되돌릴 수 있는 브랜치에서 돌린다. 클라우드 세션은 Anthropic이 관리하는 가상 머신에서 돌고 GitHub 쓰기 권한을 쓰므로 공용 저장소나 회사 조직에서는 권한 범위와 승인 정책을 먼저 본다. Enterprise의 Remote Control은 기본이 꺼져 있어 관리자가 켜야 한다.
+</Callout>
+
+## Gemini, Gemini CLI 안내를 따라 하다 막히는 지점
+
+Gemini부터 찾으면 대부분의 최신 글이 오래된 안내를 싣고 있어 막힌다. npm으로 Gemini CLI를 설치하고 Google 계정으로 로그인한다는 설명은 2026년 6월 18일부로 개인 계정에서 통하지 않는다. Google Developers Blog는 5월 19일 공지에서 Gemini CLI와 Gemini Code Assist IDE 확장이 무료, Google AI Pro, Ultra 개인 계정에 대한 요청 처리를 6월 18일에 멈춘다고 밝혔다. 그래서 뒤를 잇는 도구가 Antigravity CLI다. 다만 기업용 Code Assist Standard, Enterprise 라이선스와 유료 Gemini API 키는 예외라 Gemini CLI도 계속 업데이트된다(12월 15일 0.74.0은 Google 자격 증명에 HTTPS를 요구하고 작업 폴더의 `.env`가 프록시와 TLS 환경 변수를 덮어쓰지 못하게 막았다).
+
+Antigravity CLI는 명령 이름이 `agy`다. 설치 뒤에는 Gemini CLI를 쓰던 폴더를 찾아 스킬과 MCP 서버, 에이전트 설정, GEMINI.md를 그대로 가져온다. Antigravity 2.0 데스크톱 앱과 같은 에이전트 하네스와 설정을 공유하므로 CLI에서 시작한 대화를 앱의 `@conversation` 목록에서 열 수도 있다. 처음 켜면 색 구성과 신뢰할 폴더를 묻는다. 그다음에는 `agy models`로 내 계정이 쓸 수 있는 모델 목록을 보고 `agy usage`나 세션 안의 `/usage`로 남은 쿼터를 확인한다. `agy usage --json`은 스크립트에서 쓰기 좋다. 한 번만 물어보고 끝낼 일은 `agy -p "질문"`으로 비대화형 실행을 한다. 설정은 `~/.gemini/antigravity-cli/settings.json`, MCP 서버는 `~/.gemini/config/mcp_config.json`에 있으며 `agy mcp add`나 `agy mcp list`로 관리한다.
+
+쿼터 구조는 요금제마다 다르다. 무료와 Google AI Plus는 주간 기준선 쿼터로 Gemini Helium과 Gemini Hydrogen을 쓴다. Pro(월 19.99달러)는 5시간마다 새로 차오르는 한도에 주간 상한이 붙고 Ultra는 99.99달러와 199.99달러 두 단계다. Pro 이상에서는 Gemini 모델과 함께 Claude Sonnet 5.5, Opus 5.5 같은 서드파티 모델도 쓸 수 있는데 Gemini 모델군과 서드파티 모델군은 쿼터를 따로 쓴다. 즉 Gemini 쿼터가 바닥났을 때 `agy --model claude-sonnet-5-5-low`처럼 다른 그룹 모델로 넘어가면 작업이 끊기지 않는다. 반대로 한 그룹이 0%인 채 같은 모델을 부르면 몇 초 만에 실패하고 만다.
+
+조사 쪽은 Gemini 앱의 Deep Research가 본진이다. 입력창의 Deep Research에서 질문을 넣으면 Gemini가 조사 계획을 먼저 만들고 Edit plan에서 계획을 고친 뒤 Start research를 누른다. 기본 소스는 Google Search이고 Sources에서 Gmail이나 Drive, Chat을 더할 수 있다(연결해 둔 경우). 보고서는 보통 5~10분 걸리고 다 되면 알려 준다. 완성된 보고서는 Canvas 패널의 `Share & export`에서 Google Docs로 내보내거나 복사한다. 다만 지난 보고서는 기록 설정이 켜져 있어야 다시 찾을 수 있다. 차트나 다이어그램 같은 시각 자료는 Google AI Ultra에서만 나오는데 Gmail이나 Drive를 소스로 넣으면 빠진다. 하루 요청 수와 동시 실행 수에도 한도가 있어 Pro와 Ultra가 더 많이 준다.
+
+회사 계정이라면 Google Workspace 앱 안의 Deep Research가 따로 있다. 개인 계정은 Google AI Plus, Pro, Ultra 중 하나가 있어야 하고 회사나 학교 계정은 해당 Workspace 요금제나 Workspace Experiments가 필요하다. Docs, Drive, Gmail, Sheets, Slides의 Ask Gemini에서 Tools의 Deep Research를 열고 소스로 Drive, Gmail, Chat, Web을 고른다. 결과는 Google Doc으로 만들어져 내 드라이브에 저장되고 메일로 알림이 온다. 보고서 안에서 이어서 질문할 수도 있다. 다만 구글 도움말은 Gemini가 출처 인용 같은 기능을 잘못 설명하거나 지어낼 수 있다고 적어 두었으니, 원문을 여는 일을 건너뛰지 않는다. 검증 순서는 [AI 답변이 틀렸을 때 알아채는 법](/posts/verify-ai-answers/)에 있다. 사내 메일을 소스로 넣기 전에 무엇을 빼야 하는지는 [AI에 넣기 전 데이터 가림 기준](/posts/data-masking-before-ai/)을 먼저 본다.
+
+12월 14일에는 Gemini 앱에 새 Agent 탭이 열렸다. 미국, 캐나다, 호주, 한국에서 18세 이상 개인 Google 계정으로 무료이고 한국어도 지원한다. 질문 하나와 며칠 걸리는 계획, 뒤에서 돌리는 심부름을 한 대화에 이어서 처리하고 아침에는 일정 충돌과 중요한 메일을 모은 브리핑을 띄운다. Gmail과 캘린더를 연결하면 일정을 옮기거나 답장 초안을 잡아 두고 로그인 화면을 만나면 허락을 받아 Google 비밀번호 관리자로 대신 로그인한다. 메시지를 보내거나 결제하는 같은 중요한 동작은 음성이나 한 번의 탭으로 확인을 받는다. 또한 뒤에서 도는 웹 작업은 Google Cloud의 Agent Compute Engine 위 격리된 가상 머신에서 돈다. 이 앱은 Gemini 4 Hydrogen이 받치고 지난 10월 나온 Gemini 4 Argon은 Pro와 Ultra의 복잡한 작업용 모델로 남아 있다. Gemini Live에서는 통화를 끊어도 작업이 계속되며(Android, iOS 무료), 새 Gemini 4 Live 모델이 쓰인다.
+
+## Grok, X의 지금을 볼 때와 저장소를 맡길 때
+
+Grok은 지금 두 가지 방식으로 쓴다. 하나는 X와 웹을 실시간으로 뒤지는 대화형 Grok이고 다른 하나는 Cursor를 2026년 11월 30일 Grok Build로 바꾼 코딩 앱이다. 먼저 대화형 Grok은 공개 X 게시물과 실시간 웹 검색을 함께 쓰고 출처 링크를 붙인다. X 도움말에 따르면 Grok이 검색할지 말지 스스로 정하며 보호 계정의 게시물은 응답에 뜨지 않는다. 모델은 9월 21일 나온 Grok 4.7이 12월 중순 현재 최신이고 Grok 5는 아직 나오지 않았다.
+
+Grok을 열어야 할 순간은 분명하다. 새 모델이나 제품이 발표된 직후의 반응, 서비스 장애 직후의 현장 보고와 특정인이 X에서 무슨 말을 했는지 확인할 때다. 반대로 공식 수치나 조항을 확인할 때는 Grok의 답을 근거로 쓰기 어렵다. 다만 X 게시물은 주장이지 1차 문서가 아니므로 거기서 나온 단서는 원문이나 보도로 다시 확인한다. 검색 질문을 어떻게 나누는지는 [AI 검색으로 자료 찾기](/posts/ai-search-research-routine/)에 정리해 두었다.
+
+이 X 검색을 내 자동화에 붙일 수도 있다. Grok 개발자 문서의 `x_search` 도구는 포스트 1,000건당 5달러, 프로필 1,000건당 10달러에 토큰 값이 더해진다. `allowed_x_handles`와 `excluded_x_handles`로 계정을 20개까지 한정하고 `from_date`와 `to_date`로 UTC 날짜 범위를 자른다. 안의 함수는 키워드 검색, 의미 검색, 사용자 검색, 스레드 가져오기 네 가지이며 이미지와 영상 이해는 기본이 꺼져 있다. 또한 매일 아침 특정 계정들의 새 글을 모으는 용도라면 계정 목록을 좁히는 것이 비용과 잡음 둘 다 줄인다.
+
+Grok Build는 데스크톱 앱과 터미널 TUI 두 가지로 쓴다. 11월 30일 발표에서 에이전트 창(Agents Window)을 새로 썼다. 이전에는 VS Code 내부 구조를 쓰고 있었다면 이제는 수십, 수백 개 에이전트를 나란히 굴리는 쪽으로 설계를 바꿨다(공개 베타). 웹 버전도 같은 기반을 쓰고 Projects는 여러 팀원이 같은 공간에서 에이전트와 일하는 멀티플레이어 방식으로 바뀌었다. 또한 그 밖에 만든 것을 URL로 배포하는 Apps, 에이전트 SDK, 로컬과 클라우드 양쪽의 컴퓨터 사용(12월 8일 기준 macOS만), 노트북을 닫아도 이어지는 SSH 에이전트가 붙었다.
+
+터미널에서 쓰던 사람에게 반가운 것은 호환 기능이다. TUI에서 `/import-claude`를 치면 Claude Code의 권한과 환경 변수, MCP 서버, 훅을 한 번에 가져오고 `/resume-claude`와 `/resume-codex`로 이전 세션을 이어서 연다. 터미널에서도 Anthropic, Google, 오픈 모델 같은 서드파티 모델을 고를 수 있고 에이전트끼리 메시지를 주고받으며 막힌 서브에이전트를 직접 풀게 할 수 있다. 또한 Cursor CLI에서 쓰던 `agent` 명령은 그대로 동작하고 옛 CLI는 `cursor-agent update --channel grok`, Grok TUI는 `grok update --channel unified`로 새 채널에 올린다.
+
+이름이 바뀐 뒤로 혼란이 남는 곳은 메신저와 이슈 도구의 호출 이름이다. Slack, Teams, Linear에서는 12월 7일부터 `@Build`를 쓰고 GitHub에서는 여전히 `@cursor`다. Jira에서도 앱 이름이 아직 Cursor라 `@Cursor`로 남아 있다. 팀 상태에서 에이전트에 일을 맡기면 에이전트가 개인 비밀이나 개인 스킬을 읽지 않고 팀 서비스 계정으로 돈다. 따라서 개인 설정에 기대던 워크플로는 팀 공용이나 환경 수준 설정으로 옮겨야 한다.
+
+지식 노동 쪽에는 Grok Bot이 있다. 11월 11일 1.0이 나왔고 Slack, Teams, 화상 회의에 들어가 팀원처럼 일한다. 팀 봇은 Team과 Enterprise 요금제, 회의 참가는 Team, Enterprise, Ultra에서 열린다. 12월 20일에는 슬랙 스레드에서 `@Bot`을 부르면 다른 봇의 작업을 읽어 맡을 봇에게 넘기는 기능이 붙었다. 다만 이쪽은 팀 단위로 쓰는 도구라 팀이 이미 Slack을 중심으로 굴러갈 때만 값어치가 있다.
+
+## ChatGPT와 Codex, 조사와 저장소를 나눠 쓰는 법
+
+ChatGPT는 12월 14일 Chat과 Work 탭을 하나로 합쳤다. 짧은 질문을 하다가 그대로 긴 작업으로 이어 가도 탭을 옮길 필요가 없다. 모델은 12월 11일 나온 GPT-6.3 Astra가 중심인데, 코드 작성과 인터페이스 설계를 다듬었고 오디오와 영상을 트랜스크립트나 스틸 이미지보다 직접 잘 읽는다고 OpenAI는 설명한다. 또한 Codex CLI에서는 12월 15일 0.178.0부터 따로 모델을 정해 두지 않은 새 대화가 GPT-6.3 Astra로 기본 시작한다.
+
+Codex CLI는 코드 블록의 설치 명령으로 깔고 저장소에서 `codex`를 켠 뒤 `/init`을 치면 AGENTS.md를 만들어 준다. Codex는 시작할 때마다 `~/.codex/AGENTS.md`(있으면 AGENTS.override.md)를 먼저 읽고 저장소 루트에서 현재 폴더까지 내려가며 AGENTS.md를 이어 붙인다. 또한 더 가까운 폴더의 파일이 뒤에 붙어 앞의 내용을 덮는다. 합친 크기가 기본 32KiB(`project_doc_max_bytes`)를 넘으면 뒤쪽 파일은 잘리므로 규칙이 길어지면 하위 폴더로 나눈다. 설정이 먹었는지 보려면 `codex --ask-for-approval never "Summarize the current instructions."`처럼 물어 읽은 지침을 확인한다.
+
+`/status`는 세션 정보와 함께 지원 공급자의 이번 달 지출을 보여 주고 한도의 70%와 85%에서 경고한다. 또한 `/permissions`로 할 수 있는 일을 정하고 `/model`로 모델과 노력(effort)을 고른다. 12월 23일 0.180.0에서는 `codex exec`와 `codex review`에 `--effort`가 붙었고 조건을 만족할 때까지 턴을 이어 가는 `/goal`과 `/persistent`도 0.178.0에서 들어왔다. `/goal`을 단독으로 입력한 뒤 할 일을 보내면 되고 턴이 잠든 사이에도 Tab으로 조종할 수 있다.
+
+노트북을 덮고 나서도 돌릴 일은 Codex Cloud가 받는다. 12월 9일 0.175.0부터 `codex --cloud`와 `codex exec --cloud`, `codex resume --cloud`로 터미널에서 클라우드 작업을 시작하고 이어 간다. 클라우드 환경은 데스크톱이나 웹에서 한 번 만들어 게시해 두고 작업마다 격리된 작업 공간에서 돌린다. 컴퓨터가 잠들어 있어도 계속되고 저장된 가상 머신 상태는 마지막 시작이나 재개 뒤 7일까지 복구할 수 있다. 다만 클라우드는 내 컴퓨터 파일을 읽지 않으니 저장소에 커밋해 둔 것으로만 일한다. 12월 28일에는 아이폰과 아이패드 앱 미리보기도 열려 Plus, Pro, Business 사용자가 브라우저에서 짧은 SwiftUI 화면을 바로 볼 수 있게 됐다(설치까지 하려면 여전히 Xcode가 깔린 Mac이 필요하다).
+
+조사는 `+` 메뉴의 Deep research로 한다. 질문을 보내면 ChatGPT가 조사 계획을 먼저 내놓고 시작 전에 고치거나 진행 중에 끼어들어 방향을 바꿀 수 있다. Sites에서 사이트를 지정하면 이 사이트만 볼지, 우선하되 전체 웹도 허용할지 고르고 연결된 앱은 읽기 동작만 쓴다. 결과는 목차와 출처 목록, 진행 기록이 붙은 보고서로 열리고 Markdown, Word, PDF로 내려받는다. 한도는 Codex와 사용량을 나눠 쓰며 Plus와 Business Standard는 5시간 한도와 주간 한도에 둘 다 여유가 있어야 보고서가 한 번 더 돌아간다. 남은 비율이 몇 번 쓸 수 있는지 알려 주지는 않는다.
+
+프로젝트는 지침과 자료를 붙여 두는 단위다. 프로젝트 설정의 Project instructions에 늘 적용할 규칙을 넣고 파일과 소스에는 Google Drive나 Slack 링크 같은 자료를 붙인다. 프로젝트 메모리는 Default와 Project-only 중에 고르는데 Project-only로 두면 대화 사이 맥락이 프로젝트 안에만 갇히는 대신 Work 기능을 쓸 수 없다. 또한 데스크톱의 로컬 프로젝트는 내 컴퓨터 폴더를 붙여 두고 쓴다. 스킬은 ChatGPT에서 `@`, Codex에서 `$`로 불러오고 설치와 고르는 법은 [GitHub 스킬 설치와 활용](/posts/github-agent-skills-skill-md-guide/)에 정리해 두었다.
+
+## 아침 브리핑을 맡기는 개인 에이전트
+
+12월의 변화 중 작업 순서를 가장 크게 바꾸는 쪽은 코딩 에이전트보다 개인 에이전트다. Claude Duet은 연결한 메일과 캘린더를 주기적으로 보고 아침 브리핑과 해야 할 일을 먼저 꺼낸다. Gemini agent는 Agent 탭에서 Gmail과 캘린더를 읽고 답장 초안을 잡는다. 할 일을 여러 개 던져 두고 다른 일을 해도 Activity에서 진행을 볼 수 있다. ChatGPT의 dot은 전용 메일 주소로 일을 받고 받은편지함에 온 메일을 읽거나 맥 메뉴 막대와 애플워치에서 부를 수 있다(Pro와 Business, Plus는 순차 확대). 또한 Grok Bot은 Slack과 Teams 안에서 같은 일을 한다.
+
+네 도구의 공통점은 내 계정과 도구에 붙고 승인을 요청하고 때로는 알아서 먼저 움직인다는 것이다. 그래서 쓰기 전에 정할 것은 기능 목록보다 승인 규칙이다. 어떤 앱을 읽게 할지, 발송과 결제 같은 행동을 어디까지 묻지 않고 시킬지, 예약 작업에서도 물어보게 할지를 먼저 정한다. Claude Duet 문서는 예약해 둔 작업을 실행할 때처럼 확인 없이 진행하는 경우가 있다고 적어 두었다. Gemini agent는 Activity에서 진행 상황을 보고 화면을 직접 넘겨받을 수 있으며 중요한 동작은 음성이나 탭으로 확인한다. 또한 이런 에이전트는 몇 시간 간격으로 계정을 살피므로 급한 일을 바로 알아보지 못할 수 있다.
+
+## 한 주를 네 도구로 굴리는 실제 흐름
+
+도구를 하나로 정하지 않아도 순서만 정해 두면 시행착오가 줄어든다. 예를 들어 새 기능을 조사해 제안서를 쓰고 저장소에 작은 기능을 하나 넣는 주라면 이렇게 흐른다.
+
+1. 월요일 아침에는 Grok을 연다. 새 기능과 경쟁 서비스가 X에서 어떻게 받아들여지는지 훑고 원문 게시물 링크를 스무 개 안쪽으로 추린다. 여기서 나온 단서는 모두 가설로 표시해 둔다.
+2. 같은 날 오후에는 Gemini Deep Research나 ChatGPT Deep research에 그 가설을 넣는다. 사내 자료가 궁금하면 Gemini에서 Drive와 Gmail을 소스로 켜고 공개 문서가 중심이면 ChatGPT에서 Sites를 지정한다. 두 도구 모두 계획을 먼저 읽고 빠진 범위를 고친 뒤 시작한다.
+3. 보고서가 나오면 Claude Projects나 ChatGPT 프로젝트에 넣는다. 프로젝트 지침에 숫자는 출처 표와 함께 같은 보고서 형식을 적어 두면 다음 주에도 같은 모양으로 나온다. 사내 자료를 넣기 전에 인사 정보와 고객 이름을 가린다.
+4. 수요일에는 Claude Code로 저장소에 들어간다. `/init`으로 CLAUDE.md를 만들고 Plan 모드에서 바꿀 파일과 테스트를 먼저 정한다. 구현이 길어지면 `/goal`에 테스트 통과와 린트 통과 같은 조건을 걸고 auto 모드에서 돌린 뒤 `/code-review`로 한 번 더 본다.
+5. 목요일에는 같은 일을 Codex Cloud에 하나 맡겨 둔다. `codex --cloud`로 테스트 보강이나 문서 갱신처럼 잘 정의된 작업을 던지고 그사이 사람은 다른 회의에 간다. 퇴근 전에 diff를 보고 괜찮으면 PR을 만든다.
+6. 금요일에는 개인 에이전트에게 정리와 답장 초안을 맡긴다. Claude Duet이나 Gemini agent의 아침 브리핑에서 밀린 회신을 고르고 발송은 내가 누른다.
+
+이 흐름에서 반복되는 설정은 도구마다 따로 만들지 않는다. 지침 파일은 CLAUDE.md와 AGENTS.md, GEMINI.md가 서로 비슷하므로 하나를 정본으로 두고 나머지를 맞춘다. Claude Code의 `/init`은 Codex나 Gemini CLI 설정을 발견하면 `/import`를 제안한다. 스킬은 `.agents/skills/`에 두면 대부분의 에이전트가 읽고 MCP 서버는 각 도구의 설정 파일에서 같은 서버를 가리키게 한다. 연결 방법은 [MCP 서버 연결 방법](/posts/mcp-server-connection-guide/)에, 스킬 설치는 앞서 링크한 글에 있다.
+
+```bash
+# Claude Code
+curl -fsSL https://claude.ai/install.sh | bash
+claude --version
+claude --cloud                       # 터미널 세션 또는 클라우드 세션
+
+# Google Antigravity CLI (Gemini CLI 개인 계정 전환 뒤 후속 도구)
+curl -fsSL https://antigravity.google/cli/install.sh | bash
+agy models
+agy usage                            # 쓸 수 있는 모델과 남은 쿼터
+
+# Codex CLI
+curl -fsSL https://chatgpt.com/codex/install.sh | sh
+codex                                # /init, /status, /permissions, /goal
+
+# Grok Build TUI
+grok                                 # /import-claude, /resume-codex
+```
+
+```text
+/goal test/auth 폴더의 테스트가 모두 통과하고 npm run lint가 0으로 끝나면 완료.
+다른 테스트 파일과 lockfile은 수정하지 않는다. 스무 턴을 넘기면 멈춘다.
+```
+
+조건은 적은 대로 심사되므로 확인 방법까지 적는다. Claude Code 문서는 조건을 대화에 찍히는 결과로 써야 한다고 안내하고 Codex의 `/goal`도 검증 명령이 있어야 의미가 있다. 조건을 쓰다 막히면 테스트 명령부터 다시 적어 보는 편이 빠르다.
+
+## 업데이트를 따라가는 최소 점검
+
+이 네 도구는 한 달에 여러 번 기본 모델과 기본값을 바꾼다. 12월만 봐도 Claude Code는 21일 2.1.354에서 Opus 5.6과 Sonnet 5.6을 기본으로 올리며 노력 수준을 medium으로 되돌렸다. Opus 4.1은 Bedrock에서 2027년 1월 8일에 은퇴한다고 예고했다. Codex는 12월 2일 GPT-5.6 Sol과 Terra를 모델 목록에서 뺐고 그 대화는 23일부터 GPT-6.2 Sol과 GPT-6.1 Terra로 자동으로 넘어간다. 한편 Gemini는 새 에이전트가 Hydrogen 기반으로 도는 동안 Argon은 Pro와 Ultra에 남았다. Grok은 4.7 이후 다음 모델을 아직 내지 않았다.
+
+매달 첫 월요일에 십 분만 쓰도록 점검 항목을 정해 둔다. Claude Code는 변경 기록에서 기본 모델과 effort 기본값이 바뀐 줄을 보고 Enterprise라면 관리자가 새 모델을 켰는지 본다. 또한 Codex는 `/model`에서 기본 모델과 `/status`의 이번 달 지출을 확인한다. Antigravity는 `agy usage`로 그룹별 쿼터가 어떻게 돌았는지 보고 무료 주간 쿼터가 모자라면 어떤 작업을 Pro로 넘길지 정한다. Grok Build는 새 에이전트 창이 내 계정에 열렸는지, 팀 호출 이름이 `@Build`로 바뀐 곳이 있는지 본다.
+
+요금은 이 글에서 다루지 않을 뿐 피할 수 없는 변수다. 새 모델이 기본값이 되면 같은 사용량으로도 차감이 달라지므로 결제 전 손익분기는 [ChatGPT Plus vs Claude Pro 요금 비교](/posts/paid-ai-subscription-comparison-roi/)와 [Copilot vs Cursor(Grok Build) 요금 비교](/posts/copilot-vs-cursor-grok-build-pricing/)를, API로 자동화를 붙일 때는 [OpenAI, Claude, Gemini API 요금과 지출 한도](/posts/llm-api-pricing-and-spend-limit-guide/)를 본다.
+
+## 마무리
+
+네 도구를 모두 잘 쓰는 사람은 드물다. 실무에서 효과가 큰 순서는 도구를 늘리는 것보다 하나의 도구에 지침 파일과 검증 조건을 붙여 끝까지 굴려 보는 쪽이다. 그 경험이 쌓이면 다른 도구로 옮길 때 무엇을 옮겨야 하는지도 보인다. 또한 스킬과 MCP가 어느 층을 맡는지는 [AI 에이전트와 챗봇](/posts/ai-agent-vs-chatbot/)에 이어서 정리해 두었다.
+
+오늘 삼십 분이면 세 가지를 해 둘 수 있다. 예를 들어 자주 쓰는 저장소에서 Claude Code나 Codex로 `/init`을 돌려 지침 파일 하나를 만든다. 다음에 오래 맡길 작업에 `/goal` 조건을 한 줄 적어 본다. 마지막으로 Gemini나 ChatGPT에서 Deep research를 열어 소스와 계획을 먼저 고치는 습관을 들인다. 셋 다 해 두면 다음 달에 새 모델이 나와도 바꿀 것은 모델 이름뿐이다.

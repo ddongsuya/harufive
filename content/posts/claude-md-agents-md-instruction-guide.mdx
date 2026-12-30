@@ -2,7 +2,7 @@
 title: "CLAUDE.md 파일 작성법: AGENTS.md와 지침 파일 설계 순서"
 description: "CLAUDE.md와 AGENTS.md는 AI에게 같은 설명을 매번 반복하지 않게 하는 지침 파일입니다. 각 지침이 어디에 적용되고 무엇을 덮는지, 무엇을 넣고 뺄지, 안 먹힐 때의 진단 순서까지 정리했습니다."
 date: 2026-12-01
-updated: 2026-12-29
+updated: 2026-12-31
 category: "prompting"
 tags: ["CLAUDE.md", "AGENTS.md", "커스텀 지침", "AI 작업 지시문"]
 ---
@@ -143,7 +143,7 @@ ChatGPT는 프로젝트 지침이 전역 커스텀 지침을 덮는다고 안내
 Claude Code 문서는 `CLAUDE.md`를 설정이 아닌 맥락으로 취급합니다. 어떤 동작을 무조건 막아야 한다면 별도의 강제 장치를 쓰라고 안내합니다. 또한 이 구분은 다른 도구에도 그대로 적용됩니다. 지침은 "이렇게 해 주세요"이고 강제는 "이렇게밖에 못 하게"입니다. 돈이 나가거나 남에게 나가는 동작이라면 지침 문장에 기대지 마세요.
 </Callout>
 
-지침이 늘 따라다니는 규칙이라면 가끔 쓰지만 단계가 여러 개인 절차는 스킬로 빼는 편이 낫습니다. 스킬은 필요할 때만 본문이 읽히고 에이전트가 바뀌어도 같은 폴더를 읽습니다. GitHub에서 스킬을 설치하고 내 절차를 `SKILL.md`로 쓰는 법은 [GitHub 스킬 설치와 활용: SKILL.md로 AI 에이전트 확장](/posts/github-agent-skills-skill-md-guide/)에 정리해 두었습니다.
+지침이 늘 따라다니는 규칙이라면 가끔 쓰지만 단계가 여러 개인 절차는 스킬로 빼는 편이 낫습니다. 스킬은 필요할 때만 본문이 읽히고 에이전트가 바뀌어도 같은 폴더를 읽습니다. GitHub에서 스킬을 설치하고 내 절차를 `SKILL.md`로 쓰는 법은 [GitHub 스킬 설치와 활용: SKILL.md로 AI 에이전트 확장](/posts/github-agent-skills-skill-md-guide/)에 정리해 두었습니다. 스킬 설명 문구를 다듬고 트리거와 결과 품질을 검증하는 순서는 [SKILL.md 작성 실전: 설명 문구, 트리거 실패, eval 검증](/posts/skill-md-writing-description-trigger-eval/)에 이어서 정리해 두었습니다.
 
 ## 유지보수는 분기에 한 번
 

@@ -2,7 +2,7 @@
 title: "AI 에이전트 작업별 세팅: Claude Code, Gemini, Grok Build, Codex"
 description: "Claude Code와 Projects, Gemini(Antigravity CLI, Deep Research), Grok Build와 X 검색, ChatGPT와 Codex를 작업별로 고르고 세팅하는 순서입니다. 2026년 12월 공식 문서로 확인하고 정리했습니다."
 date: 2026-12-30
-updated: 2026-12-30
+updated: 2026-12-31
 category: "tools"
 tags: ["AI 툴", "Claude", "ChatGPT", "AI 도구 비교"]
 ---
@@ -121,7 +121,7 @@ Codex CLI는 코드 블록의 설치 명령으로 깔고 저장소에서 `codex`
 5. 목요일에는 같은 일을 Codex Cloud에 하나 맡겨 둔다. `codex --cloud`로 테스트 보강이나 문서 갱신처럼 잘 정의된 작업을 던지고 그사이 사람은 다른 회의에 간다. 퇴근 전에 diff를 보고 괜찮으면 PR을 만든다.
 6. 금요일에는 개인 에이전트에게 정리와 답장 초안을 맡긴다. Claude Duet이나 Gemini agent의 아침 브리핑에서 밀린 회신을 고르고 발송은 내가 누른다.
 
-이 흐름에서 반복되는 설정은 도구마다 따로 만들지 않는다. 지침 파일은 CLAUDE.md와 AGENTS.md, GEMINI.md가 서로 비슷하므로 하나를 정본으로 두고 나머지를 맞춘다. Claude Code의 `/init`은 Codex나 Gemini CLI 설정을 발견하면 `/import`를 제안한다. 스킬은 `.agents/skills/`에 두면 대부분의 에이전트가 읽고 MCP 서버는 각 도구의 설정 파일에서 같은 서버를 가리키게 한다. 연결 방법은 [MCP 서버 연결 방법](/posts/mcp-server-connection-guide/)에, 스킬 설치는 앞서 링크한 글에 있다.
+이 흐름에서 반복되는 설정은 도구마다 따로 만들지 않는다. 지침 파일은 CLAUDE.md와 AGENTS.md, GEMINI.md가 서로 비슷하므로 하나를 정본으로 두고 나머지를 맞춘다. Claude Code의 `/init`은 Codex나 Gemini CLI 설정을 발견하면 `/import`를 제안한다. 스킬은 `.agents/skills/`에 두면 대부분의 에이전트가 읽고 MCP 서버는 각 도구의 설정 파일에서 같은 서버를 가리키게 한다. 연결 방법은 [MCP 서버 연결 방법](/posts/mcp-server-connection-guide/)에, 스킬 설치는 앞서 링크한 글에 있다. 스킬 설명을 다듬고 트리거와 결과 품질을 eval로 재는 순서는 [SKILL.md 작성 실전: 설명 문구, 트리거 실패, eval 검증](/posts/skill-md-writing-description-trigger-eval/)에 이어서 정리해 두었다.
 
 ```bash
 # Claude Code

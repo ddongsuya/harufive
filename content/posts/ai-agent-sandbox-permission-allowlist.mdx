@@ -1,0 +1,213 @@
+---
+title: "AI 에이전트 권한 설정: 샌드박스, 승인 모드, 허용 목록"
+description: "AI 에이전트에 저장소를 맡기기 전에는 승인 모드와 샌드박스, 허용 목록을 먼저 정합니다. Claude Code, Codex, Antigravity CLI, Gemini CLI의 공식 문서와 12월 변경 사항으로 권한 설정 순서를 정리했습니다."
+date: 2027-01-01
+updated: 2027-01-01
+category: "tools"
+tags: ["AI 툴", "Claude", "업무 자동화", "AI 보안"]
+---
+
+금요일 저녁 여섯 시, 퇴근하려고 가방을 챙기는데 터미널에서 커밋이 올라가고 있었다. 낮에 "테스트 고치고 정리해 줘"라고 맡긴 Claude Code 창이다. 오후 내내 승인 창을 누른 기억이 없는데 빌드는 통과했고 바뀐 파일은 열두 개였다. 그러나 지난주에 눌렀던 선택을 떠올려 보니 편하다고 누른 "다시 묻지 않음"이었고 그 규칙은 프로젝트의 `.claude/settings.local.json`에 그대로 남아 있었다.
+
+다음 날에는 반대쪽에서 당황했다. 만일에 대비해 샌드박스를 켜 두었는데 그날 에이전트는 Read 도구로 `~/.aws`의 설정 파일을 읽어 보고 그 내용을 요약에 섞었다. 샌드박스는 Bash 명령에만 걸리고 파일을 읽는 도구는 권한 규칙이 따로 맡는다는 사실을 그때 알았다. 따라서 두 장치를 같은 것으로 알고 하나만 켜 두면 이런 식으로 어긋난다. [AI 에이전트 작업별 세팅](/posts/ai-agent-task-setup-claude-gemini-grok-codex/)에서 도구별 설치와 작업 나누기를, [SKILL.md 작성 실전](/posts/skill-md-writing-description-trigger-eval/)에서 스킬의 `allowed-tools`를 다뤘다면, 이 글은 에이전트에 내 폴더와 계정을 내어 주기 전에 정하는 권한 설정을 다룬다.
+
+<Callout type="note" title="확인한 문서 (2026년 12월 31일)">
+Claude Code 공식 문서의 Bash 샌드박스 개요와 설정, 명령별 참조, 권한과 권한 모드, 설정 참조, MCP와 조직 MCP 관리, 보안 페이지, 그리고 2.1.341부터 2.1.358까지의 변경 기록을 확인했다. OpenAI ChatGPT Learn의 Codex 샌드박스 문서와 승인과 보안 문서, 설정 참조도 봤다. Google은 Antigravity 문서의 권한, 터미널 샌드박스, 실행 모드와 Gemini CLI 문서의 설정, 샌드박스, 신뢰 폴더를 읽었고 MCP 쪽은 OWASP MCP 보안 치트시트와 Google Workspace MCP 보안 안내를 참고했다. 다만 버전마다 기본값이 바뀌므로 적용 전에 `claude --version`과 각 도구의 문서를 한 번 더 확인하세요.
+</Callout>
+
+## 권한과 샌드박스, 두 겹의 차이
+
+에이전트가 셸 명령을 돌리려 하면 두 검문을 차례로 지난다. 첫째가 권한이고 둘째가 샌드박스다. 권한은 이 명령을 실행할지 자체를 정한다. 수동 모드에서는 내가 승인 창을 누르고 auto 모드에서는 분류기 모델이 대신 검토한다. 반면 샌드박스는 일단 실행이 허락된 명령이 무엇까지 닿을 수 있는지 제한한다. 파일 쓰기는 운영체제가 막고 네트워크 연결은 허용 목록과 권한 모드가 나눠 맡는다.
+
+간단한 예가 차이를 잘 보여 준다. `~/my-app`에서 Claude Code를 열고 수동 모드에서 `touch notes.txt`와 `touch ~/notes.txt`를 차례로 승인했다고 하자. 샌드박스가 꺼져 있으면 둘 다 파일을 만든다. 샌드박스를 켜면 첫 명령은 작업 폴더 안이라 통과하지만 홈 폴더에 쓰는 둘째 명령은 리눅스와 WSL2에서 `Read-only file system`, macOS에서 `Operation not permitted` 오류로 실패한다. 권한 검문은 둘 다 통과했는데 샌드박스가 한도를 건 것이다.
+
+하지만 샌드박스가 모든 것을 덮지는 않는다. 공식 문서는 Bash 샌드박스가 Bash, PowerShell, Monitor 도구가 실행하는 셸 명령과 그 자식 프로세스에만 적용된다고 적는다. 파일을 읽고 고치는 Read, Edit, Write 도구는 Claude Code 자신이 실행하므로 샌드박스 밖이고 권한 규칙과 모드가 맡는다. 훅과 로컬 MCP 서버도 샌드박스 밖에서 내 권한 그대로 돈다. 샌드박스를 켰는데 Read 도구가 `~/.aws`를 읽어 간 이유가 여기 있다.
+
+한 겹을 더 기억해 둘 만하다. 공식 문서는 샌드박스를 보안 경계로 부르지 않는다. 명령을 고를 수 있는 쪽, 예를 들어 악성 저장소 하나가 에이전트에게 "이 명령을 샌드박스 밖에서 다시 실행해 줘"라고 요청할 수 있기 때문이다. 진짜 경계가 필요하면 컨테이너나 가상 머신 안에서 돌려야 한다. 그래서 순서는 늘 같다. 거부 규칙으로 위험한 것부터 막고 샌드박스로 한도를 좁히고 정말 민감한 저장소는 통째로 격리한다.
+
+## Claude Code의 승인 모드 여섯 개
+
+Claude Code의 권한 모드는 여섯 개다. 설정 값으로는 `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions`를 쓰고 CLI에서는 `default` 대신 `manual`이라는 별칭도 받는다. 전환은 터미널에서 Shift+Tab, VS Code에서는 모드 표시를 누른다.
+
+시작 모드가 최근에 바뀌었다. 2.1.283판부터 대화형 터미널과 VS Code 세션의 내장 시작 모드는 `auto`다. 그 전에는 Pro, Max, Ultra, Team 요금제에서만 auto로 시작했고 나머지는 수동이었다. 반면 `claude -p`와 Agent SDK 실행은 2.1.302판부터 아무 모드도 지정하지 않으면 수동(`default`)으로 시작하고 승인이 필요한 호출은 허용 규칙이나 훅, `--permission-prompt-tool`이 없으면 그냥 거부된다. 자동화 스크립트에서 "어제는 됐는데 오늘은 거절된다"가 나오면 이 기본값을 의심하면 된다. `--allowedTools "Bash(npm test)"`로 허용 규칙을 붙이거나 `--permission-mode auto`로 시작하면 된다.
+
+설정 파일에서 시작 모드를 바꿀 때도 함정이 있다. `permissions.defaultMode`에 `auto`나 `bypassPermissions`를 적어도 프로젝트의 `.claude/settings.json`과 `.claude/settings.local.json`에서는 무시된다. 따라서 사용자 설정이나 관리 설정에 적어야 먹는다. 프로젝트 파일에 `bypassPermissions`만 적혀 있고 다른 설정 파일에 `defaultMode`가 없으면 세션은 수동으로 시작한다. 조직이라면 `disableAutoMode`와 `permissions.disableBypassPermissionsMode`를 `"disable"`로 두어 아예 막을 수 있다.
+
+| 모드 | 승인 없이 도는 것 | 어울리는 자리 |
+| --- | --- | --- |
+| `default` (Manual) | 작업 폴더 안 파일 읽기와 서브에이전트 시작 정도. 편집과 셸, 네트워크는 묻는다 | 낯선 저장소, 민감한 작업 |
+| `acceptEdits` | 읽기, 파일 편집, `mkdir`이나 `touch`, `mv`, `cp` 같은 흔한 파일 명령 | 내가 보면서 코드를 고칠 때 |
+| `plan` | 읽기와, 분류기가 검토해 승인한 명령 | 고치기 전에 구조를 훑을 때 |
+| `auto` | 분류기가 안전하다고 판단한 대부분의 동작 | 긴 작업, 승인 피로를 줄일 때 |
+| `dontAsk` | 작업 폴더 안 읽기와 미리 허용한 도구만. 묻는 호출은 거부한다 | 잠근 CI와 스크립트 |
+| `bypassPermissions` | 거의 전부. `rm` 임계 경로 제거처럼 어떤 모드도 자동 승인하지 않는 예외만 남는다 | 격리된 컨테이너와 가상 머신 전용 |
+
+규칙은 거부(deny), 확인(ask), 허용(allow) 순으로 평가하고 첫 일치가 이긴다. 더 구체적으로 쓴 규칙이 이기는 게 아니라서 `Bash(aws *)` 같은 거부 규칙 하나가 `Bash(aws s3 ls)` 같은 좁은 허용 규칙을 덮는다. 거부 규칙은 `bypassPermissions`에서도 막고 허용 규칙은 `bypassPermissions`에서 아무 효과가 없다. 또한 도구 이름만 쓴 거부 규칙은 도구를 아예 컨텍스트에서 지워서 모델이 보지도 못하게 한다.
+
+어떤 모드도 자동 승인하지 않는 동작도 있다. 확인 규칙에 걸린 도구, 사용자 상호작용이 필요하다고 표시한 MCP 도구, 홈 폴더나 디스크 전체, 최상위 시스템 폴더를 지우는 `rm`이 그렇다. `permissions.blockReadsOutsideWorkingDirectories`를 켜면 작업 폴더 밖을 읽는 명령도 `bypassPermissions`에서 묻는다. 다만 이 예외들을 알아 두면 승인 창이 왜 다시 뜨는지 헤매지 않는다.
+
+금요일 저녁의 사고는 규칙이 쌓여서 생긴다. 승인 창에서 "다시 묻지 않음"을 고르면 Bash 명령이나 WebFetch 도메인은 저장소 루트의 `.claude/settings.local.json`에 저장되고 그 저장소의 다음 세션에도 남는다. 파일 편집 승인은 세션 끝까지다. 따라서 `/permissions`를 열면 모든 규칙과 그 규칙이 들어 있는 설정 파일 이름이 함께 나오니, 내가 만든 적 없는 허용 규칙부터 지우면 된다.
+
+## `/sandbox`로 켜는 Bash 샌드박스와 확인용 두 명령
+
+Claude Code의 Bash 샌드박스는 기본이 꺼져 있다. `/sandbox`를 입력해 Mode 탭에서 모드를 고르면 프로젝트의 `.claude/settings.local.json`에 저장된다. 모든 프로젝트에 켜려면 `~/.claude/settings.json`에 `sandbox.enabled`를 `true`로 둔다. 또한 샌드박스는 macOS와 리눅스, WSL2에서 돌고 윈도우에서는 WSL2 안에서 Claude Code를 돌려야 한다. 리눅스와 WSL2는 먼저 `bubblewrap`과 `socat`을 설치하고 재시작한다. 우분투에서는 AppArmor가 bubblewrap 실행을 막을 수 있어 별도 설정이 필요하다.
+
+샌드박스 모드는 두 가지다. "Sandbox commands, with regular permissions"는 평소 권한 규칙과 모드대로 승인을 묻고 "Sandbox commands, with auto-allow"는 샌드박스 안에서 도는 대부분의 Bash 명령을 알아서 승인한다. 한도는 둘이 같다. 기본값은 규칙대로 묻는 쪽이다. `sandbox.autoAllowBashIfSandboxed`의 기본값은 false이고 2.1.324판 전에는 true였다. 한편 2.1.345판부터는 auto 모드가 샌드박스 안의 Bash 명령도 다른 명령처럼 분류기로 검토해서 auto-allow가 auto 모드의 명령을 대신 승인하지 않는다. 업데이트 뒤에 승인 창이 갑자기 늘거나 줄었다면 이 두 변경을 먼저 떠올리면 된다.
+
+켠 뒤에는 두 명령으로 실제로 막히는지 본다. 수동 모드에서 홈 폴더가 아닌 프로젝트 폴더로 들어가 `touch ~/sandbox-probe`와 `curl --noproxy '*' https://example.com`을 시켜 보고 샌드박스 밖 재실행을 묻거든 거절한다. 첫 명령은 리눅스와 WSL2에서 `Read-only file system`, macOS에서 `Operation not permitted`로 실패해야 하고 둘째 명령은 `Could not resolve host`로 실패해야 한다. 다만 `~/sandbox-probe` 파일이 생겼다면 `/sandbox`를 열어 샌드박스가 켜져 있는지, 필요한 프로그램이 설치됐는지 다시 본다.
+
+막혔을 때 여는 설정은 몇 개 안 된다. 빌드 캐시가 작업 폴더 밖에 있어 실패하면 `sandbox.filesystem.allowWrite`에 그 폴더를 더한다. 다만 허용한 폴더는 `$PATH`와 `~/.bashrc` 같은 셸 시작 파일에서 떨어뜨려 둔다. 명령이 거기 프로그램을 써 두고 그 프로그램이 나중에 샌드박스 밖에서 돌 수 있기 때문이다. 리눅스와 WSL2에서는 폴더를 먼저 만들어 두어야 한다.
+
+네트워크는 `sandbox.network.allowedDomains`에 호스트 이름을 적는다. `example.com`은 그 호스트만, `*.example.com`은 서브도메인까지 맞춘다. `example.*` 같은 도형 문자 글롭은 샌드박스가 무시한다. 명령은 허용한 호스트로 읽은 것을 무엇이든 보낼 수 있으니 `github.com`처럼 넓은 호스트는 피하는 편이 낫다. 다만 허용 목록에 없는 호스트를 묻지 않고 거절하려면 `strictAllowlist`를 `true`로 둔다.
+
+정말 샌드박스 안에서 안 되는 프로그램만 `sandbox.excludedCommands`에 적는다. `docker compose *`처럼 좁게 쓰고 먼저 폴더와 호스트를 허용해 보는 쪽이 안전하다. 제외한 명령은 한도 없이 돌고 권한 규칙과 모드만 남으므로 에이전트가 스크립트나 컴포즈 파일을 먼저 고쳐 놓고 승인 없이 실행할 수도 있다. 샌드박스 밖 재실행을 아예 막으려면 `/sandbox`의 Overrides 탭에서 Strict sandbox mode를 켜거나 `sandbox.allowUnsandboxedCommands`를 `false`로 둔다. 샌드박스가 준비되지 않았을 때 실행 자체를 거부하게 하려면 `sandbox.failIfUnavailable`을 `true`로 둔다. `/status`에 "Sandbox not running" 줄이 보이면 샌드박스가 안 돌고 있다는 뜻이다.
+
+```json
+{
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true,
+    "filesystem": {
+      "allowWrite": ["~/.cache/my-tool", "/tmp/build"],
+      "denyRead": ["~/.npmrc", "~/.kube"]
+    },
+    "network": {
+      "allowedDomains": ["registry.npmjs.org"],
+      "strictAllowlist": true
+    }
+  }
+}
+```
+
+## 12월에 바뀐 샌드박스 기본값: 2.1.341부터 2.1.347까지
+
+12월 한 달 동안 Claude Code 샌드박스의 기본값이 여러 차례 움직였다. 예를 들어 12월 9일 2.1.341판부터 샌드박스 안의 명령은 저장된 SSH와 클라우드 로그인을 기본으로 읽지 않는다. 가려지는 위치는 `~/.ssh`(단 `known_hosts`, `allowed_signers`, `*.pub` 100개까지는 예외), `~/.aws`, `~/.config/gcloud`, `~/.azure`, `~/.okta`, `~/.vault-token`, Terraform 자격 증명 파일 두 곳, `~/.gnupg`, 그리고 Claude Code 자체의 로그인 토큰 파일이다. 한 곳만 다시 열려면 `sandbox.filesystem.allowRead`에 그 경로를 적고 목록 전체를 끄려면 `sandbox.credentials.preset`을 `"none"`으로 둔다.
+
+목록에 없는 것이 더 많다는 점을 같이 봐야 한다. npm, GitHub CLI, HTTPS를 타는 git, Docker, Kubernetes 자격 증명은 일상 명령이 쓰므로 그대로 읽힌다. 환경 변수와 macOS 키체인, `~/.claude.json`에 저장한 API 키, WSL2의 윈도우 프로필 자격 증명도 목록 밖이다. 또한 `.env` 파일도 기본 목록에 없으니 `sandbox.credentials.files`나 `filesystem.denyRead`에 직접 적어야 한다. 그리고 이 목록은 샌드박스 명령에만 적용된다. Read 도구까지 막으려면 `Read(~/.aws/**)` 같은 거부 규칙을 따로 둔다. 내가 Claude Code를 그 폴더 안에서 시작하거나 `filesystem.allowWrite`와 `--add-dir`로 쓰기 권한을 주면 가려져 있어도 읽힌다.
+
+이어서 12월 10일 2.1.345판은 auto 모드가 샌드박스 안의 Bash 명령을 다른 명령과 똑같이 검토하게 바꿨고 `Bash` 전체에 걸린 확인 규칙도 샌드박스 명령에 뜨게 했다. 같은 판에서 관리자만 제외 명령을 정할 수 있는 `sandbox.allowManagedExcludedCommandsOnly`가 생겼다. 12월 11일 2.1.346판은 샌드박스 안에서 Claude Code 프로그램 자체를 읽기 전용으로 두고 리눅스에서 시스템의 `bwrap`과 `socat`을 먼저 쓰게 했다.
+
+12월 14일 2.1.347판은 파괴적 변경을 하나 품고 있다. `Bash(rm *)`나 `Bash(sed *)` 같은 Bash 허용 규칙이 `xargs`가 그 명령을 실행할 때는 더 이상 적용되지 않는다. 이제 승인을 묻거나 `claude -p`에서 거부된다. 같은 판에는 홈 폴더와 디스크 전체, 최상위 시스템 폴더를 지우는 `rm`을 스크립트 안에서도 거부하는 검사가 붙었다. 이 검사는 자체 호스팅 러너와 임시 설정 폴더에서는 적용되지 않는다. 2.1.353판은 2.1.347에서 생긴 `rm` 승인 창 반복 문제를 고쳤다. 이 판은 규칙이 프로그램은 허용하지만 `xargs`를 거치는 경우 그 프로그램을 직접 실행하도록 `claude -p`와 `dontAsk` 모드를 다듬었다.
+
+<Callout type="warn" title="샌드박스는 보안 경계가 아니다">
+공식 문서는 샌드박스를 보안 경계라고 부르지 않는다. 명령을 고를 수 있는 쪽, 예를 들어 악성 저장소 하나가 에이전트에게 샌드박스 밖에서 다시 실행해 달라고 요청할 수 있기 때문이다. 훅과 로컬 MCP 서버, Read와 Edit, Write 도구도 샌드박스 밖에서 내 권한 그대로 돈다. 2.1.341 이후에도 환경 변수와 npm, GitHub CLI 자격 증명은 읽힌다. 민감한 저장소라면 Claude Code 자체를 컨테이너나 가상 머신, 샌드박스 런타임 안에서 돌려야 한다.
+</Callout>
+
+## Codex의 샌드박스 모드와 승인 정책
+
+Codex는 Claude Code와 반대로 샌드박스가 기본으로 켜져 있다. 문서 표현으로 Codex CLI와 IDE 확장은 운영체제 수준 장치로 샌드박스를 강제하며 기본값은 네트워크 차단, 쓰기는 현재 작업 공간으로 제한이다. 그 위에 승인 정책이 얹히는데 둘은 다른 축이다. `sandbox_mode`는 무엇을 할 수 있는지이고 `approval_policy`는 언제 물어보는지다.
+
+샌드박스 모드는 `read-only`, `workspace-write`, `danger-full-access` 셋이다. `read-only`는 살펴보기만 하고 승인 없는 편집과 명령 실행을 막는다. `workspace-write`는 작업 공간 안에서 읽고 고치고 흔한 명령을 돌리는 로컬 작업의 기본값이다. 다만 `danger-full-access`는 파일시스템과 네트워크 경계를 모두 없앤다.
+
+승인 정책은 `on-request`와 `never` 둘이다. `on-request`는 샌드박스 안에서 일하다가 경계를 넘어야 할 때 묻고 `never`는 묻지 않는다. 한편 예전에 쓰던 `untrusted`는 더 이상 지원하지 않으며 설정 파일에 남아 있으면 클라이언트가 시작되지 않을 수 있다. 읽기 전용으로 쓰려면 `sandbox_mode = "read-only"`에 `approval_policy = "on-request"`를 두면 되고 명령마다 승인을 받는 더 엄격한 규칙을 유지하려면 `approval_policy`를 비우고 `~/.codex/config.toml`에 `[projects."/path/to/project"]` 항목과 `trust_level = "untrusted"`를 적는다. 그러면 실행 정책 규칙이 허용하지 않는 한 명령이 승인을 요구하고 프로젝트 로컬 설정도 꺼진다.
+
+승인을 누가 검토할지도 고른다. `approvals_reviewer`는 `user`이거나 `auto_review`다. `auto_review`는 자격이 있는 승인 요청을 검토 에이전트에게 넘긴다. 다만 ChatGPT 데스크톱 앱은 승인 설정을 고른 적이 없고 작업 공간 정책도 없으면 "Approve for me"가 기본이라고 문서가 밝힌다. 직접 검토하려면 입력창 아래에서 Ask for approval을 고르고 CLI에서는 `/permissions`로 연다.
+
+네트워크는 `workspace-write`에서도 기본이 꺼져 있다. 켜려면 `[sandbox_workspace_write]`에 `network_access = true`를 둔다. 여기에 `features.network_proxy`를 함께 켜면 나가는 트래픽을 도메인 규칙으로 좁힌다. 규칙은 허용 목록 우선이고 정확한 호스트는 자기만, `*.example.com`은 서브도메인만(apex 제외), `**.example.com`은 apex와 서브도메인을 함께 맞춘다. 거부가 허용을 이기고 전역 `*` 허용은 거부되지 않은 공개 호스트 전체를 연다. `allow_local_binding`은 기본이 false라 loopback, link-local, 사설 주소가 막히고 이름이 사설 IP로 풀리는 경우에도 막힌다. 다만 프록시 기능 자체가 네트워크를 열어 주지는 않고 `network_access`와 함께 켜야 한다.
+
+쓰기 가능한 작업 공간 안에서도 `.git`, `.agents`, `.codex`, `.aws` 같은 경로는 보호된다. 또한 승인 정책은 `{ granular = { ... } }` 꼴로 `sandbox_approval`, `rules`, `mcp_elicitations`, `request_permissions`, `skill_approval` 항목을 하나씩 열거나 자동 거부할 수 있다. 파괴적이라고 표시한 앱과 MCP 도구 호출은 읽기 표시가 우선하지 않는 한 항상 승인을 요구한다. 설정 우선순위는 CLI 플래그와 `--config`가 가장 세고 프로젝트의 `.codex/config.toml`(신뢰한 프로젝트에서만 읽는다), `--profile`로 고른 프로필 파일, `~/.codex/config.toml`, 클라우드 관리 기본값, `/etc/codex/config.toml`, 내장 기본값 순으로 내려간다.
+
+```toml
+# ~/.codex/config.toml
+approval_policy = "on-request"
+sandbox_mode = "workspace-write"
+approvals_reviewer = "user"
+
+[sandbox_workspace_write]
+network_access = true
+
+[features.network_proxy]
+enabled = true
+# *.example.com은 서브도메인만, **.example.com은 apex까지 맞춘다
+domains = { "api.openai.com" = "allow", "**.github.com" = "allow" }
+```
+
+리눅스와 WSL2는 `bubblewrap`을 먼저 설치해야 하고 macOS는 내장 Seatbelt, 윈도우는 PowerShell에서 네이티브 샌드박스를 쓴다. 사람 없이 돌릴 때는 `codex exec --sandbox workspace-write`처럼 실행용 하위 명령에 샌드박스를 붙이고 `--dangerously-bypass-approvals-and-sandbox`(별칭 `--yolo`)는 격리된 곳에서만 쓴다.
+
+## Antigravity CLI와 Gemini CLI, 기본값이 다른 지점
+
+개인 Google 계정으로 Gemini CLI를 쓰던 길은 2026년 6월 18일에 닫혔다. 개인은 Antigravity CLI(`agy`)로 옮기고 Gemini CLI는 Workspace나 유료 API 키가 있는 조직에서 쓴다. 그래서 기본값도 둘로 나눠 읽어야 한다.
+
+Antigravity CLI는 터미널 샌드박스를 쓸 수 있는 개인 계정과 Google Cloud 종량제에서 `auto` 모드로 시작한다. 샌드박스가 없는 호스트이거나 조직이 관리하는 Workspace와 Gemini Enterprise 계정이면 `default`(request review)로 내려간다. 실행 모드는 `default`, `auto`, `accept-edits`, `plan` 넷이다. `auto`는 작업 공간 안 파일 편집을 서브에이전트가 남긴 대기 중인 쓰기까지 승인 없이 처리하고 작업 공간 밖 읽기도 묻지 않는다. 다른 버전 관리 저장소 안의 안전한 편집과 숨김 경로나 시스템 경로가 아닌 곳에 새로 더하는 쓰기도 자동으로 처리하지만 덮어쓰기와 `.git`이나 `hooks.json`, `mcp_config.json` 같은 보호 경로, 다른 프로젝트의 대화는 묻는다. 터미널 명령은 샌드박스 안에서 돌고 샌드박스를 나가야 하는 명령은 자동 평가를 거쳐 빌드와 테스트, 린트, 포맷처럼 안전하고 되돌릴 수 있는 것만 승인 없이 돈다.
+
+Antigravity의 터미널 샌드박스는 macOS에서 `sandbox-exec`(Seatbelt), 리눅스에서 커널 네임스페이스, 윈도우에서 프로세스 보안 환경(AppContainer)을 쓰며 윈도우는 11 24H2와 2026년 8월 업데이트 이상이 필요하다. 기본으로 작업 공간과 임시 폴더, 흔한 빌드 캐시에 쓰기를 허용하고 시스템 디렉터리를 읽게 하면서 `~/.ssh`, `.env`, `~/.git-credentials`, `~/.config` 같은 설정 폴더, 승인하지 않은 네트워크 도메인을 막는다. 설정 파일은 `~/.gemini/antigravity-cli/settings.json`이고 `enableTerminalSandbox`(기본 false), `toolPermission`(기본 `request-review`, 그 밖에 `proceed-in-sandbox`, `strict`, `always-proceed`), `agentMode`가 있다. `always-proceed`는 `--dangerously-skip-permissions`와 같고 Turbo라고 부른다. 세션에서만 켜려면 `agy --sandbox`, `agy --mode=auto`를 쓴다.
+
+Antigravity의 권한 규칙은 거부, 확인, 허용 순으로 평가하고 `read_file`, `write_file`, `read_url`, `execute_url`, `download_url`, `command`, `mcp` 일곱 동작에 걸린다. `command`는 보통 토큰 앞부분으로 맞추지만 `$(...)`나 백틱, 리다이렉션, `git -c core.pager=...` 같은 중첩 실행, `PATH`와 `NODE_OPTIONS` 같은 환경 변수 지정, 윈도우 PowerShell과 명령 프롬프트 전체에서는 글자 그대로 일치해야 하거나 확인으로 떨어진다. MCP 도구는 기본이 확인이고 `mcp(github/*)`처럼 서버 단위로 열 수 있다.
+
+Gemini CLI는 샌드박스가 기본으로 꺼져 있다. `--sandbox`(또는 `-s`), `GEMINI_SANDBOX` 환경 변수, `settings.json`의 `tools.sandbox`로 켜고 `--yolo`나 `--approval-mode=yolo`를 쓰면 함께 켜진다. 승인 모드는 `default`, `auto_edit`, `yolo`, `plan` 넷인데 `plan`은 아직 개발 중이라고 문서가 밝힌다. 다만 폴더 신뢰는 설정에서 켜야 동작하고 신뢰하지 않은 폴더에서는 안전 모드로 내려가 작업 공간 설정과 `.env`, 확장 설치, 도구 자동 승인, 자동 메모리, MCP 서버 연결, 사용자 명령을 모두 멈춘다. 신뢰 결정은 `~/.gemini/trustedFolders.json`에 남고 대화상자를 띄울 수 없는 CI에서는 `FatalUntrustedWorkspaceError`로 끝나므로 `--skip-trust`나 `GEMINI_CLI_TRUST_WORKSPACE=true`가 필요하다. `security.disableYoloMode`와 `security.disableAlwaysAllow`로 yolo와 "항상 허용"을 아예 막을 수 있다.
+
+## 네 도구의 기본값을 한 표로
+
+| 도구 | 시작 승인 상태 | 샌드박스 기본값 | 설정 파일 | 먼저 볼 명령 |
+| --- | --- | --- | --- | --- |
+| Claude Code | 대화형 터미널과 VS Code는 `auto`(2.1.283+), `claude -p`는 수동(2.1.302+) | 꺼짐. `/sandbox`로 켠다 | `.claude/settings.local.json`, `~/.claude/settings.json` | `/permissions`, `/status` |
+| Codex CLI와 IDE | `workspace-write`에 `on-request`, 데스크톱 앱은 Approve for me | 켜짐. 네트워크는 끔 | `~/.codex/config.toml`, `.codex/config.toml` | `/permissions` |
+| Antigravity CLI | 샌드박스가 있으면 `auto`(개인), 없거나 조직 관리면 `default` | `auto`에서 자동으로 켜짐 | `~/.gemini/antigravity-cli/settings.json` | `/config` |
+| Gemini CLI | `default` | 꺼짐. `--sandbox`로 켠다 | `~/.gemini/settings.json` | `/settings` |
+
+표에서 읽을 것은 기본값이 안전한 쪽인지가 도구마다 다르다는 점이다. Claude Code와 Gemini CLI는 꺼진 샌드박스를 내가 켜야 하고 Codex는 켜진 샌드박스를 필요할 때 넓힌다. Antigravity CLI는 개인 계정에서 이미 샌드박스를 전제로 `auto`로 출발하니 조직 계정과 개인 계정을 같은 매뉴얼로 안내하면 서로 다른 화면을 보게 된다. 따라서 업데이트 직후에는 기본값이 바뀌었을 수 있으니 `/status`와 `/permissions`, `/config`에서 지금 값을 먼저 확인한다.
+
+## MCP 서버와 스킬에 거는 허용 목록
+
+MCP 도구에는 서버 이름과 도구 이름을 붙인 규칙을 건다. Claude Code에서는 `mcp__github__create_pull_request`처럼 도구 하나를 가리키거나, `mcp__github__*`처럼 서버 전체에 걸거나, `mcp__*`를 거부 목록에 두어 모든 MCP 도구를 막는다. 다만 허용 규칙의 서버 이름 자리에는 글롭을 쓸 수 없어서 `mcp__*` 같은 허용 규칙은 아무 경고 없이 무시된다. 2.1.352판부터는 `mcp__github__create_pull_request(repo:acme-private*)`처럼 매개변수 값으로 거부와 확인 규칙을 걸 수 있고 규칙이 도구 이름과 맞지 않으면 기동할 때 경고가 뜨니 `/permissions`와 `claude doctor`로 확인한다.
+
+프로젝트의 `.mcp.json`에 들어 있는 서버는 승인 전까지 `Pending approval`로 남는다. 클론한 저장소가 스스로를 승인하지 못하게 막아 둔 장치라서 프로젝트 설정의 `enableAllProjectMcpServers`와 `enabledMcpjsonServers`는 신뢰하지 않은 폴더에서 무시된다. 승인은 사용자 설정이나 관리 설정, `--settings`로 넘긴 파일에서만 먹는다. 승인과 거절을 되돌리려면 `claude mcp reset-project-choices`를 쓰고 지금 상태는 `claude mcp list`로 본다. 조직이라면 `managed-mcp.json`(macOS `/Library/Application Support/ClaudeCode/managed-mcp.json`, 리눅스 `/etc/claude-code/managed-mcp.json`, 윈도우 `C:\Program Files\ClaudeCode\managed-mcp.json`)에 승인한 서버만 적고 `allowedMcpServers`와 `allowManagedMcpServersOnly`로 사용자가 목록 밖 서버를 못 붙이게 한다. 빈 `{"mcpServers": {}}`면 사실상 MCP를 끈다. 다만 이 파일은 머신의 누구나 읽을 수 있어 `env`에 API 키를 적지 말고 `${VAR}`나 OAuth, `headersHelper`를 쓴다.
+
+Codex에서는 파괴적으로 표시한 앱과 MCP 도구 호출이 읽기 표시보다 우선하지 않는 한 항상 승인을 요구하고 Antigravity에서는 `mcp(server/tool)` 규칙의 기본이 확인이다. 도구를 얼마나 좁힐지는 서버가 무엇을 할 수 있는지에 달렸다. OWASP의 MCP 보안 치트시트는 서버마다 좁은 자격 증명을 따로 두라고 적는다. 읽기 전용은 쿼리 필터에 기대지 말고 데이터 원본의 읽기 전용 역할로 강제하라고도 덧붙인다. 쿼리를 검사하는 방식의 읽기 전용 모드가 쓰기를 통과시킨 CVE-2026-61788 사례가 있고 읽기 전용을 켠 뒤에는 쓰기가 실제로 거절되는지 확인해야 한다. 따라서 검토한 도구 설명과 스키마는 해시로 고정해 두고 파괴적이거나 돈이 나가거나 데이터를 내보내는 호출은 사람 확인을 거치게 한다.
+
+스킬의 허용 도구도 같은 규칙 층에 얹힌다. `SKILL.md`의 `allowed-tools`는 다음 메시지를 보내면 풀리는 한 턴짜리 승인이고 목록에 없는 도구도 평소 권한 설정대로 부를 수 있다. 프로젝트 저장소에 들어 있는 스킬의 `allowed-tools`는 신뢰하지 않은 폴더의 비대화형 실행에서도 그대로 적용되니 남의 저장소에서는 `SKILL.md` 앞부분부터 읽는다. 다만 스킬을 한꺼번에 막으려면 관리 설정의 `allowManagedPermissionRulesOnly`를 쓴다. 설치와 점검 절차는 [GitHub 스킬 설치와 활용](/posts/github-agent-skills-skill-md-guide/)에, 설명 문구와 트리거 평가는 [SKILL.md 작성 실전](/posts/skill-md-writing-description-trigger-eval/)에 정리해 두었고 MCP 서버를 붙이는 순서는 [MCP 서버 연결 방법](/posts/mcp-server-connection-guide/)을 보면 된다.
+
+## 회사 저장소에 붙이기 전에 정하는 순서
+
+저장소를 처음 맡길 때는 홈 폴더가 아닌 프로젝트 하위 폴더에서 도구를 연다. Claude Code는 홈 폴더에서 시작하면 신뢰 수락이 그 세션에만 남고 디스크에 저장되지 않는다. 이어서 읽기만 하는 모드로 구조부터 본다. 예를 들어 Claude Code는 `--permission-mode plan`, Codex는 `--sandbox read-only --ask-for-approval on-request`가 그 역할이다.
+
+그다음에 거부 규칙을 먼저 쓴다. 규칙은 거부, 확인, 허용 순으로 평가하고 첫 일치가 이기므로 거부 규칙을 맨 앞에 두는 셈이다. `Read(~/.ssh/**)`와 `Read(./.env)` 같은 읽기 거부, `Bash(git push *)` 같은 명령 거부를 `/permissions`에서 확인한다. 또한 이 창은 규칙마다 어느 설정 파일에서 왔는지 보여 주니 "다시 묻지 않음"으로 쌓인 규칙을 찾기에도 좋다.
+
+샌드박스는 켜고 자동 재실행을 막고(`sandbox.allowUnsandboxedCommands`를 `false`로), 준비되지 않았으면 시작하지 않게(`sandbox.failIfUnavailable`을 `true`로) 둔다. `allowWrite`와 `allowedDomains`는 실제로 막혔을 때 그 항목만 넓힌다. 사람이 없는 실행은 `claude -p "run the test suite" --permission-mode dontAsk --allowedTools "Bash(npm test)" "Read"`처럼 허용 목록을 붙이거나 `codex exec --sandbox workspace-write`를 쓴다. 다만 `dontAsk`는 묻지 않고 거절하는 모드라 기본값으로 쓰지 않는다.
+
+MCP는 프로젝트 서버의 승인 상태와 허용 목록을 정하고 스킬은 `allowManagedPermissionRulesOnly`로 좁힌다. 팀이라면 `allowManagedDomainsOnly`와 `disableAutoMode`처럼 관리 설정에서만 정할 수 있는 값을 함께 잠근다. 마지막으로 업데이트 뒤에 다시 본다. 2.1.347처럼 `xargs`가 허용 규칙을 빠져나가던 길을 막은 판이 나오면 그 규칙에 기대던 스크립트가 갑자기 묻게 되거나 `claude -p`에서 거절된다. 따라서 업데이트할 때마다 `/status`의 샌드박스 줄과 `/permissions`의 규칙 목록을 한 번씩 열어 보면 충분하다.
+
+```json
+{
+  "permissions": {
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Bash(git push *)"
+    ],
+    "ask": [
+      "Bash(git commit *)",
+      "Bash(npm publish *)"
+    ],
+    "allow": [
+      "Bash(npm run test *)",
+      "Bash(npm run lint *)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true,
+    "filesystem": {
+      "allowWrite": ["~/.cache/my-tool"],
+      "denyRead": ["~/.npmrc", "~/.kube"]
+    },
+    "network": {
+      "allowedDomains": ["registry.npmjs.org"],
+      "strictAllowlist": true
+    },
+    "credentials": {
+      "files": [{"path": "~/.netrc", "mode": "deny"}],
+      "envVars": [{"name": "GITHUB_TOKEN", "mode": "deny"}]
+    }
+  }
+}
+```
+
+## 마무리
+
+권한 사고는 뚫려서보다 쌓여서 난다. 편할 때 누른 "다시 묻지 않음"이 저장소 설정 파일에 쌓이고 반대로 샌드박스를 켜 두고 안심했는데 Read 도구는 그대로 `~/.aws`를 읽는다. 오늘 한 가지만 해도 두 위험을 같이 줄일 수 있다. 에이전트를 쓰는 저장소 하나를 열어 `/permissions`로 출처가 적힌 규칙을 훑고 내가 만든 적 없는 허용 규칙부터 지운다. 이어서 `/sandbox`를 켜고 위의 두 명령으로 막히는지 본 다음, `/status`와 `claude mcp list`로 샌드박스 상태와 프로젝트 서버 승인 여부를 확인한다. 그다음에 무엇을 AI에 넣어도 되는지 가리는 기준은 [AI에 넣기 전 데이터 가림 기준](/posts/data-masking-before-ai/)에, 에이전트가 한 일을 확인하는 습관은 [AI 답변이 틀렸을 때 알아채는 법](/posts/verify-ai-answers/)에 이어서 정리해 두었다. 결제 전 손익분기는 [ChatGPT Plus vs Claude Pro 요금 비교](/posts/paid-ai-subscription-comparison-roi/)에서 확인하면 된다.

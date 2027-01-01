@@ -1,20 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono, Noto_Serif_KR } from "next/font/google";
+import { JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MotionProvider } from "@/components/motion-provider";
 import { JsonLd } from "@/components/json-ld";
 import { site } from "@/lib/site";
-
-// 한글 글자 조각은 unicode-range 로 나뉘어 필요한 것만 내려받는다.
-const display = Noto_Serif_KR({
-  subsets: ["latin"],
-  weight: "600",
-  variable: "--font-noto-serif-kr",
-  display: "swap",
-  preload: false,
-});
 
 const mono = JetBrains_Mono({
   subsets: ["latin"],
@@ -92,7 +83,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fdfdfd",
+  themeColor: "#fefefe",
   width: "device-width",
   initialScale: 1,
 };
@@ -101,7 +92,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="ko" className={`${display.variable} ${mono.variable}`}>
+    <html lang="ko" className={mono.variable}>
       <head>
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AdSlot } from "@/components/ad-slot";
+import { Cover } from "@/components/cover";
 import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
 import { MdxContent } from "@/components/mdx-content";
@@ -91,11 +92,12 @@ export default async function PostPage({
   if (!post) notFound();
 
   const related = getRelatedPosts(post, 3).map(toSummary);
+  const summary = toSummary(post);
   const { newer, older } = getAdjacentPosts(post);
   const url = absoluteUrl(postPath(post.slug));
 
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
+    <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
       <ReadingProgress />
 
       <Breadcrumb
@@ -106,36 +108,50 @@ export default async function PostPage({
         ]}
       />
 
-      <header className="max-w-[52rem] pt-10 sm:pt-16">
-        <h1 className="font-display text-[clamp(1.875rem,4.4vw,3.25rem)] font-semibold leading-[1.34] tracking-[-0.035em]">
+      <header className="mx-auto max-w-[56rem] pb-10 pt-8 text-center sm:pb-12 sm:pt-14">
+        <p className="meta flex flex-wrap justify-center gap-x-4">
+          <time dateTime={post.date}>{dotDate(post.date)}</time>
+          {post.updated && post.updated !== post.date ? (
+            <span>
+              수정 <time dateTime={post.updated}>{dotDate(post.updated)}</time>
+            </span>
+          ) : null}
+          <span>{categoryName(post.category)}</span>
+          <span>{post.readingMinutes}분 읽기</span>
+        </p>
+        <h1 className="mt-5 text-[clamp(2rem,4vw,3.5rem)] font-semibold leading-[1.25] tracking-[-0.035em]">
           {post.title}
         </h1>
 
         {/* GEO: 본문 앞 핵심 요약. 검색과 AI 요약 도구가 먼저 읽는 한 문단. */}
-        <aside aria-label="핵심 요약" className="mt-6 max-w-[42rem]">
-          <p className="text-[1.0625rem] leading-[1.8] text-ink-soft sm:text-[1.1875rem]">
+        <aside aria-label="핵심 요약" className="mx-auto mt-5 max-w-[40rem]">
+          <p className="leading-[1.7] text-ink-soft sm:text-[1.125rem]">
             {post.description}
           </p>
         </aside>
 
-        <div className="mt-6 flex max-w-[42rem] flex-wrap items-center justify-between gap-x-6">
-          <p className="meta flex flex-wrap gap-x-4">
-            <span className="font-semibold text-ink">{post.author}</span>
-            <time dateTime={post.date}>{dotDate(post.date)}</time>
-            {post.updated && post.updated !== post.date ? (
-              <span>
-                수정 <time dateTime={post.updated}>{dotDate(post.updated)}</time>
-              </span>
-            ) : null}
-            <span>{post.readingMinutes}분 읽기</span>
-          </p>
+        <div className="mt-4 flex justify-center">
           <CopyButton value={url} label="이 글 링크 복사" copiedLabel="링크 복사됨" />
         </div>
       </header>
 
-      <div className="mt-4 grid gap-12 border-t-2 border-ink pt-8 lg:mt-6 lg:grid-cols-[minmax(0,42rem)_15rem] lg:justify-between lg:pt-12">
+      <div className="mx-auto max-w-[1130px]">
+        <Cover post={summary} className="aspect-[2.4]" />
+      </div>
+
+      <div className="mt-10 grid justify-center gap-8 lg:mt-16 lg:grid-cols-[13.75rem_minmax(0,42rem)] lg:justify-between xl:grid-cols-[13.75rem_minmax(0,42rem)_13.75rem]">
+        <aside className="hidden lg:block">
+          <div className="sticky top-24 space-y-8">
+            <div className="no-scrollbar max-h-[calc(100vh-10rem)] overflow-y-auto">
+              <TableOfContents items={post.toc} />
+            </div>
+
+            <AdSlot slot={site.adsense.slotSidebar} format="rectangle" label="광고" />
+          </div>
+        </aside>
+
         <div className="min-w-0">
-          <div className="-mt-8 mb-8 lg:hidden">
+          <div className="mb-8 lg:hidden">
             <TableOfContents items={post.toc} variant="inline" />
           </div>
 
@@ -173,10 +189,10 @@ export default async function PostPage({
               <span className="meta ml-2 font-normal">{site.author.role}</span>
             </p>
             <p className="mt-1 text-ink-soft">
-              {site.author.bio} 이 글에서 다룬 도구는 직접 써 보고 정리했으며,
-              광고나 협찬 없이 작성했습니다.{" "}
+              {site.author.intro} 이 글은 협찬 없이 썼습니다. 가격과 메뉴는 바뀔 수
+              있으니 결제하기 전에 공식 페이지를 확인하세요.{" "}
               <Link href="/editorial/" className="text-link text-ink">
-                편집·검수 기준 보기
+                글 쓰는 기준
               </Link>
             </p>
           </div>
@@ -196,7 +212,7 @@ export default async function PostPage({
                   className="group block border-rule py-5 not-first:border-t sm:not-first:border-t-0 sm:not-first:pl-6 sm:first:pr-6"
                 >
                   <span className="meta block">{label}</span>
-                  <span className="mt-1.5 block font-display text-[1.0625rem] font-semibold leading-[1.55] decoration-1 underline-offset-4 group-hover:underline">
+                  <span className="mt-1.5 block text-[1.0625rem] font-semibold leading-[1.55] decoration-1 underline-offset-4 group-hover:underline">
                     {item.title}
                   </span>
                 </Link>
@@ -211,16 +227,6 @@ export default async function PostPage({
             className="mt-10"
           />
         </div>
-
-        <aside className="hidden lg:block">
-          <div className="sticky top-24 space-y-8">
-            <div className="no-scrollbar max-h-[calc(100vh-10rem)] overflow-y-auto">
-              <TableOfContents items={post.toc} />
-            </div>
-
-            <AdSlot slot={site.adsense.slotSidebar} format="rectangle" label="광고" />
-          </div>
-        </aside>
       </div>
 
       {isPricingSeriesPost(post.slug) ? (
@@ -232,11 +238,11 @@ export default async function PostPage({
       ) : null}
 
       {related.length > 0 ? (
-        <section className="mt-20">
+        <section className="section">
           <SectionHead
-            title="함께 읽으면 좋은 글"
+            title="이 글도 도움이 돼요"
             href="/posts/"
-            linkLabel="전체 목록"
+            linkLabel="전체 글"
           />
           <PostIndex posts={related} />
         </section>

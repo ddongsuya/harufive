@@ -45,7 +45,7 @@ export function CodeBlock({ children }: Props) {
   };
 
   return (
-    <div className="my-8 overflow-hidden rounded-[2px] bg-deep">
+    <div className="my-8 overflow-hidden rounded-lg bg-deep">
       <div className="flex items-center justify-between gap-3 border-b border-white/15 pl-5 pr-1">
         <span className="font-mono text-[0.8125rem] text-white/65">
           {language}

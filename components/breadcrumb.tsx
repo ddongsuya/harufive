@@ -4,7 +4,7 @@ type Crumb = { label: string; href?: string };
 
 export function Breadcrumb({ items }: { items: Crumb[] }) {
   return (
-    <nav aria-label="위치" className="border-b border-rule">
+    <nav aria-label="위치">
       <ol className="meta flex min-w-0 items-center gap-2">
         {items.map((item, index) => (
           <li

@@ -2,13 +2,13 @@
 @plugin "@tailwindcss/typography";
 
 /*
-  harufive: 에디토리얼
-  흰 지면, 잉크색 글자, 명조 제목, 고딕 본문. 면 대신 선과 여백으로 나눈다.
+  harufive
+  흰 바탕, 잉크색 글자, Pretendard 한 가지. 색은 표지에서만 넓게 쓴다.
   강조색은 코발트 하나만 쓰고 링크와 현재 위치에만 둔다.
 */
 @theme {
-  --color-canvas: #fdfdfd;
-  --color-surface: #fdfdfd;
+  --color-canvas: #fefefe;
+  --color-surface: #fefefe;
   --color-sunk: #f4f4f5;
   --color-sunk-2: #e6e6e8;
   --color-ink: #17181b;
@@ -21,18 +21,16 @@
   --color-signal-soft: #eef2fd;
   --color-clay: #a1440a;
 
-  /* 모서리는 거의 각지게. 정책 페이지의 상자에도 같은 값이 적용된다. */
-  --radius-xl: 2px;
-  --radius-2xl: 2px;
+  /* 상자와 표지는 8px, 단추는 알약 모양. 정책 페이지의 상자에도 같은 값이 적용된다. */
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
 
   --font-sans:
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI",
     system-ui, sans-serif;
-  /* 제목용 명조. */
-  --font-display:
-    var(--font-noto-serif-kr), "Noto Serif KR", "Nanum Myeongjo", AppleMyungjo,
-    Batang, serif;
+  /* 정책 페이지가 쓰는 이름. 본문과 같은 글꼴이다. */
+  --font-display: var(--font-sans);
   /* 코드에만 쓴다. */
   --font-mono:
     var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular,
@@ -111,19 +109,51 @@
       text-decoration-color 150ms ease;
   }
 
-  /* 필터 탭. 선택된 항목만 밑줄이 진해진다. */
+  /* 구획 사이 간격. */
+  .section {
+    margin-top: 4.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .section {
+      margin-top: 6rem;
+    }
+  }
+
+  /* 알약 모양 단추. 색은 쓰는 곳에서 정한다. */
+  .pill {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding-inline: 1.125rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      transform 120ms ease;
+  }
+
+  .pill:active {
+    transform: scale(0.97);
+  }
+
+  /* 필터 탭. 선택된 항목만 글자가 진해진다. */
   .tab {
     min-height: 2.75rem;
-    border-bottom: 2px solid transparent;
-    font-size: 0.9375rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
     color: var(--color-ink-mute);
     white-space: nowrap;
     transition: color 150ms ease;
   }
 
   .tab[aria-pressed="true"] {
-    border-color: var(--color-ink);
-    font-weight: 600;
+    text-decoration: underline 2px;
+    text-underline-offset: 0.4em;
     color: var(--color-ink);
   }
 
@@ -158,23 +188,16 @@
   --tw-prose-th-borders: var(--color-ink);
   --tw-prose-td-borders: var(--color-rule);
   font-size: 1.0625rem;
-  line-height: 1.85;
-  letter-spacing: -0.003em;
+  line-height: 1.75;
+  letter-spacing: -0.005em;
   word-break: keep-all;
   overflow-wrap: anywhere;
-}
-
-@media (min-width: 64rem) {
-  .article-prose {
-    font-size: 1.125rem;
-  }
 }
 
 .article-prose :where(h2) {
   margin-top: 2.6em;
   margin-bottom: 0.8em;
-  font-family: var(--font-display);
-  font-size: 1.625rem;
+  font-size: 1.75rem;
   font-weight: 600;
   line-height: 1.45;
   letter-spacing: -0.03em;
@@ -207,15 +230,13 @@
   color: var(--color-ink);
 }
 
-/* 표: 위아래 굵은 선과 행 사이 헤어라인만. */
+/* 표: 행 사이 얇은 선만. */
 .article-prose :where(table) {
   width: 100%;
   font-size: 0.9375rem;
   line-height: 1.65;
   word-break: keep-all;
   border-collapse: collapse;
-  border-top: 2px solid var(--color-ink);
-  border-bottom: 1px solid var(--color-ink);
 }
 
 .article-prose :where(td) {
@@ -223,7 +244,7 @@
 }
 
 .article-prose :where(thead th) {
-  border-bottom: 1px solid var(--color-ink);
+  border-bottom: 1px solid var(--color-rule);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--color-ink);
@@ -248,7 +269,6 @@
   border-left-width: 1px;
   border-left-color: var(--color-ink);
   padding: 0.1rem 0 0.1rem 1.25rem;
-  font-family: var(--font-display);
   color: var(--color-ink);
 }
 
@@ -259,7 +279,7 @@
 
 .article-prose :where(code):not(pre code) {
   background-color: var(--color-sunk);
-  border-radius: 2px;
+  border-radius: 5px;
   padding: 0.1em 0.32em;
   font-size: 0.85em;
   font-weight: 500;
@@ -312,6 +332,7 @@
 
 .article-prose :where(img) {
   border: 1px solid var(--color-rule);
+  border-radius: 8px;
 }
 
 /* 광고 슬롯이 비어 있을 때 생기는 빈 공간 방지 */

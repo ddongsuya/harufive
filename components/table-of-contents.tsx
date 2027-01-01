@@ -56,7 +56,7 @@ export function TableOfContents({
   if (items.length < 2) return null;
 
   const list = (
-    <ol className="mt-3">
+    <ol>
       {items.map((item) => {
         const isActive = active === item.id;
         return (
@@ -66,26 +66,11 @@ export function TableOfContents({
               aria-current={isActive ? "true" : undefined}
               onClick={() => setOpen(false)}
               className={[
-                `relative block pr-2 text-[0.875rem] leading-[1.55] transition-colors duration-150 ${variant === "inline" ? "py-2.5" : "py-1.5"}`,
-                item.level === 3 ? "pl-7" : "pl-4",
+                `block pr-2 text-[0.875rem] leading-[1.55] transition-colors duration-150 ${variant === "inline" ? "py-2.5" : "py-1.5"}`,
+                item.level === 3 ? "pl-3" : "",
                 isActive ? "text-ink" : "text-ink-mute hover:text-ink",
               ].join(" ")}
             >
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-px bg-rule"
-              />
-              {isActive ? (
-                <motion.span
-                  layoutId={variant === "sidebar" ? "toc-marker" : "toc-marker-inline"}
-                  className="absolute inset-y-0 left-0 w-[2px] bg-signal"
-                  transition={
-                    reduce
-                      ? { duration: 0 }
-                      : { type: "spring", stiffness: 520, damping: 42 }
-                  }
-                />
-              ) : null}
               <span className={isActive ? "font-medium" : ""}>{item.text}</span>
             </a>
           </li>
@@ -96,7 +81,7 @@ export function TableOfContents({
 
   if (variant === "inline") {
     return (
-      <div className="border-y border-rule">
+      <div className="rounded-lg bg-sunk px-4">
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
@@ -137,10 +122,7 @@ export function TableOfContents({
 
   return (
     <nav aria-label="목차">
-      <p className="text-[0.875rem] font-semibold text-ink">
-        목차
-      </p>
-      {list}
+            {list}
     </nav>
   );
 }

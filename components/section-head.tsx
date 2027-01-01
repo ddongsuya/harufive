@@ -7,18 +7,18 @@ type Props = {
   linkLabel?: string;
 };
 
-/** 굵은 선 하나로 구획을 여는 제목 줄. */
+/** 구획 제목과 오른쪽 이동 단추. */
 export function SectionHead({ title, id, href, linkLabel }: Props) {
   return (
-    <div className="flex items-baseline justify-between gap-6 border-t-2 border-ink pb-6 pt-4">
+    <div className="mb-6 flex items-center justify-between gap-6">
       <h2
         id={id}
-        className="font-display text-[1.375rem] font-semibold leading-[1.4] sm:text-[1.625rem]"
+        className="text-[1.5rem] font-semibold leading-[1.35] tracking-[-0.025em] sm:text-[1.75rem]"
       >
         {title}
       </h2>
       {href ? (
-        <Link href={href} className="text-link shrink-0 py-2 text-[0.875rem]">
+        <Link href={href} className="pill shrink-0 bg-sunk hover:bg-sunk-2">
           {linkLabel}
         </Link>
       ) : null}

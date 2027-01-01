@@ -13,7 +13,7 @@ type Props = {
 /** 이어지는 글 묶음. 지금 읽는 글은 링크 대신 표시만 한다. */
 export function SeriesList({ id, title, intro, currentSlug, items }: Props) {
   return (
-    <section className="mt-20" aria-labelledby={id}>
+    <section className="section" aria-labelledby={id}>
       <SectionHead id={id} title={title} />
       <p className="max-w-[42rem] text-[0.9375rem] leading-[1.8] text-ink-soft">
         {intro}

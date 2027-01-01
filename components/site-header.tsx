@@ -68,8 +68,8 @@ export function SiteHeader() {
         href={item.href}
         onClick={() => setOpen(false)}
         aria-current={current === item.href ? "page" : active ? "true" : undefined}
-        className={`inline-flex min-h-11 items-center text-[0.9375rem] decoration-1 underline-offset-[6px] transition-colors hover:text-ink ${
-          active ? "font-semibold text-ink underline" : "text-ink-soft"
+        className={`inline-flex min-h-11 items-center text-[0.9375rem] transition-colors hover:text-signal ${
+          active ? "font-semibold text-ink" : "text-ink"
         }`}
       >
         {item.label}
@@ -79,28 +79,24 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-rule bg-canvas">
-        <div className="mx-auto flex h-16 w-full max-w-[1180px] items-center justify-between gap-8 px-5 sm:px-8">
+      <header className="sticky top-0 z-50 bg-canvas">
+        <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-8 px-4 sm:px-8">
           <Link href="/" aria-label={`${site.name} 홈`}>
             <Wordmark />
           </Link>
 
           <nav
             aria-label="주요 메뉴"
-            className="hidden flex-1 items-center justify-between gap-8 pl-6 md:flex"
+            className="hidden flex-1 items-center justify-between gap-8 md:flex"
           >
-            <div className="hidden items-center gap-6 lg:flex">
-              {sections.map(navLink)}
-            </div>
-            <div className="ml-auto flex items-center gap-6">
-              {pages.map(navLink)}
-              <a
-                href="/feed.xml"
-                className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-signal decoration-1 underline-offset-[6px] hover:underline"
-              >
-                RSS 구독
-              </a>
-            </div>
+            <div className="flex items-center gap-6">{sections.map(navLink)}</div>
+            <Link
+              href="/posts/"
+              aria-current={/^\/posts\/?$/.test(pathname) ? "page" : undefined}
+              className="pill bg-sunk hover:bg-sunk-2 aria-[current]:bg-ink aria-[current]:text-surface"
+            >
+              전체 글
+            </Link>
           </nav>
 
           <button
@@ -130,7 +126,7 @@ export function SiteHeader() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
           >
-            <div className="flex h-16 shrink-0 items-center justify-between border-b border-rule px-5">
+            <div className="flex h-16 shrink-0 items-center justify-between px-4">
               <Wordmark />
               <button
                 type="button"
@@ -143,21 +139,21 @@ export function SiteHeader() {
               </button>
             </div>
 
-            <nav aria-label="모바일 메뉴" className="flex-1 overflow-y-auto px-5 pb-10 pt-4">
+            <nav aria-label="모바일 메뉴" className="flex-1 overflow-y-auto px-4 pb-10 pt-4">
               <ul className="divide-y divide-rule">
                 {sections.map((item) => (
                   <li key={item.href}>
                     <Link
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className="block py-4 font-display text-[1.5rem] font-semibold"
+                      className="block py-4 text-[1.5rem] font-semibold"
                     >
                       {item.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-              <div className="mt-4 flex flex-wrap gap-x-6 border-t-2 border-ink pt-4">
+              <div className="mt-4 flex flex-wrap gap-x-6 border-t border-rule pt-4">
                 {pages.map(navLink)}
                 <a
                   href="/feed.xml"

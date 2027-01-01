@@ -14,7 +14,7 @@ export function PageHead({ title, kicker, lead, meta }: Props) {
   return (
     <header className="pb-10 pt-12 sm:pb-12 sm:pt-20">
       {kicker ? <p className="meta mb-3">{kicker}</p> : null}
-      <h1 className="font-display text-[clamp(2rem,4.4vw,3.25rem)] font-semibold leading-[1.28] tracking-[-0.03em]">
+      <h1 className="text-[clamp(2.25rem,4vw,3rem)] font-semibold leading-[1.28] tracking-[-0.03em]">
         {title}
       </h1>
       {lead ? (

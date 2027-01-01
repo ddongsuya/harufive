@@ -55,7 +55,7 @@ export default async function CategoryPage({
   const posts = getPostsByCategory(category.slug).map(toSummary);
 
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
+    <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
       <Breadcrumb
         items={[
           { label: "홈", href: "/" },
@@ -65,19 +65,19 @@ export default async function CategoryPage({
       />
       <PageHead
         title={category.name}
-        lead={category.description}
+        lead={category.blurb}
         meta={`${posts.length}편`}
       />
 
       {posts.length > 0 ? (
         <PostIndex heading="h2" posts={posts} />
       ) : (
-        <div className="border-y border-rule py-16">
-          <p className="font-display text-[1.25rem] font-semibold">
-            이 칸에는 아직 글이 없습니다
+        <div className="py-16">
+          <p className="text-[1.25rem] font-semibold">
+            아직 글이 없어요
           </p>
           <p className="mt-2 text-[0.9375rem] text-ink-soft">
-            전체 목록에서 다른 주제를 골라 보세요.
+            다른 주제를 골라 보세요.
           </p>
           <Link
             href="/posts/"
@@ -88,16 +88,16 @@ export default async function CategoryPage({
         </div>
       )}
 
-      <section className="mt-20">
-        <SectionHead title="다른 카테고리" />
-        <ul className="flex flex-wrap gap-x-10 gap-y-2">
+      <section className="section">
+        <SectionHead title="다른 주제" />
+        <ul className="flex flex-wrap gap-2">
           {categories
             .filter((item) => item.slug !== category.slug)
             .map((item) => (
               <li key={item.slug}>
                 <Link
                   href={categoryPath(item.slug)}
-                  className="text-link inline-flex min-h-11 items-center font-display text-[1.25rem] font-semibold"
+                  className="pill bg-sunk hover:bg-sunk-2"
                 >
                   {item.name}
                 </Link>

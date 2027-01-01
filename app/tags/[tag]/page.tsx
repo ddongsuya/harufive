@@ -55,11 +55,11 @@ export default async function TagPage({
   const allTags = getAllTags().filter((item) => item.name !== name);
 
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
+    <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
       <Breadcrumb
         items={[
           { label: "홈", href: "/" },
-          { label: "가이드", href: "/posts/" },
+          { label: "전체 글", href: "/posts/" },
           { label: `#${name}` },
         ]}
       />
@@ -67,8 +67,8 @@ export default async function TagPage({
       <PostIndex heading="h2" posts={posts} />
 
       {allTags.length > 0 ? (
-        <section className="mt-20">
-          <SectionHead title="다른 태그" href="/posts/" linkLabel="전체 글 보기" />
+        <section className="section">
+          <SectionHead title="다른 태그" href="/posts/" linkLabel="전체 글" />
           <ul className="flex flex-wrap gap-x-5">
             {allTags.map((item) => (
               <li key={item.slug}>

@@ -5,8 +5,10 @@ import { useMemo, useState, useRef } from "react";
 import { flushSync } from "react-dom";
 import { Search, X } from "lucide-react";
 import type { PostSummary } from "@/lib/posts";
+import { searchPosts } from "@/lib/search";
 import { categoryName, type Category } from "@/lib/site";
 import { dotDate, postPath } from "@/lib/urls";
+import { Cover } from "./cover";
 
 type Props = {
   posts: PostSummary[];
@@ -20,7 +22,7 @@ type Props = {
   heading?: "h2" | "h3";
 };
 
-/** 글 목록: 날짜, 분류와 제목, 요지, 분량을 한 행에 놓고 얇은 선으로 나눈다. */
+/** 글 목록: 정사각 표지 아래에 제목과 분류, 날짜를 놓는다. */
 export function PostIndex({
   posts,
   categories = [],
@@ -33,27 +35,18 @@ export function PostIndex({
   const [expanded, setExpanded] = useState(false);
   const list = useRef<HTMLOListElement>(null);
 
-  const needle = query.trim().toLowerCase();
-
   const visible = useMemo(
     () =>
-      posts.filter((post) => {
-        if (category !== "all" && post.category !== category) return false;
-        if (!needle) return true;
-        return [
-          post.title,
-          post.description,
-          post.tags.join(" "),
-          categoryName(post.category),
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(needle);
-      }),
-    [posts, category, needle],
+      searchPosts(
+        category === "all"
+          ? posts
+          : posts.filter((post) => post.category === category),
+        query,
+      ),
+    [posts, category, query],
   );
 
-  const filtering = category !== "all" || needle !== "";
+  const filtering = category !== "all" || query.trim() !== "";
   const limit =
     initialCount && !expanded && !filtering ? initialCount : visible.length;
   const foldedCount = visible.length - limit;
@@ -79,11 +72,11 @@ export function PostIndex({
   return (
     <div>
       {filters ? (
-        <div className="flex flex-col-reverse gap-x-10 gap-y-3 md:flex-row md:items-end md:justify-between">
+        <div className="mb-8 flex flex-col-reverse gap-x-10 gap-y-3 md:flex-row md:items-center md:justify-between">
           <div
             role="group"
             aria-label="카테고리로 거르기"
-            className="no-scrollbar -mx-5 flex gap-5 overflow-x-auto px-5 sm:mx-0 sm:gap-6 sm:px-0"
+            className="no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-4 sm:mx-0 sm:gap-6 sm:px-0"
           >
             {tabs.map((item) => (
               <button
@@ -100,18 +93,18 @@ export function PostIndex({
 
           <div className="flex items-center gap-4">
             <label className="relative block w-full md:w-64">
-              <span className="sr-only">글 검색 (제목, 요지, 태그)</span>
+              <span className="sr-only">글 검색</span>
               <Search
                 aria-hidden="true"
-                className="pointer-events-none absolute left-0 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-mute"
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-mute"
                 strokeWidth={1.8}
               />
               <input
                 type="text"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="제목, 요지, 태그로 검색"
-                className="h-11 w-full rounded-none border-b border-ink-mute bg-transparent pl-6 pr-11 text-[1rem] text-ink placeholder:text-ink-mute focus:border-signal md:text-[0.9375rem]"
+                placeholder="제목이나 태그로 찾기"
+                className="h-11 w-full rounded-full bg-sunk pl-11 pr-11 text-[1rem] text-ink placeholder:text-ink-mute md:text-[0.9375rem]"
                 autoComplete="off"
                 spellCheck={false}
               />
@@ -137,47 +130,35 @@ export function PostIndex({
       {visible.length > 0 ? (
         <ol
           ref={list}
-          className={`divide-y divide-rule border-t border-rule ${foldedCount > 0 ? "" : "border-b"}`}
+          className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-3"
         >
           {visible.map((post, index) => (
             <li key={post.slug} hidden={index >= limit}>
-              <Link
-                href={postPath(post.slug)}
-                className="group grid gap-x-8 py-6 focus-visible:outline-offset-[-2px] md:grid-cols-[6.5rem_minmax(0,1fr)_3rem] md:py-7"
-              >
-                <div className="meta md:pt-1">
+              <Link href={postPath(post.slug)} className="group block">
+                <Cover post={post} />
+                <Heading className="mt-3 text-[1rem] font-semibold leading-[1.42] tracking-[-0.02em] transition-colors group-hover:text-signal sm:mt-4 sm:text-[1.25rem]">
+                  {post.title}
+                </Heading>
+                <p className="meta mt-2">
+                  {categoryName(post.category)} ·{" "}
                   <time dateTime={post.date}>{dotDate(post.date)}</time>
-                  <span className="ml-2.5 md:ml-0 md:block">
-                    {categoryName(post.category)}
-                  </span>
-                </div>
-                <div className="mt-2 min-w-0 md:mt-0">
-                  <Heading className="font-display text-[1.1875rem] font-semibold leading-[1.5] tracking-[-0.02em] decoration-1 underline-offset-4 group-hover:underline sm:text-[1.3125rem]">
-                    {post.title}
-                  </Heading>
-                  <p className="mt-2 line-clamp-2 max-w-[44rem] text-[0.9375rem] leading-[1.7] text-ink-soft">
-                    {post.description}
-                  </p>
-                </div>
-                <span className="meta hidden text-right md:block md:pt-1">
-                  {post.readingMinutes}분
-                </span>
+                </p>
               </Link>
             </li>
           ))}
         </ol>
       ) : (
-        <div className="border-y border-rule py-16">
-          <p className="font-display text-[1.25rem] font-semibold">
-            찾는 글이 없습니다
+        <div className="py-16 text-center">
+          <p className="text-[1.25rem] font-semibold">
+            맞는 글이 없어요
           </p>
           <p className="mt-2 text-[0.9375rem] text-ink-soft">
-            다른 검색어를 넣거나 주제 필터를 풀어 보세요.
+            단어를 줄여서 다시 찾아보세요.
           </p>
           <button
             type="button"
             onClick={reset}
-            className="text-link mt-3 min-h-11 text-[0.9375rem] font-semibold"
+            className="pill mt-5 bg-sunk hover:bg-sunk-2"
           >
             전체 글 보기
           </button>
@@ -185,13 +166,15 @@ export function PostIndex({
       )}
 
       {foldedCount > 0 ? (
-        <button
-          type="button"
-          onClick={expand}
-          className="min-h-14 w-full border-b border-rule text-[0.9375rem] font-semibold transition-colors hover:text-signal"
-        >
-          나머지 {foldedCount}편 펼치기
-        </button>
+        <p className="mt-12 text-center">
+          <button
+            type="button"
+            onClick={expand}
+            className="pill bg-sunk hover:bg-sunk-2"
+          >
+            글 더 보기
+          </button>
+        </p>
       ) : null}
     </div>
   );

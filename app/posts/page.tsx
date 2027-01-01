@@ -13,21 +13,29 @@ export const metadata: Metadata = {
   alternates: { canonical: "/posts/" },
 };
 
+const INITIAL_COUNT = 12;
+
 export default function PostsPage() {
   const summaries = getAllPosts().map(toSummary);
   const tags = getAllTags();
 
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
+    <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
       <PageHead
-        title="글 전체"
-        lead={`지금까지 발행한 ${summaries.length}편의 가이드입니다. 최신 글이 위에 오고, 주제를 고르면 그 칸의 글만 남습니다.`}
+        title="전체 글"
+        lead={`글이 ${summaries.length}편 있어요. 주제를 골라서 보세요.`}
       />
 
-      <PostIndex heading="h2" posts={summaries} categories={categories} filters />
+      <PostIndex
+        heading="h2"
+        posts={summaries}
+        categories={categories}
+        filters
+        initialCount={INITIAL_COUNT}
+      />
 
       {tags.length > 0 ? (
-        <section className="mt-20" aria-labelledby="tags-heading">
+        <section className="section" aria-labelledby="tags-heading">
           <SectionHead id="tags-heading" title="태그" />
           <ul className="flex flex-wrap gap-x-5">
             {tags.map((item) => (

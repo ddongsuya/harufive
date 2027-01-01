@@ -8,10 +8,10 @@ const groups = [
   {
     label: "사이트",
     links: [
-      { href: "/posts/", label: "가이드 전체" },
-      { href: "/about/", label: "블로그 소개" },
-      { href: "/editorial/", label: "편집·검수 기준" },
-      { href: "/contact/", label: "문의하기" },
+      { href: "/posts/", label: "전체 글" },
+      { href: "/about/", label: "소개" },
+      { href: "/editorial/", label: "글 쓰는 기준" },
+      { href: "/contact/", label: "문의" },
     ],
   },
   {
@@ -27,13 +27,13 @@ export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mt-24 border-t-2 border-ink sm:mt-32">
-      <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
+    <footer className="mt-24 border-t border-rule sm:mt-32">
+      <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
         <div className="grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <Wordmark />
             <p className="mt-4 max-w-sm text-[0.9375rem] leading-[1.8] text-ink-soft">
-              {site.description}
+              {site.tagline}
             </p>
             <a
               href={`mailto:${site.contactEmail}`}
@@ -43,8 +43,8 @@ export function SiteFooter() {
             </a>
           </div>
 
-          <nav aria-label="카테고리" className="lg:col-span-3">
-            <p className="text-[0.875rem] font-semibold">카테고리</p>
+          <nav aria-label="주제" className="lg:col-span-3">
+            <p className="text-[0.875rem] font-semibold">주제</p>
             <ul className="mt-2">
               {categories.map((category) => (
                 <li key={category.slug}>

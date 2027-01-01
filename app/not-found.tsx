@@ -3,20 +3,20 @@ import { PageHead } from "@/components/page-head";
 
 export default function NotFound() {
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
+    <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
       <PageHead
         kicker="404"
-        title="페이지를 찾을 수 없습니다"
-        lead="주소가 바뀌었거나 삭제된 글일 수 있습니다. 아래에서 다시 찾아보세요."
+        title="페이지를 찾을 수 없어요"
+        lead="글이 없거나 주소가 바뀌었어요. 전체 글에서 다시 찾아보세요."
       />
-      <p className="flex flex-wrap gap-x-8">
+      <p className="flex flex-wrap gap-2">
         <Link
           href="/posts/"
-          className="inline-flex min-h-11 items-center font-semibold text-signal underline decoration-1 underline-offset-[5px]"
+          className="pill bg-ink text-surface hover:bg-ink-soft"
         >
-          글 전체 보기
+          전체 글
         </Link>
-        <Link href="/" className="text-link inline-flex min-h-11 items-center">
+        <Link href="/" className="pill bg-sunk hover:bg-sunk-2">
           홈으로
         </Link>
       </p>

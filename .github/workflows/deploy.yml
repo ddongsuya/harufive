@@ -26,6 +26,8 @@ jobs:
   build:
     name: Build (typecheck + static export)
     runs-on: ubuntu-latest
+    outputs:
+      indexnow: ${{ steps.indexnow.outputs.payload }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -44,6 +46,15 @@ jobs:
 
       - name: Build static site
         run: npm run build
+
+      # 배포하면 운영 sitemap 이 바뀌므로 그 전에 비교한다. 실패해도 배포는 계속한다.
+      - name: Find changed URLs for IndexNow
+        id: indexnow
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        run: |
+          payload=$(node scripts/indexnow-payload.mjs out/sitemap.xml)
+          echo "payload=$payload" >> "$GITHUB_OUTPUT"
 
       - name: Prepare artifact
         run: |
@@ -71,3 +82,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify Naver (IndexNow)
+        if: needs.build.outputs.indexnow != ''
+        continue-on-error: true
+        env:
+          PAYLOAD: ${{ needs.build.outputs.indexnow }}
+        run: |
+          echo "$PAYLOAD"
+          curl -sS --fail-with-body --max-time 30 -w '\nHTTP %{http_code}\n' \
+            -H 'Content-Type: application/json; charset=utf-8' \
+            --data-raw "$PAYLOAD" https://searchadvisor.naver.com/indexnow

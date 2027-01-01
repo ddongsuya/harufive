@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
 import { MdxContent } from "@/components/mdx-content";
 import { DataRecoverySeries } from "@/components/data-recovery-series";
+import { PostFeedback } from "@/components/post-feedback";
 import { PostIndex } from "@/components/post-index";
 import { PricingSeries } from "@/components/pricing-series";
 import { TableOfContents } from "@/components/table-of-contents";
@@ -168,8 +169,10 @@ export default async function PostPage({
             <MdxContent source={post.content} />
           </article>
 
+          <PostFeedback title={post.title} url={url} />
+
           {post.tags.length > 0 ? (
-            <ul className="mt-14 flex flex-wrap gap-x-5">
+            <ul className="mt-8 flex flex-wrap gap-x-5">
               {post.tags.map((tag) => (
                 <li key={tag}>
                   <Link

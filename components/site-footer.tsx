@@ -94,15 +94,6 @@ export function SiteFooter() {
             >
               RSS
             </a>
-            <a
-              href="/sitemap.xml"
-              className="transition-colors hover:text-ink"
-            >
-              사이트맵
-            </a>
-            <a href="/llms.txt" className="transition-colors hover:text-ink">
-              llms.txt
-            </a>
           </div>
         </div>
 

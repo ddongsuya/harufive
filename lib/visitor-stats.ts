@@ -214,3 +214,20 @@ async function collectVisitorStats(): Promise<VisitorStats> {
 
   return merged;
 }
+
+const postCounterKey = (slug: string) => `${KEY_PREFIX}_post_${slug}`;
+
+/**
+ * 글 조회수를 1 올린다. 방문자 수와 달리 열 때마다 센다.
+ * 어떤 글을 읽었는지 브라우저에 남기지 않으려고 중복은 거르지 않는다.
+ * 로컬·미리보기에서 연 것은 세지 않는다.
+ */
+export function countPostView(slug: string): void {
+  if (window.location.hostname !== "harufive.kr") return;
+  void attempt("hit", postCounterKey(slug));
+}
+
+/** 읽지 못하면 null, 아직 아무도 안 봤으면 0 */
+export const readPostViews = (slug: string) => attemptRead(postCounterKey(slug));
+export const readDayVisitors = (day: string) => attemptRead(dayCounterKey(day));
+export const readTotalVisitors = () => attemptRead(TOTAL_KEY);

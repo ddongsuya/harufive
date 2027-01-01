@@ -9,6 +9,7 @@ import { MdxContent } from "@/components/mdx-content";
 import { DataRecoverySeries } from "@/components/data-recovery-series";
 import { PostFeedback } from "@/components/post-feedback";
 import { PostIndex } from "@/components/post-index";
+import { PostViewCounter } from "@/components/post-view-counter";
 import { PricingSeries } from "@/components/pricing-series";
 import { TableOfContents } from "@/components/table-of-contents";
 import { ReadingProgress } from "@/components/reading-progress";
@@ -169,6 +170,7 @@ export default async function PostPage({
             <MdxContent source={post.content} />
           </article>
 
+          <PostViewCounter slug={post.slug} />
           <PostFeedback
             title={post.title}
             url={url}

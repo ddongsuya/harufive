@@ -45,29 +45,32 @@ export function CodeBlock({ children }: Props) {
   };
 
   return (
-    <div className="my-7 overflow-hidden rounded-2xl border border-[#1e293b] bg-[#0b1220] shadow-[0_22px_50px_-32px_rgba(15,23,42,0.65)]">
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 bg-white/[0.03] px-4 py-2.5">
-        <span className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-white/40">
+    <div className="my-8 overflow-hidden rounded-[2px] bg-deep">
+      <div className="flex items-center justify-between gap-3 border-b border-white/15 pl-5 pr-1">
+        <span className="font-mono text-[0.8125rem] text-white/65">
           {language}
         </span>
         <button
           type="button"
           onClick={copy}
           aria-label={copied ? "복사됨" : "이 상자 복사"}
-          className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-white/65 transition-colors hover:border-white/25 hover:bg-white/10 hover:text-white"
+          className="inline-flex min-h-11 items-center gap-1.5 px-3 text-[0.8125rem] font-medium text-white/80 transition-colors hover:text-white focus-visible:outline-white focus-visible:outline-offset-[-4px]"
         >
           {copied ? (
-            <Check className="h-3 w-3 text-[#86efac]" strokeWidth={2.4} />
+            <Check className="h-3.5 w-3.5" strokeWidth={2.4} />
           ) : (
-            <Copy className="h-3 w-3" strokeWidth={2} />
+            <Copy className="h-3.5 w-3.5" strokeWidth={2} />
           )}
           {copied ? "복사됨" : "복사"}
         </button>
       </div>
 
       <pre
+        tabIndex={0}
+        role="region"
+        aria-label={`${language} 코드`}
         ref={ref}
-        className="overflow-x-auto px-4 py-4 font-mono text-[12.5px] leading-[1.8] text-[#e2e8f0]"
+        className="overflow-x-auto font-mono text-[#e8e8ea]"
       >
         {children}
       </pre>

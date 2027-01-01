@@ -27,10 +27,10 @@ function MdxLink({ href = "", children, ...rest }: AnchorHTMLAttributes<HTMLAnch
 function MdxTable(props: ComponentPropsWithoutRef<"table">) {
   return (
     <div className="my-7">
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto" role="region" aria-label="표" tabIndex={0}>
         <table className="my-0 w-full min-w-[30rem] border-collapse" {...props} />
       </div>
-      <p className="mt-2 font-mono text-[10px] tracking-[0.04em] text-ink-mute sm:hidden">
+      <p className="meta mt-2 sm:hidden">
         표가 넓어 옆으로 넘겨 볼 수 있습니다.
       </p>
     </div>

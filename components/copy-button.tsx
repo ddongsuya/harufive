@@ -68,11 +68,11 @@ export function CopyButton({
       type="button"
       onClick={onClick}
       className={[
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-semibold transition-colors",
+        "inline-flex min-h-11 items-center gap-1.5 text-[0.875rem] font-medium transition-colors",
         copied
-          ? "border-jade/40 bg-jade/10 text-jade"
-          : "border-rule text-ink-soft hover:border-ink hover:text-ink",
-        iconOnly ? "h-7 w-7 justify-center px-0" : "",
+          ? "text-signal"
+          : "text-ink-soft hover:text-ink",
+        iconOnly ? "w-11 justify-center" : "",
         className,
       ].join(" ")}
       aria-label={copied ? copiedLabel : label}

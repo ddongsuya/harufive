@@ -46,17 +46,17 @@ export function VisitorStats({ className = "" }: { className?: string }) {
     <dl
       aria-label="방문자 수"
       title="오늘 방문자, 전체 방문자"
-      className={`flex items-baseline gap-2 font-mono text-[10.5px] uppercase leading-none tracking-[0.08em] text-ink-mute ${className}`}
+      className={`flex items-baseline gap-2 text-[0.8125rem] leading-none text-ink-mute ${className}`}
     >
       {cells.map((cell, index) => (
         <div key={cell.label} className="flex items-baseline gap-1.5">
           {index > 0 ? (
-            <span aria-hidden="true" className="pr-0.5 text-rule">
+            <span aria-hidden="true" className="pr-0.5">
               ·
             </span>
           ) : null}
           <dt>{cell.label}</dt>
-          <dd className="inline-block min-w-[2ch] tabular-nums tracking-[0.04em] text-ink">
+          <dd className="inline-block min-w-[2ch] tabular-nums text-ink">
             {cell.value === null ? "--" : cell.format(cell.value)}
           </dd>
         </div>

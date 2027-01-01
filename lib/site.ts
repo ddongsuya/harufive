@@ -10,19 +10,19 @@ export const site = {
   name: "하루다섯",
   latinName: "harufive",
   url: rawSiteUrl.replace(/\/+$/, ""),
-  title: "하루다섯: AI 툴과 자동화, 생산성 가이드",
+  title: "하루다섯: AI, 연예인, 부동산, 정치, 생활꿀템",
   shortTitle: "하루다섯",
   description:
-    "AI 툴과 자동화로 반복 업무를 줄이는 방법을 정리합니다. 프롬프트 설계, 노코드 자동화, 무료 AI 도구 조합까지 실무에서 바로 쓰는 가이드.",
+    "AI 사용법과 엑셀 오류 해결, 새 드라마 소식, 부동산 제도, 달라지는 법, 생활용품 비교까지 궁금한 것을 쉽게 알려드립니다.",
   /** 화면에 보이는 소개. description 은 메타 태그와 RSS 용으로 둔다. */
   tagline:
-    "엑셀 오류, 안 열리는 파일, AI 요금까지 일하다 막히는 문제를 쉽게 해결해 드려요.",
+    "AI, 연예인, 부동산, 정치, 생활꿀템. 궁금한 것을 쉽게 알려드려요.",
   author: {
     name: "임정모",
     role: "운영자",
     /** 글 아래에 보이는 소개 */
-    intro: "엑셀 오류와 AI 도구 사용법을 쉽게 알려드려요.",
-    bio: "AI 툴과 자동화로 하루의 반복 업무를 줄이는 방법을 실험하고 기록합니다.",
+    intro: "다섯 가지 주제를 쉽게 풀어 알려드려요.",
+    bio: "AI, 연예인, 부동산, 정치, 생활꿀템 다섯 가지 주제를 쉽게 풀어 씁니다.",
   },
   contactEmail: process.env.CONTACT_TO ?? "limjm900202@gmail.com",
   locale: "ko_KR",

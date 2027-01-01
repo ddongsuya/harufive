@@ -1,9 +1,19 @@
 import Link from "next/link";
 import type { PostSummary } from "@/lib/posts";
+import { categoryName } from "@/lib/site";
 import { dotDate, postPath } from "@/lib/urls";
 import { Cover } from "./cover";
 
-/** 가장 새 글 하나를 크게, 그다음 글을 옆에 작게 놓는다. */
+function Meta({ post }: { post: PostSummary }) {
+  return (
+    <p className="meta mt-1.5">
+      {categoryName(post.category)} ·{" "}
+      <time dateTime={post.date}>{dotDate(post.date)}</time>
+    </p>
+  );
+}
+
+/** 첫 글을 크게, 나머지를 옆에 작게 놓는다. */
 export function LeadStories({ posts }: { posts: PostSummary[] }) {
   const [lead, ...rest] = posts;
   if (!lead) return null;
@@ -18,6 +28,7 @@ export function LeadStories({ posts }: { posts: PostSummary[] }) {
         <p className="mt-3 max-w-[42rem] leading-[1.7] text-ink-soft">
           {lead.description}
         </p>
+        <Meta post={lead} />
       </Link>
 
       <ul className="grid content-start gap-x-8 gap-y-5 md:grid-cols-2 xl:grid-cols-1">
@@ -32,9 +43,7 @@ export function LeadStories({ posts }: { posts: PostSummary[] }) {
                 <h3 className="text-[1rem] font-semibold leading-[1.45] transition-colors group-hover:text-signal">
                   {post.title}
                 </h3>
-                <time dateTime={post.date} className="meta mt-1.5 block">
-                  {dotDate(post.date)}
-                </time>
+                <Meta post={post} />
               </div>
             </Link>
           </li>

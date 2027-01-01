@@ -169,7 +169,11 @@ export default async function PostPage({
             <MdxContent source={post.content} />
           </article>
 
-          <PostFeedback title={post.title} url={url} />
+          <PostFeedback
+            title={post.title}
+            url={url}
+            howTo={post.category === "ai"}
+          />
 
           {post.tags.length > 0 ? (
             <ul className="mt-8 flex flex-wrap gap-x-5">
@@ -192,8 +196,8 @@ export default async function PostPage({
               <span className="meta ml-2 font-normal">{site.author.role}</span>
             </p>
             <p className="mt-1 text-ink-soft">
-              {site.author.intro} 이 글은 협찬 없이 썼습니다. 가격과 메뉴는 바뀔 수
-              있으니 결제하기 전에 공식 페이지를 확인하세요.{" "}
+              {site.author.intro} 이 글은 협찬 없이 썼습니다. 내용이 바뀔 수
+              있으니 결제나 신청 전에는 공식 페이지를 확인하세요.{" "}
               <Link href="/editorial/" className="text-link text-ink">
                 글 쓰는 기준
               </Link>

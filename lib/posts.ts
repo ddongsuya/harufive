@@ -234,6 +234,7 @@ export function getRelatedPosts(post: Post, limit = 3): Post[] {
 
   return others
     .map((item) => ({ item, score: score(item) }))
+    .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score || (a.item.date < b.item.date ? 1 : -1))
     .slice(0, limit)
     .map((entry) => entry.item);

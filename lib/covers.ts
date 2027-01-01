@@ -48,6 +48,10 @@ const COVER_TEXT: Record<string, string> = {
   "spreadsheet-formula-errors-ai-fix": "수식 오류 8종",
   "usb-external-drive-format-required-fix": "RAW",
   "verify-ai-answers": "없는 보고서",
+  "humidifier-types-comparison": "몇 ml?",
+  "january-2027-new-dramas": "1월 새 드라마",
+  "law-changes-january-2027": "1월 1일부터",
+  "monthly-rent-tax-credit-2027": "월세 환급",
   "workspace-vs-microsoft-365-copilot-pricing": "좌석당",
 };
 

@@ -7,7 +7,7 @@ import type { PostSummary } from "@/lib/posts";
 import { searchPosts } from "@/lib/search";
 import { postPath } from "@/lib/urls";
 
-const EXAMPLES = ["#REF!", "한글 깨짐", "USB 포맷", "인쇄", "회의록"];
+const EXAMPLES = ["월세", "드라마", "가습기", "ChatGPT", "#REF!"];
 const INITIAL_RESULTS = 6;
 
 /** 메인 첫 화면의 검색창. 입력하는 동안 맞는 글을 바로 아래에 보여 준다. */
@@ -48,7 +48,7 @@ export function HomeSearch({ posts }: { posts: PostSummary[] }) {
           type="text"
           value={query}
           onChange={(event) => search(event.target.value)}
-          placeholder="#VALUE!, 한글 깨짐, 인쇄 안 됨"
+          placeholder="월세 공제, 1월 드라마, #VALUE!"
           autoComplete="off"
           spellCheck={false}
           className="h-11 min-w-0 flex-1 bg-transparent text-[1rem] outline-none placeholder:text-ink-mute sm:text-[1.0625rem]"

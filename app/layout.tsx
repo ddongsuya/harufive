@@ -76,7 +76,6 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  category: "technology",
   ...(site.adsense.client
     ? { other: { "google-adsense-account": site.adsense.client } }
     : {}),

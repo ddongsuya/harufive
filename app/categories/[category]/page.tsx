@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { PageHead } from "@/components/page-head";
 import { PostIndex } from "@/components/post-index";
 import { SectionHead } from "@/components/section-head";
-import { categories, getCategory, site } from "@/lib/site";
+import { categories, getCategory, mergedIntoAi, site } from "@/lib/site";
 import {
   absoluteUrl,
   categoryPath,
@@ -17,7 +17,9 @@ import {
 type Params = { category: string };
 
 export function generateStaticParams(): Params[] {
-  return categories.map((category) => ({ category: category.slug }));
+  return [...categories.map((category) => category.slug), ...mergedIntoAi].map(
+    (category) => ({ category }),
+  );
 }
 
 export async function generateMetadata({
@@ -26,13 +28,17 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { category: slug } = await params;
-  const category = getCategory(slug);
+  const category = getCategory(mergedIntoAi.includes(slug) ? "ai" : slug);
   if (!category) return { title: "카테고리를 찾을 수 없습니다" };
 
   return {
     title: `${category.name} 글 모음`,
     description: category.description,
     alternates: { canonical: categoryPath(category.slug) },
+    // 글이 없는 주제는 첫 글이 올라올 때까지 검색에 내보내지 않는다.
+    ...(getPostsByCategory(category.slug).length === 0 && {
+      robots: { index: false, follow: true },
+    }),
     openGraph: {
       type: "website",
       title: `${category.name} | ${site.name}`,
@@ -49,6 +55,19 @@ export default async function CategoryPage({
   params: Promise<Params>;
 }) {
   const { category: slug } = await params;
+  // 정적 배포라 서버 이동이 없다. redirect() 는 스크립트로만 움직여 meta 로 넘긴다.
+  if (mergedIntoAi.includes(slug)) {
+    const target = categoryPath("ai");
+    return (
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-8">
+        <meta httpEquiv="refresh" content={`0;url=${target}`} />
+        <h1 className="text-[1.5rem] font-semibold">주소가 바뀌었어요</h1>
+        <Link href={target} className="text-link mt-3 inline-flex min-h-11 items-center">
+          AI 글 모음으로 가기
+        </Link>
+      </div>
+    );
+  }
   const category = getCategory(slug);
   if (!category) notFound();
 

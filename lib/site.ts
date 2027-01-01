@@ -50,34 +50,43 @@ export type Category = {
 /** 카테고리는 이 목록만 쓴다. 글 frontmatter 의 category 값과 slug 가 일치해야 한다. */
 export const categories: Category[] = [
   {
-    slug: "ai-basics",
-    name: "AI 기초",
-    blurb: "챗봇, 에이전트, MCP가 뭔지 쉽게 설명해요.",
+    slug: "ai",
+    name: "AI",
+    blurb: "AI 사용법과 요금, 업무 자동화, 엑셀·파일 오류 해결까지 모았어요.",
     description:
-      "챗봇과 AI 에이전트가 어떻게 다르고 무엇을 맡길 수 있는지 정리한 글.",
+      "ChatGPT와 Claude 사용법, AI 도구 요금 비교, 업무 자동화, 엑셀과 파일 오류 해결 방법을 모은 글.",
   },
   {
-    slug: "prompting",
-    name: "프롬프트",
-    blurb: "AI한테 원하는 답을 받는 방법이에요. 복사해서 쓰는 예시가 있습니다.",
+    slug: "celebrity",
+    name: "연예인",
+    blurb: "방송, 영화, 음악 소식을 공식 발표 중심으로 전해요.",
     description:
-      "ChatGPT와 Claude 같은 도구에서 원하는 결과를 안정적으로 얻는 지시문 설계법.",
+      "방송, 영화, 음악과 연예인 소식을 공식 발표와 보도를 바탕으로 정리한 글.",
   },
   {
-    slug: "automation",
-    name: "업무 자동화",
-    blurb: "메일, 회의록, 시트처럼 매일 하는 일을 줄여요.",
+    slug: "real-estate",
+    name: "부동산",
+    blurb: "청약, 전월세, 대출, 세금을 쉽게 풀어드려요.",
     description:
-      "반복 업무를 찾아 없애는 순서, 노코드 도구로 만드는 실제 자동화 흐름.",
+      "청약, 전월세, 대출, 세금처럼 집을 구할 때 필요한 제도를 쉽게 정리한 글.",
   },
   {
-    slug: "tools",
-    name: "툴 활용",
-    blurb: "엑셀 오류 해결부터 AI 요금 비교까지 모았습니다.",
+    slug: "politics",
+    name: "정치",
+    blurb: "새로 바뀌는 법과 정책이 내 생활에 어떤 영향을 주는지 알려드려요.",
     description:
-      "무료로 시작할 수 있는 AI 생산성 도구 조합과 각 도구의 실무 쓰임.",
+      "법과 정책, 선거 제도가 어떻게 바뀌고 생활에 어떤 영향을 주는지 정리한 글.",
+  },
+  {
+    slug: "life",
+    name: "생활꿀템",
+    blurb: "청소, 주방, 수납에 쓸 만한 물건을 골라 비교해 드려요.",
+    description: "청소, 주방, 수납에 쓰는 생활용품을 가격과 쓰임새로 비교한 글.",
   },
 ];
+
+/** 2027년 1월에 "ai" 하나로 합친 옛 카테고리. 검색에 남은 주소를 새 페이지로 넘긴다. */
+export const mergedIntoAi = ["ai-basics", "prompting", "automation", "tools"];
 
 export function getCategory(slug: string): Category | undefined {
   return categories.find((category) => category.slug === slug);

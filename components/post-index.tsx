@@ -78,7 +78,8 @@ export function PostIndex({
             aria-label="카테고리로 거르기"
             className="no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-4 sm:mx-0 sm:gap-6 sm:px-0"
           >
-            {tabs.map((item) => (
+            {/* 글이 있는 주제가 하나뿐이면 고를 게 없다. */}
+            {(tabs.length > 2 ? tabs : []).map((item) => (
               <button
                 key={item.slug}
                 type="button"

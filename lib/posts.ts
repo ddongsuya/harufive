@@ -166,7 +166,7 @@ function readPostFile(fileName: string): Post | null {
     description: front.description ?? "",
     date: toIsoDate(front.date),
     updated: front.updated ? toIsoDate(front.updated) : undefined,
-    category: front.category ?? "ai-basics",
+    category: front.category ?? "ai",
     tags: front.tags ?? [],
     author: front.author ?? site.author.name,
     featured: Boolean(front.featured),

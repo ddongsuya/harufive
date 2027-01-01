@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import GithubSlugger from "github-slugger";
+import { coverText } from "./covers";
 import { site } from "./site";
 import { tagSlug } from "./urls";
 
@@ -44,9 +45,15 @@ export type PostSummary = {
   author: string;
   featured: boolean;
   readingMinutes: number;
+  cover: string;
+  /** 표지 색 번호. 오래된 글부터 세므로 새 글을 올려도 이전 글의 색은 그대로다. */
+  tone: number;
 };
 
+const COVER_TONES = 6;
+
 export function toSummary(post: Post): PostSummary {
+  const posts = getAllPosts();
   return {
     slug: post.slug,
     title: post.title,
@@ -58,6 +65,8 @@ export function toSummary(post: Post): PostSummary {
     author: post.author,
     featured: post.featured,
     readingMinutes: post.readingMinutes,
+    cover: coverText(post),
+    tone: (posts.length - 1 - posts.indexOf(post)) % COVER_TONES,
   };
 }
 
@@ -157,7 +166,7 @@ function readPostFile(fileName: string): Post | null {
     description: front.description ?? "",
     date: toIsoDate(front.date),
     updated: front.updated ? toIsoDate(front.updated) : undefined,
-    category: front.category ?? "ai-basics",
+    category: front.category ?? "ai",
     tags: front.tags ?? [],
     author: front.author ?? site.author.name,
     featured: Boolean(front.featured),
@@ -225,6 +234,7 @@ export function getRelatedPosts(post: Post, limit = 3): Post[] {
 
   return others
     .map((item) => ({ item, score: score(item) }))
+    .filter((entry) => entry.score > 0)
     .sort((a, b) => b.score - a.score || (a.item.date < b.item.date ? 1 : -1))
     .slice(0, limit)
     .map((entry) => entry.item);

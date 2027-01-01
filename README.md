@@ -72,7 +72,7 @@ public/ads.txt                  애드센스 ads.txt (승인 후 활성화)
 title: "글 제목"
 description: "검색 결과와 목록에 노출될 1~2문장 요약"
 date: 2026-11-19
-category: "ai-basics"   # lib/site.ts 의 categories slug
+category: "ai"          # lib/site.ts 의 categories slug
 tags: ["프롬프트", "자동화"]
 draft: false            # true 면 production 빌드에서 제외
 featured: false

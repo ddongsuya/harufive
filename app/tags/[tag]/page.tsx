@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { Breadcrumb } from "@/components/breadcrumb";
+import { PageHead } from "@/components/page-head";
 import { PostIndex } from "@/components/post-index";
+import { SectionHead } from "@/components/section-head";
 import { site } from "@/lib/site";
 import { getAllTags, getPostsByTag, tagPath, toSummary } from "@/lib/posts";
 
 type Params = { tag: string };
-
-const pad = (value: number) => String(value).padStart(2, "0");
 
 export function generateStaticParams(): Params[] {
   return getAllTags().map((tag) => ({ tag: tag.slug }));
@@ -55,84 +55,35 @@ export default async function TagPage({
   const allTags = getAllTags().filter((item) => item.name !== name);
 
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
-      <nav
-        aria-label="위치"
-        className="flex items-center justify-between gap-4 border-b border-rule py-3.5"
-      >
-        <ol className="label-mono flex min-w-0 items-center gap-2 text-ink-mute">
-          <li>
-            <Link href="/" className="transition-colors hover:text-ink">
-              홈
-            </Link>
-          </li>
-          <li aria-hidden="true" className="opacity-50">
-            /
-          </li>
-          <li>
-            <Link href="/posts/" className="transition-colors hover:text-ink">
-              가이드
-            </Link>
-          </li>
-          <li aria-hidden="true" className="opacity-50">
-            /
-          </li>
-          <li className="truncate text-ink-soft">#{name}</li>
-        </ol>
-      </nav>
-
-      <header className="border-b border-rule pt-10 pb-8 sm:pt-14 sm:pb-10">
-        <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft shadow-sm">
-          <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-signal" />
-          태그
-        </p>
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-          <h1 className="font-display text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold leading-[1.26] tracking-[-0.03em] text-ink">
-            #{name}
-          </h1>
-          <p className="label-mono pb-1 text-ink-mute tabular-nums">
-            {pad(posts.length)}편
-          </p>
-        </div>
-      </header>
-
-      <div className="mt-8">
-        <PostIndex posts={posts} />
-      </div>
+    <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
+      <Breadcrumb
+        items={[
+          { label: "홈", href: "/" },
+          { label: "전체 글", href: "/posts/" },
+          { label: `#${name}` },
+        ]}
+      />
+      <PageHead title={`#${name}`} meta={`${posts.length}편`} />
+      <PostIndex heading="h2" posts={posts} />
 
       {allTags.length > 0 ? (
-        <section className="mt-16 border-t border-rule pt-6">
-          <div className="flex items-baseline justify-between gap-4">
-            <h2 className="label-mono text-ink-mute">다른 태그</h2>
-            <span className="label-mono text-ink-mute tabular-nums">
-              {pad(allTags.length)}
-            </span>
-          </div>
-          <ul className="mt-4 flex flex-wrap gap-1.5">
+        <section className="section">
+          <SectionHead title="다른 태그" href="/posts/" linkLabel="전체 글" />
+          <ul className="flex flex-wrap gap-x-5">
             {allTags.map((item) => (
               <li key={item.slug}>
                 <Link
                   href={tagPath(item.name)}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-rule bg-surface px-2.5 py-1 font-mono text-[10.5px] tracking-[0.02em] text-ink-soft transition-colors hover:border-ink/25 hover:text-ink"
+                  className="text-link inline-flex min-h-11 items-center gap-1 text-[0.9375rem] text-ink-soft"
                 >
                   #{item.name}
-                  <span className="text-ink-mute/60 tabular-nums">{item.count}</span>
+                  <span className="meta">{item.count}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </section>
       ) : null}
-
-      <p className="mt-12 border-t border-rule pt-6">
-        <Link
-          href="/posts/"
-          className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink-soft transition-colors hover:text-ink"
-        >
-          전체 글 보기
-          <ArrowUpRight className="h-3 w-3" strokeWidth={2} />
-        </Link>
-      </p>
     </div>
   );
 }

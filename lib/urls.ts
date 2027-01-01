@@ -32,6 +32,10 @@ export function formatDate(iso: string): string {
   return `${year}년 ${Number(month)}월 ${Number(day)}일`;
 }
 
+export function dotDate(iso: string): string {
+  return iso ? iso.replace(/-/g, ".") : "";
+}
+
 /** RSS·사이트맵에서 쓰는 절대 URL */
 export function absoluteUrl(pathname: string): string {
   return `${site.url}${pathname.startsWith("/") ? pathname : `/${pathname}`}`;

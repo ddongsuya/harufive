@@ -15,7 +15,7 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
   {
     slug: "spreadsheet-formula-errors-ai-fix",
     label: "수식 오류: #N/A, #VALUE!, #REF!",
-    symptom: "오류 코드를 먼저 읽고 원인을 좁히는 순서",
+    symptom: "오류 코드별로 원인 찾기",
   },
   {
     slug: "excel-value-error-fix",
@@ -25,17 +25,17 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
   {
     slug: "excel-ref-error-fix",
     label: "#REF! 참조 오류",
-    symptom: "지워진 셀과 시트, 범위를 넘은 인수를 차례로 확인",
+    symptom: "수식에 쓰던 셀이나 시트가 지워졌을 때",
   },
   {
     slug: "excel-name-error-fix",
     label: "#NAME? 이름 오류",
-    symptom: "함수 이름, 이름 정의, 버전을 차례로 확인하는 순서",
+    symptom: "엑셀이 함수 이름을 못 알아볼 때",
   },
   {
     slug: "excel-xlookup-vlookup-na-error-fix",
     label: "VLOOKUP #N/A",
-    symptom: "표에 있는 값인데 #N/A면 키가 어긋난 자리부터",
+    symptom: "표에 있는 값인데 못 찾을 때",
   },
   {
     slug: "excel-number-stored-as-text-fix",
@@ -45,17 +45,17 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
   {
     slug: "csv-excel-encoding-ai-cleanup",
     label: "CSV 한글 깨짐·열 밀림",
-    symptom: "인코딩과 구분자, 사라진 앞자리 0 복구",
+    symptom: "한글이 깨지거나 앞자리 0이 사라졌을 때",
   },
   {
     slug: "scan-pdf-ocr-ai-cleanup",
     label: "스캔 PDF 글자 깨짐",
-    symptom: "그림 PDF인지 글꼴이 깨진 건지 먼저 가르기",
+    symptom: "글자가 선택되지 않거나 깨져 나올 때",
   },
   {
     slug: "pdf-table-doc-ai-routine",
-    label: "PDF·표 정리 루틴",
-    symptom: "무엇을 AI에 맡기고 무엇을 남길지부터",
+    label: "PDF 요약과 표 추출",
+    symptom: "PDF를 요약하고 표를 뽑아야 할 때",
   },
   {
     slug: "google-sheets-importrange-error-fix",
@@ -70,12 +70,12 @@ export const DATA_RECOVERY_SERIES: DataRecoveryItem[] = [
   {
     slug: "excel-file-cannot-open-corrupted-fix",
     label: "파일이 손상되어 열 수 없음",
-    symptom: "확장자 불일치와 손상을 가른 뒤 사본으로 복구하는 순서",
+    symptom: "엑셀 파일을 열 수 없다고 나올 때",
   },
   {
     slug: "pdf-cannot-open-fix",
     label: "PDF가 열리지 않음",
-    symptom: "불러오기 오류와 암호, 파일 손상을 가르는 순서",
+    symptom: "PDF 문서를 불러오지 못했다고 나올 때",
   },
 ];
 

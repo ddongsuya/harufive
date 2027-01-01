@@ -5,11 +5,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import type { TocItem } from "@/lib/posts";
 
-const pad = (value: number) => String(value).padStart(2, "0");
-
 /**
  * 목차. 읽는 위치에 따라 지금 보고 있는 절을 표시한다.
- * 항목마다 번호를 붙여 본문 인덱스와 같은 리듬을 준다.
  * 좁은 화면에서는 접었다 펼 수 있는 상자로 바뀐다.
  */
 export function TableOfContents({
@@ -59,8 +56,8 @@ export function TableOfContents({
   if (items.length < 2) return null;
 
   const list = (
-    <ol className="mt-3">
-      {items.map((item, index) => {
+    <ol>
+      {items.map((item) => {
         const isActive = active === item.id;
         return (
           <li key={item.id}>
@@ -69,32 +66,11 @@ export function TableOfContents({
               aria-current={isActive ? "true" : undefined}
               onClick={() => setOpen(false)}
               className={[
-                "relative flex gap-2 py-1.5 pr-2 text-[12px] leading-[1.55] transition-colors duration-200",
-                item.level === 3 ? "pl-10" : "pl-5",
-                isActive ? "text-ink" : "text-ink-mute hover:text-ink-soft",
+                `block pr-2 text-[0.875rem] leading-[1.55] transition-colors duration-150 ${variant === "inline" ? "py-2.5" : "py-1.5"}`,
+                item.level === 3 ? "pl-3" : "",
+                isActive ? "text-ink" : "text-ink-mute hover:text-ink",
               ].join(" ")}
             >
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-0 left-0 w-[2px] bg-rule-soft"
-              />
-              {isActive ? (
-                <motion.span
-                  layoutId={variant === "sidebar" ? "toc-marker" : "toc-marker-inline"}
-                  className="absolute inset-y-0 left-0 w-[2px] rounded-full bg-signal"
-                  transition={
-                    reduce
-                      ? { duration: 0 }
-                      : { type: "spring", stiffness: 520, damping: 42 }
-                  }
-                />
-              ) : null}
-              <span
-                aria-hidden="true"
-                className="shrink-0 font-mono text-[9px] leading-[1.9] tabular-nums tracking-[0.04em] text-ink-mute/70"
-              >
-                {pad(index + 1)}
-              </span>
               <span className={isActive ? "font-medium" : ""}>{item.text}</span>
             </a>
           </li>
@@ -105,18 +81,18 @@ export function TableOfContents({
 
   if (variant === "inline") {
     return (
-      <div className="overflow-hidden rounded-2xl border border-rule bg-surface">
+      <div className="rounded-lg bg-sunk px-4">
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
           aria-expanded={open}
-          className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left"
+          className="flex w-full items-center justify-between gap-3 py-3.5 text-left"
         >
           <span className="flex min-w-0 items-baseline gap-2.5">
-            <span className="shrink-0 font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-mute">
+            <span className="meta shrink-0">
               목차
             </span>
-            <span className="truncate text-[12.5px] font-medium text-ink">
+            <span className="truncate text-[0.9375rem] font-medium text-ink">
               {items.find((item) => item.id === active)?.text ?? items[0].text}
             </span>
           </span>
@@ -136,7 +112,7 @@ export function TableOfContents({
               transition={{ duration: reduce ? 0 : 0.24, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden"
             >
-              <div className="border-t border-rule px-4 pb-3">{list}</div>
+              <div className="pb-4">{list}</div>
             </motion.div>
           ) : null}
         </AnimatePresence>
@@ -146,10 +122,7 @@ export function TableOfContents({
 
   return (
     <nav aria-label="목차">
-      <p className="font-mono text-[9.5px] uppercase tracking-[0.1em] text-ink-mute">
-        목차
-      </p>
-      {list}
+            {list}
     </nav>
   );
 }

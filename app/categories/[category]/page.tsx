@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
+import { Breadcrumb } from "@/components/breadcrumb";
 import { JsonLd } from "@/components/json-ld";
+import { PageHead } from "@/components/page-head";
 import { PostIndex } from "@/components/post-index";
-import { categories, categoryTone, getCategory, site } from "@/lib/site";
-import { toneStyles } from "@/components/tone";
+import { SectionHead } from "@/components/section-head";
+import { categories, getCategory, mergedIntoAi, site } from "@/lib/site";
 import {
   absoluteUrl,
   categoryPath,
@@ -15,10 +16,10 @@ import {
 
 type Params = { category: string };
 
-const pad = (value: number) => String(value).padStart(2, "0");
-
 export function generateStaticParams(): Params[] {
-  return categories.map((category) => ({ category: category.slug }));
+  return [...categories.map((category) => category.slug), ...mergedIntoAi].map(
+    (category) => ({ category }),
+  );
 }
 
 export async function generateMetadata({
@@ -27,13 +28,17 @@ export async function generateMetadata({
   params: Promise<Params>;
 }): Promise<Metadata> {
   const { category: slug } = await params;
-  const category = getCategory(slug);
+  const category = getCategory(mergedIntoAi.includes(slug) ? "ai" : slug);
   if (!category) return { title: "카테고리를 찾을 수 없습니다" };
 
   return {
     title: `${category.name} 글 모음`,
     description: category.description,
     alternates: { canonical: categoryPath(category.slug) },
+    // 글이 없는 주제는 첫 글이 올라올 때까지 검색에 내보내지 않는다.
+    ...(getPostsByCategory(category.slug).length === 0 && {
+      robots: { index: false, follow: true },
+    }),
     openGraph: {
       type: "website",
       title: `${category.name} | ${site.name}`,
@@ -50,108 +55,70 @@ export default async function CategoryPage({
   params: Promise<Params>;
 }) {
   const { category: slug } = await params;
+  // 정적 배포라 서버 이동이 없다. redirect() 는 스크립트로만 움직여 meta 로 넘긴다.
+  if (mergedIntoAi.includes(slug)) {
+    const target = categoryPath("ai");
+    return (
+      <div className="mx-auto w-full max-w-[1440px] px-4 py-16 sm:px-8">
+        <meta httpEquiv="refresh" content={`0;url=${target}`} />
+        <h1 className="text-[1.5rem] font-semibold">주소가 바뀌었어요</h1>
+        <Link href={target} className="text-link mt-3 inline-flex min-h-11 items-center">
+          AI 글 모음으로 가기
+        </Link>
+      </div>
+    );
+  }
   const category = getCategory(slug);
   if (!category) notFound();
 
   const posts = getPostsByCategory(category.slug).map(toSummary);
-  const catTone = toneStyles[categoryTone(category.slug)];
 
   return (
-    <div className="mx-auto w-full max-w-[1180px] px-5 sm:px-8">
-      <nav
-        aria-label="위치"
-        className="flex items-center justify-between gap-4 border-b border-rule py-3.5"
-      >
-        <ol className="label-mono flex min-w-0 items-center gap-2 text-ink-mute">
-          <li>
-            <Link href="/" className="transition-colors hover:text-ink">
-              홈
-            </Link>
-          </li>
-          <li aria-hidden="true" className="opacity-50">
-            /
-          </li>
-          <li>
-            <Link href="/posts/" className="transition-colors hover:text-ink">
-              카테고리
-            </Link>
-          </li>
-          <li aria-hidden="true" className="opacity-50">
-            /
-          </li>
-          <li className="truncate text-ink-soft">{category.name}</li>
-        </ol>
-      </nav>
+    <div className="mx-auto w-full max-w-[1440px] px-4 sm:px-8">
+      <Breadcrumb
+        items={[
+          { label: "홈", href: "/" },
+          { label: "카테고리", href: "/posts/" },
+          { label: category.name },
+        ]}
+      />
+      <PageHead
+        title={category.name}
+        lead={category.blurb}
+        meta={`${posts.length}편`}
+      />
 
-      <header className="border-b border-rule pt-10 pb-8 sm:pt-14 sm:pb-10">
-        <p className="inline-flex items-center gap-2 rounded-full border border-rule bg-surface px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-ink-soft shadow-sm">
-          <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${catTone.solid}`} />
-          카테고리
-        </p>
-        <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <h1 className="font-display text-[clamp(1.7rem,3.6vw,2.6rem)] font-semibold leading-[1.26] tracking-[-0.03em] text-ink">
-              {category.name}
-            </h1>
-            <p className="mt-3.5 max-w-xl text-[13.5px] leading-[1.85] text-ink-soft">
-              {category.description}
-            </p>
-          </div>
-          <p className="label-mono pb-1 text-ink-mute tabular-nums">
-            {pad(posts.length)}편
+      {posts.length > 0 ? (
+        <PostIndex heading="h2" posts={posts} />
+      ) : (
+        <div className="py-16">
+          <p className="text-[1.25rem] font-semibold">
+            아직 글이 없어요
           </p>
+          <p className="mt-2 text-[0.9375rem] text-ink-soft">
+            다른 주제를 골라 보세요.
+          </p>
+          <Link
+            href="/posts/"
+            className="text-link mt-3 inline-flex min-h-11 items-center text-[0.9375rem] font-semibold"
+          >
+            전체 글 보기
+          </Link>
         </div>
-      </header>
+      )}
 
-      <div className="mt-8">
-        {posts.length > 0 ? (
-          <PostIndex posts={posts} />
-        ) : (
-          <div className="border-b border-t border-rule py-16 text-center">
-            <p className="font-display text-[1.1rem] font-semibold text-ink">
-              이 칸에는 아직 글이 없습니다
-            </p>
-            <p className="mt-2 text-[13px] text-ink-soft">
-              전체 목록에서 다른 주제를 골라 보세요.
-            </p>
-            <Link
-              href="/posts/"
-              className="mt-5 inline-flex items-center gap-1.5 border-b border-ink pb-0.5 font-mono text-[10.5px] uppercase tracking-[0.08em] text-ink"
-            >
-              전체 글 보기
-              <ArrowUpRight className="h-3 w-3" strokeWidth={2} />
-            </Link>
-          </div>
-        )}
-      </div>
-
-      <section className="mt-16 border-t border-rule pt-6">
-        <div className="flex items-baseline justify-between gap-4">
-          <h2 className="label-mono text-ink-mute">다른 카테고리</h2>
-          <span className="label-mono text-ink-mute tabular-nums">
-            {pad(categories.length - 1)}
-          </span>
-        </div>
-        <ul className="mt-4 grid gap-1.5 sm:grid-cols-3">
+      <section className="section">
+        <SectionHead title="다른 주제" />
+        <ul className="flex flex-wrap gap-2">
           {categories
             .filter((item) => item.slug !== category.slug)
             .map((item) => (
               <li key={item.slug}>
                 <Link
                   href={categoryPath(item.slug)}
-                  className="group flex items-center justify-between gap-3 rounded-xl border border-rule bg-surface px-3.5 py-3 transition-colors hover:border-signal/40"
+                  className="pill bg-sunk hover:bg-sunk-2"
                 >
-                  <span className="flex items-center gap-2 text-[13px] text-ink-soft transition-colors group-hover:text-ink">
-                    <span
-                      aria-hidden="true"
-                      className={`h-1 w-1 rounded-full ${toneStyles[categoryTone(item.slug)].solid}`}
-                    />
-                    {item.name}
-                  </span>
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 text-ink-mute transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                    strokeWidth={1.8}
-                  />
+                  {item.name}
                 </Link>
               </li>
             ))}

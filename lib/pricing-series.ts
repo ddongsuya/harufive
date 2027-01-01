@@ -19,7 +19,7 @@ export const PRICING_SERIES: PricingSeriesItem[] = [
   {
     slug: "workspace-vs-microsoft-365-copilot-pricing",
     label: "Workspace vs 365 Copilot",
-    freeLimit: "AI가 요금제에 포함, 좌석 수로 총액이 갈림",
+    freeLimit: "AI가 요금제에 포함, 좌석 수에 따라 총액이 달라짐",
   },
   {
     slug: "notion-ai-pricing-vs-free-alternatives",

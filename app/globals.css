@@ -2,41 +2,40 @@
 @plugin "@tailwindcss/typography";
 
 /*
-  harufive — Clean Daylight Studio
-  밝은 캔버스(#f8fafc) · 흰 카드 · 딥 슬레이트 잉크 · 코발트 블루 포인트.
-  선은 1px, 그림자는 낮게. 색은 장식이 아니라 카테고리를 나르는 정보.
+  harufive
+  흰 바탕, 잉크색 글자, Pretendard 한 가지. 색은 표지에서만 넓게 쓴다.
+  강조색은 코발트 하나만 쓰고 링크와 현재 위치에만 둔다.
 */
 @theme {
-  --color-canvas: #f8fafc;
-  --color-surface: #ffffff;
-  --color-sunk: #f1f5f9;
-  --color-sunk-2: #e2e8f0;
-  --color-ink: #0f172a;
-  --color-ink-soft: #475569;
-  --color-ink-mute: #64748b;
-  --color-rule: #e2e8f0;
-  --color-rule-soft: #eef2f7;
-  --color-deep: #0b1220;
-  --color-deep-2: #1e293b;
-  --color-signal: #2563eb;
-  --color-signal-soft: #eff6ff;
-  --color-indigo: #6d28d9;
-  --color-jade: #047857;
-  --color-clay: #b45309;
-  --color-plum: #be185d;
+  --color-canvas: #fefefe;
+  --color-surface: #fefefe;
+  --color-sunk: #f4f4f5;
+  --color-sunk-2: #e6e6e8;
+  --color-ink: #17181b;
+  --color-ink-soft: #45474d;
+  --color-ink-mute: #686a71;
+  --color-rule: #dcdde0;
+  --color-rule-soft: #e9eaec;
+  --color-deep: #17181b;
+  --color-signal: #1d4ed8;
+  --color-signal-soft: #eef2fd;
+  --color-clay: #a1440a;
+
+  /* 상자와 표지는 8px, 단추는 알약 모양. 정책 페이지의 상자에도 같은 값이 적용된다. */
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
 
   --font-sans:
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI",
     system-ui, sans-serif;
-  /* 헤드라인용 지오메트릭 디스플레이. 한글은 Pretendard 굵은 자리로 떨어진다. */
-  --font-display:
-    var(--font-space-grotesk), "Space Grotesk", "Pretendard Variable",
-    Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
-    system-ui, sans-serif;
+  /* 정책 페이지가 쓰는 이름. 본문과 같은 글꼴이다. */
+  --font-display: var(--font-sans);
+  /* 코드에만 쓴다. */
   --font-mono:
     var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular,
-    Menlo, monospace;
+    Menlo, Consolas, "Pretendard Variable", Pretendard, "Malgun Gothic",
+    monospace;
 }
 
 @layer base {
@@ -61,19 +60,18 @@
   h3,
   h4 {
     font-weight: 700;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
 
   ::selection {
-    background-color: #2563eb;
+    background-color: var(--color-signal);
     color: #ffffff;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-signal);
     outline-offset: 2px;
-    border-radius: 4px;
   }
 
   /* 머리말 고정 높이만큼 앵커 위치를 띄운다. */
@@ -92,126 +90,115 @@
 }
 
 @layer components {
-  /* 작은 대문자·숫자 라벨. 날짜, 구획 이름, 수치에 쓴다. */
-  .label-mono {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.07em;
-    line-height: 1.5;
+  /* 날짜, 분류, 분량 같은 곁정보. */
+  .meta {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-ink-mute);
+    font-variant-numeric: tabular-nums;
   }
 
-  /* 인덱스 행이 바뀔 때의 짧은 등장. */
-  .index-enter {
-    animation: index-enter 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  /* 필터 칩 — 흰 바탕의 둥근 칩, 선택되면 잉크색으로 채운다. */
-  .chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    border-radius: 999px;
-    border: 1px solid var(--color-rule);
-    background-color: var(--color-surface);
-    padding: 0.42rem 0.85rem;
-    font-size: 12px;
-    font-weight: 500;
-    letter-spacing: 0.01em;
-    color: var(--color-ink-soft);
-    white-space: nowrap;
-    box-shadow: 0 1px 1px rgba(15, 23, 42, 0.03);
+  /* 글줄 안팎에서 쓰는 밑줄 링크. */
+  .text-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--color-rule);
+    text-underline-offset: 5px;
     transition:
-      background-color 180ms ease,
-      border-color 180ms ease,
-      color 180ms ease,
-      box-shadow 180ms ease;
+      color 150ms ease,
+      text-decoration-color 150ms ease;
   }
 
-  .chip:hover {
-    border-color: #cbd5e1;
+  /* 구획 사이 간격. */
+  .section {
+    margin-top: 4.5rem;
+  }
+
+  @media (min-width: 40rem) {
+    .section {
+      margin-top: 6rem;
+    }
+  }
+
+  /* 알약 모양 단추. 색은 쓰는 곳에서 정한다. */
+  .pill {
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    padding-inline: 1.125rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      transform 120ms ease;
+  }
+
+  .pill:active {
+    transform: scale(0.97);
+  }
+
+  /* 필터 탭. 선택된 항목만 글자가 진해진다. */
+  .tab {
+    min-height: 2.75rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--color-ink-mute);
+    white-space: nowrap;
+    transition: color 150ms ease;
+  }
+
+  .tab[aria-pressed="true"] {
+    text-decoration: underline 2px;
+    text-underline-offset: 0.4em;
     color: var(--color-ink);
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
   }
 
-  .chip[data-active="true"] {
-    background-color: var(--color-ink);
-    border-color: var(--color-ink);
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
-  }
+  @media (hover: hover) and (pointer: fine) {
+    .text-link:hover {
+      color: var(--color-signal);
+      text-decoration-color: currentColor;
+    }
 
-  .chip[data-active="true"] .chip-dot {
-    background-color: #ffffff;
-  }
-
-  .chip:focus-visible {
-    outline-offset: 2px;
-  }
-
-  /* 카드 — 낮게 뜬 흰 판. 인덱스·카테고리·요약 상자가 같은 언어를 쓴다. */
-  .card {
-    border: 1px solid var(--color-rule);
-    border-radius: 1rem;
-    background-color: var(--color-surface);
-    box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.04),
-      0 12px 32px -24px rgba(15, 23, 42, 0.25);
-  }
-}
-
-@keyframes index-enter {
-  from {
-    opacity: 0;
-    transform: translateY(5px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes hero-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    .tab:hover {
+      color: var(--color-ink);
+    }
   }
 }
 
 /* ── 본문 타이포그래피 ─────────────────────────────────────────── */
 .article-prose {
-  --tw-prose-body: #334155;
+  --tw-prose-body: #2b2d32;
   --tw-prose-headings: var(--color-ink);
   --tw-prose-lead: var(--color-ink-soft);
   --tw-prose-links: var(--color-signal);
   --tw-prose-bold: var(--color-ink);
-  --tw-prose-counters: var(--color-signal);
-  --tw-prose-bullets: #94a3b8;
+  --tw-prose-counters: var(--color-ink-mute);
+  --tw-prose-bullets: var(--color-ink-mute);
   --tw-prose-hr: var(--color-rule);
   --tw-prose-quotes: var(--color-ink-soft);
-  --tw-prose-quote-borders: var(--color-signal);
+  --tw-prose-quote-borders: var(--color-ink);
   --tw-prose-captions: var(--color-ink-mute);
-  --tw-prose-code: #1d4ed8;
-  --tw-prose-pre-code: #e2e8f0;
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-pre-code: #e8e8ea;
   --tw-prose-pre-bg: var(--color-deep);
-  --tw-prose-th-borders: #cbd5e1;
+  --tw-prose-th-borders: var(--color-ink);
   --tw-prose-td-borders: var(--color-rule);
   font-size: 1.0625rem;
-  line-height: 1.9;
-  letter-spacing: -0.003em;
+  line-height: 1.75;
+  letter-spacing: -0.005em;
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
 
 .article-prose :where(h2) {
-  margin-top: 2.8em;
-  margin-bottom: 0.9em;
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
+  margin-top: 2.6em;
+  margin-bottom: 0.8em;
+  font-size: 1.75rem;
+  font-weight: 600;
   line-height: 1.45;
   letter-spacing: -0.03em;
   scroll-margin-top: 6.5rem;
@@ -220,22 +207,11 @@
 .article-prose :where(h3) {
   margin-top: 2em;
   margin-bottom: 0.6em;
-  font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: 1.1875rem;
   font-weight: 700;
   line-height: 1.55;
   letter-spacing: -0.02em;
   scroll-margin-top: 6.5rem;
-}
-
-.article-prose :where(h2)::before {
-  content: "";
-  display: block;
-  width: 1.75rem;
-  height: 2px;
-  margin-bottom: 0.9rem;
-  border-radius: 999px;
-  background-color: var(--color-signal);
 }
 
 .article-prose :where(a) {
@@ -254,17 +230,13 @@
   color: var(--color-ink);
 }
 
-/* 표: 머리행만 옅게 채우고 나머지는 헤어라인. */
+/* 표: 행 사이 얇은 선만. */
 .article-prose :where(table) {
   width: 100%;
   font-size: 0.9375rem;
-  line-height: 1.7;
+  line-height: 1.65;
   word-break: keep-all;
-  border-collapse: separate;
-  border-spacing: 0;
-  overflow: hidden;
-  border: 1px solid var(--color-rule);
-  border-radius: 0.75rem;
+  border-collapse: collapse;
 }
 
 .article-prose :where(td) {
@@ -272,19 +244,16 @@
 }
 
 .article-prose :where(thead th) {
-  background-color: var(--color-sunk);
   border-bottom: 1px solid var(--color-rule);
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.05em;
-  color: var(--color-ink-mute);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
   white-space: nowrap;
   text-align: left;
 }
 
 .article-prose :where(tbody tr) {
-  border-bottom: 1px solid var(--color-rule-soft);
+  border-bottom: 1px solid var(--color-rule);
 }
 
 .article-prose :where(tbody tr:last-child) {
@@ -292,17 +261,15 @@
 }
 
 .article-prose :where(th, td) {
-  padding: 0.7rem 0.9rem;
+  padding: 0.75rem 1rem 0.75rem 0;
 }
 
 .article-prose :where(blockquote) {
   font-style: normal;
-  border-left-width: 3px;
-  border-left-color: var(--color-signal);
-  background-color: var(--color-sunk);
-  border-radius: 0 0.75rem 0.75rem 0;
-  padding: 0.9rem 1.15rem;
-  color: var(--color-ink-soft);
+  border-left-width: 1px;
+  border-left-color: var(--color-ink);
+  padding: 0.1rem 0 0.1rem 1.25rem;
+  color: var(--color-ink);
 }
 
 .article-prose :where(blockquote p:first-of-type)::before,
@@ -312,9 +279,8 @@
 
 .article-prose :where(code):not(pre code) {
   background-color: var(--color-sunk);
-  border: 1px solid var(--color-rule);
-  border-radius: 0.35rem;
-  padding: 0.1em 0.36em;
+  border-radius: 5px;
+  padding: 0.1em 0.32em;
   font-size: 0.85em;
   font-weight: 500;
 }
@@ -326,7 +292,7 @@
 
 .article-prose :where(pre) {
   margin: 0;
-  padding: 0;
+  padding: 1rem 1.25rem;
   background: transparent;
   border-radius: 0;
   font-size: 0.875rem;
@@ -344,13 +310,8 @@
   border-color: var(--color-rule);
 }
 
-.article-prose :where(ul > li)::marker {
-  color: var(--color-signal);
-}
-
 .article-prose :where(ol > li)::marker {
-  font-family: var(--font-mono);
-  font-size: 0.8em;
+  font-variant-numeric: tabular-nums;
   color: var(--color-ink-mute);
 }
 
@@ -370,8 +331,8 @@
 }
 
 .article-prose :where(img) {
-  border-radius: 0.75rem;
   border: 1px solid var(--color-rule);
+  border-radius: 8px;
 }
 
 /* 광고 슬롯이 비어 있을 때 생기는 빈 공간 방지 */

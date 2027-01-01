@@ -2,144 +2,113 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Menu, Rss, X } from "lucide-react";
-import { categories, categoryTone, site } from "@/lib/site";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+import { Menu, X } from "lucide-react";
+import { categories, site } from "@/lib/site";
 import { categoryPath } from "@/lib/urls";
-import { toneStyles } from "./tone";
 import { VisitorStats } from "./visitor-stats";
+import { Wordmark } from "./wordmark";
 
-const navItems = [
-  {
-    href: "/posts/",
-    label: "가이드",
-    match: ["/posts", "/categories", "/tags"],
-  },
-  { href: "/about/", label: "소개", match: ["/about"] },
-  { href: "/contact/", label: "문의", match: ["/contact"] },
+const sections = categories.map((category) => ({
+  href: categoryPath(category.slug),
+  label: category.name,
+}));
+
+const pages = [
+  { href: "/posts/", label: "전체 글" },
+  { href: "/about/", label: "소개" },
+  { href: "/contact/", label: "문의" },
 ];
-
-/** 다섯 칸을 닮은 표식: 잉크색 사각형 안의 다섯 기둥, 마지막 하나만 블루. */
-function LogoMark() {
-  return (
-    <span
-      aria-hidden="true"
-      className="flex h-8 w-8 items-end justify-center gap-[2.5px] rounded-[10px] bg-ink p-[7px] shadow-[0_4px_12px_-4px_rgba(15,23,42,0.5)]"
-    >
-      {["h-[4px]", "h-[6px]", "h-[8px]", "h-[10px]", "h-[12px]"].map(
-        (height, index) => (
-          <span
-            key={height}
-            className={`w-[2px] rounded-full ${height} ${
-              index === 4 ? "bg-[#60a5fa]" : "bg-white/90"
-            }`}
-          />
-        ),
-      )}
-    </span>
-  );
-}
 
 export function SiteHeader() {
   const pathname = usePathname() || "/";
   const [open, setOpen] = useState(false);
-  const reduce = useReducedMotion();
+  const openButton = useRef<HTMLButtonElement>(null);
+  const drawer = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const trigger = openButton.current;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Tab") return;
+      // 메뉴가 열린 동안 초점이 뒤쪽 화면으로 나가지 않게 한다.
+      const items = drawer.current?.querySelectorAll<HTMLElement>("a, button");
+      if (!items?.length) return;
+      const edge = event.shiftKey ? items[0] : items[items.length - 1];
+      if (document.activeElement !== edge) return;
+      event.preventDefault();
+      (event.shiftKey ? items[items.length - 1] : items[0]).focus();
+    };
+    // 화면이 넓어지면 메뉴가 숨으므로 스크롤 잠금도 함께 푼다.
+    const wide = window.matchMedia("(min-width: 768px)");
+    const onWiden = () => setOpen(false);
+    wide.addEventListener("change", onWiden);
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKeyDown);
+      wide.removeEventListener("change", onWiden);
+      trigger?.focus();
     };
   }, [open]);
 
-  const isActive = (match: string[]) =>
-    match.some(
-      (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  const navLink = (item: { href: string; label: string }) => {
+    const current = `${pathname.replace(/\/$/, "")}/`;
+    const active = current.startsWith(item.href);
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        onClick={() => setOpen(false)}
+        aria-current={current === item.href ? "page" : active ? "true" : undefined}
+        className={`inline-flex min-h-11 items-center text-[0.9375rem] transition-colors hover:text-signal ${
+          active ? "font-semibold text-ink" : "text-ink"
+        }`}
+      >
+        {item.label}
+      </Link>
     );
+  };
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-rule/70 bg-white/75 backdrop-blur-xl supports-[backdrop-filter]:bg-white/65">
-        <div className="mx-auto flex h-16 w-full max-w-[1180px] items-center justify-between gap-6 px-5 sm:px-8">
-          <Link
-            href="/"
-            className="group flex items-center gap-2.5"
-            aria-label={`${site.name} 홈`}
-          >
-            <LogoMark />
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-[17px] font-bold tracking-[-0.02em] text-ink">
-                {site.name}
-              </span>
-              <span className="mt-1 hidden font-mono text-[9px] uppercase tracking-[0.14em] text-ink-mute sm:block">
-                harufive.kr
-              </span>
-            </span>
+      <header className="sticky top-0 z-50 bg-canvas">
+        <div className="mx-auto flex h-16 w-full max-w-[1440px] items-center justify-between gap-8 px-4 sm:px-8">
+          <Link href="/" aria-label={`${site.name} 홈`}>
+            <Wordmark />
           </Link>
 
-          <div className="flex items-center gap-2 sm:gap-3">
-            <nav
-              aria-label="주요 메뉴"
-              className="hidden items-center gap-0.5 sm:flex"
-            >
-              {navItems.map((item) => {
-                const active = isActive(item.match);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    aria-current={active ? "page" : undefined}
-                    className={[
-                      "rounded-full px-3.5 py-2 text-[13px] transition-colors",
-                      active
-                        ? "bg-sunk font-semibold text-ink"
-                        : "font-medium text-ink-soft hover:bg-sunk/70 hover:text-ink",
-                    ].join(" ")}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
-            </nav>
-
-            <span
-              aria-hidden="true"
-              className="hidden h-5 w-px bg-rule lg:block"
-            />
-
-            <VisitorStats className="hidden lg:flex" />
-
-            <a
-              href="/feed.xml"
-              className="hidden h-9 w-9 items-center justify-center rounded-full border border-rule bg-surface text-ink-soft transition-colors hover:border-ink/30 hover:text-ink sm:inline-flex"
-              aria-label="RSS 피드"
-            >
-              <Rss className="h-3.5 w-3.5" strokeWidth={1.8} />
-            </a>
-
+          <nav
+            aria-label="주요 메뉴"
+            className="hidden flex-1 items-center justify-between gap-8 md:flex"
+          >
+            <div className="flex items-center gap-6">{sections.map(navLink)}</div>
             <Link
               href="/posts/"
-              className="hidden items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-[12.5px] font-semibold text-white transition-colors hover:bg-ink/85 md:inline-flex"
+              aria-current={/^\/posts\/?$/.test(pathname) ? "page" : undefined}
+              className="pill bg-sunk hover:bg-sunk-2 aria-[current]:bg-ink aria-[current]:text-surface"
             >
-              가이드 보기
-              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
+              전체 글
             </Link>
+          </nav>
 
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-surface text-ink transition-colors hover:border-ink/30 sm:hidden"
-              aria-label="메뉴 열기"
-              aria-expanded={open}
-            >
-              <Menu className="h-5 w-5" strokeWidth={1.8} />
-            </button>
-          </div>
+          <button
+            ref={openButton}
+            type="button"
+            onClick={() => setOpen(true)}
+            className="-mr-3 inline-flex h-11 w-11 items-center justify-center md:hidden"
+            aria-label="메뉴 열기"
+            aria-expanded={open}
+          >
+            <Menu className="h-5 w-5" strokeWidth={1.8} />
+          </button>
         </div>
       </header>
 
@@ -147,91 +116,53 @@ export function SiteHeader() {
         {open ? (
           <motion.div
             key="drawer"
-            className="fixed inset-0 z-[60] flex flex-col bg-canvas sm:hidden"
-            initial={{ opacity: 0, y: reduce ? 0 : -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: reduce ? 0 : -8 }}
-            transition={{ duration: reduce ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+            ref={drawer}
+            role="dialog"
+            aria-modal="true"
+            aria-label="메뉴"
+            className="fixed inset-0 z-[60] flex flex-col bg-canvas md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.16, ease: "easeOut" }}
           >
-            <div className="flex h-16 items-center justify-between border-b border-rule bg-white/80 px-5 backdrop-blur-xl">
-              <span className="flex items-center gap-2.5">
-                <LogoMark />
-                <span className="font-display text-[17px] font-bold tracking-[-0.02em]">
-                  {site.name}
-                </span>
-              </span>
+            <div className="flex h-16 shrink-0 items-center justify-between px-4">
+              <Wordmark />
               <button
                 type="button"
+                autoFocus
                 onClick={() => setOpen(false)}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-surface"
+                className="-mr-3 inline-flex h-11 w-11 items-center justify-center"
                 aria-label="메뉴 닫기"
               >
                 <X className="h-5 w-5" strokeWidth={1.8} />
               </button>
             </div>
 
-            <nav aria-label="모바일 메뉴" className="flex-1 overflow-y-auto px-5 py-5">
-              <ul className="space-y-1">
-                {navItems.map((item) => {
-                  const active = isActive(item.match);
-                  return (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className={[
-                          "flex items-center justify-between gap-4 rounded-2xl px-3 py-3.5",
-                          active ? "bg-sunk" : "hover:bg-sunk/60",
-                        ].join(" ")}
-                      >
-                        <span className="font-display text-[21px] font-bold tracking-[-0.02em] text-ink">
-                          {item.label}
-                        </span>
-                        <ArrowUpRight
-                          className="h-4 w-4 text-ink-mute"
-                          strokeWidth={1.8}
-                        />
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-
-              <p className="label-mono mt-8 text-ink-mute">카테고리</p>
-              <ul className="mt-2 grid grid-cols-2 gap-2">
-                {categories.map((category) => (
-                  <li key={category.slug}>
+            <nav aria-label="모바일 메뉴" className="flex-1 overflow-y-auto px-4 pb-10 pt-4">
+              <ul className="divide-y divide-rule">
+                {sections.map((item) => (
+                  <li key={item.href}>
                     <Link
-                      href={categoryPath(category.slug)}
-                      className="flex h-full items-center gap-2 rounded-xl border border-rule bg-surface px-3 py-2.5 text-[13px] font-medium text-ink-soft"
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="block py-4 text-[1.5rem] font-semibold"
                     >
-                      <span
-                        aria-hidden="true"
-                        className={`h-1.5 w-1.5 rounded-full ${toneStyles[categoryTone(category.slug)].solid}`}
-                      />
-                      {category.name}
+                      {item.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-
-              <div className="mt-8 flex items-center justify-between gap-4 rounded-2xl border border-rule bg-surface px-4 py-3">
-                <VisitorStats />
+              <div className="mt-4 flex flex-wrap gap-x-6 border-t border-rule pt-4">
+                {pages.map(navLink)}
                 <a
                   href="/feed.xml"
-                  className="inline-flex items-center gap-1.5 text-[11px] font-medium text-ink-soft"
+                  className="inline-flex min-h-11 items-center text-[0.9375rem] font-semibold text-signal"
                 >
-                  <Rss className="h-3.5 w-3.5" strokeWidth={1.8} />
-                  RSS
+                  RSS 구독
                 </a>
               </div>
-
-              <Link
-                href="/posts/"
-                className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-ink px-4 py-3 text-[13px] font-semibold text-white"
-              >
-                가이드 전체 보기
-                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2} />
-              </Link>
+              <VisitorStats className="mt-8" />
             </nav>
           </motion.div>
         ) : null}

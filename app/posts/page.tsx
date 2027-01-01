@@ -9,7 +9,7 @@ import { getAllPosts, getAllTags, tagPath, toSummary } from "@/lib/posts";
 export const metadata: Metadata = {
   title: "글 전체",
   description:
-    "AI 툴과 프롬프트, 업무 자동화, 생산성 도구를 정리한 글 전체 목록입니다.",
+    "AI, 연예인, 부동산, 정치, 생활꿀템 글 전체 목록입니다.",
   alternates: { canonical: "/posts/" },
 };
 

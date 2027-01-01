@@ -49,6 +49,8 @@ const COVER_TEXT: Record<string, string> = {
   "usb-external-drive-format-required-fix": "RAW",
   "verify-ai-answers": "없는 보고서",
   "humidifier-types-comparison": "몇 ml?",
+  "sbs-drama-awards-2026-winners": "후보 1명",
+  "frozen-rice-container-comparison": "냉동밥 용기",
   "january-2027-new-dramas": "1월 새 드라마",
   "law-changes-january-2027": "1월 1일부터",
   "monthly-rent-tax-credit-2027": "월세 환급",

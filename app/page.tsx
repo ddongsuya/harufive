@@ -14,6 +14,8 @@ export const metadata: Metadata = {
 };
 
 const TOPIC_COUNT = 6;
+/** 맨 위에 놓은 한 편을 빼고도 한 줄(3편)이 차는 주제만 따로 보여 준다. */
+const TOPIC_MIN = 4;
 
 export default function HomePage() {
   const summaries = getAllPosts().map(toSummary);
@@ -46,7 +48,7 @@ export default function HomePage() {
       </section>
 
       {byTopic.map(({ category, posts }) =>
-        posts.length > 1 ? (
+        posts.length >= TOPIC_MIN ? (
           <section
             key={category.slug}
             className="section"

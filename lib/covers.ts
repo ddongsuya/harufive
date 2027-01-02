@@ -54,6 +54,7 @@ const COVER_TEXT: Record<string, string> = {
   "january-2027-new-dramas": "1월 새 드라마",
   "law-changes-january-2027": "1월 1일부터",
   "monthly-rent-tax-credit-2027": "월세 환급",
+  "window-bubble-wrap-comparison": "1m에 얼마?",
   "workspace-vs-microsoft-365-copilot-pricing": "좌석당",
 };
 
